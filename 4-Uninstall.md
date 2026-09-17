@@ -1,0 +1,63 @@
+# Uninstalling Jun
+
+Short page. She doesn't spread herself around: on Windows everything is one folder plus Ollama, on Linux it's one folder plus two Docker volumes.
+
+Stop her first either way.
+
+---
+
+## Windows
+
+From the folder above `JunOS`:
+
+```powershell
+powershell .\JunOS\uninstall.ps1
+```
+
+It asks before every step and touches nothing until you say yes:
+
+1. **Continue?** - everything after this is destructive.
+2. It stops her services (`start.ps1 stop`).
+3. **Uninstall Ollama too?** It's a normal machine-wide app. `n` keeps it for whatever else you use it for.
+4. **Also delete `C:\Users\You\.ollama`?** Only asked if that folder exists, i.e. you had an Ollama of your own before Jun. It prints the size first, because it's usually several GB of models that have nothing to do with her.
+5. It deletes the `JunOS` folder.
+
+That last step takes your chats, memories, settings, her weights and her extracted body with it. There is no undo - [back up](3-Manage#backups) `JunOS\runtime\state` first if you might want her back.
+
+Add `-Yes` to skip every prompt: stops her, removes Ollama, deletes the folder. Don't type it unless you mean all three.
+
+**Left behind on purpose:** git, and any Python installed for the voice or the asset extraction. They're general-purpose tools you probably use elsewhere. Remove them from **Settings > Apps** if you don't.
+
+---
+
+## Linux
+
+From the folder above `JunOS` (or anywhere, it finds itself):
+
+```sh
+./JunOS/uninstall.sh
+```
+
+Same shape as the Windows one - it asks before each destructive step:
+
+1. **Continue?**
+2. It stops and removes the containers, including ones from profiles you have switched off right now (voice, karaoke, llamacpp).
+3. **Also delete the Docker volumes?** This is the one that matters: those volumes hold every account, every conversation, every memory and the downloaded weights, and they normally survive a reinstall. Say `n` and a later reinstall picks up exactly where you left off.
+   Say `y` and it **tars the state volume to `~/jun-backup-<date>.tar.gz` before deleting it**, with the stack already down so the database isn't mid-write. The weights aren't backed up, they re-download.
+4. **Also remove the Docker images?** They rebuild on a reinstall. Yes saves a few GB.
+5. It deletes the `JunOS` folder.
+
+`./JunOS/uninstall.sh -y` skips every question and takes all of it: containers, volumes, images, folder. The backup tarball is still written.
+
+Add `sudo` in front if you said no to the docker group during the install.
+
+**Left behind on purpose:** Docker, git, any Python installed for the asset extraction, and your docker group membership. Package manager's job, not ours.
+
+Restoring that backup later, into a fresh install that's stopped:
+
+```sh
+docker run --rm -v omega_omega_state:/state -v "$HOME":/in alpine \
+  sh -c 'rm -rf /state/* && tar xzf /in/jun-backup-<date>.tar.gz -C /state'
+```
+
+The volume is `omega_omega_state` whatever the install folder was called (the Compose project is named `omega`); `docker volume ls` confirms it.
