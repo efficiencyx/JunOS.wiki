@@ -35,10 +35,16 @@ Only what you ask for. **During install** it downloads tools and code. **On firs
 No. No analytics, no crash reports, no usage ping, no update check. Nothing reports back to this project. An older build had a `TELEMETRY` knob, it's gone. If you ever find anything `TELEMETRY`-related in an install, something has gone TERRIBLY wrong, Follow the details in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
 
 ### Where are my chats?
-In one SQLite file on your machine, in plain readable text. Where exactly, and how to back it up: [Manage](3-Manage#where-everything-lives).
+On your machine, in one SQLite database plus a folder of memory notes. The chats, titles, saved settings and her memory are encrypted with a key that belongs to your account, so the file alone isn't readable. Your email, the relationship gauges and the wardrobe are not encrypted. Where exactly, and how to back it up: [Manage](3-Manage#where-everything-lives).
 
 ### Do I need an account anywhere?
-No. The account you create is local to your install. The email can be fake.
+No. The account you create is local to your install. The email can be fake, but you'll need to type the same one again if you ever use your recovery code.
+
+### What's the recovery code?
+A 20-character code shown **once**, right after you sign up. It's the only way back into your chats if you forget your password. Write it down somewhere that isn't the same place as your backups. Accounts made before encryption was added get one on their next login.
+
+### I forgot my password.
+On the login screen press **forgot password?**, type your email, your recovery code and a new password. Your chats stay. Lost the password **and** the code? Then your chats and her memory can't be decrypted, not even from a backup. Nobody can get them back, including me. [Manage](3-Manage#forgot-your-password).
 
 ## Hardware
 
@@ -93,7 +99,7 @@ The Linux steps should work with Docker Desktop, on the CPU. Honestly i don't ow
 Let Express pick. It reads your VRAM and takes a conservative quant. The [table](2-Install#picking-a-different-model) shows what it picks and what you can step up to if there's room.
 
 ### Do I need a second model for memory or lore?
-No. Lore lookup and cross-chat recall are plain text matching - keyword/IDF over the corpus, SQL `LIKE` over your history. No embedder. The only extra model is the tiny one that names your chats, and it sits on the CPU.
+No. Lore lookup and cross-chat recall are plain text matching - keyword/IDF over the corpus, plain substring search over your (decrypted) history. No embedder. The only extra model is the tiny one that names your chats, and it sits on the CPU.
 
 ### Why is the first start so slow?
 It's downloading her brain, 2 to 12 GB. Watch it with `./JunOS/start.sh logs ollama`. After that a start is 30-90 seconds.
@@ -118,10 +124,16 @@ No. If you push her far enough she leaves, and the door stays shut 5 minutes the
 `VOICE=off` in `.env`, restart. Text only. `KARAOKE=off` likewise.
 
 ### Can I talk to her instead of typing?
-Yes. Turn on the mic; it goes through Whisper on the CPU. `STT_MODEL` and `STT_LANG` in `.env` pick the size and language.
+Yes. Turn on the mic in **Settings > Voice**. With a model that accepts audio she hears your voice directly, and Whisper writes down what you said in the background so the chat history has it. With a model that can't, Whisper turns your voice into text first. `STT_MODEL` and `STT_LANG` in `.env` pick Whisper's size and language.
+
+### She ignores me when I talk.
+She's trying not to answer when you're talking to someone else in the room, and sometimes she guesses wrong. Turn on **Hear everything** in **Settings > Voice** and she answers every word the mic picks up.
 
 ### Can I dress her up?
-Yes. There's a wardrobe, and she has opinions about it.
+Yes. Take her to Annalie's shop, where she tries things on, and she has opinions about it. You can also just ask her to change in chat.
+
+### Can I take her out?
+Yes: shopping, karaoke, lunch or dinner, or a few hands of blackjack. It's her call though, so ask her and if she says yes she takes you there. [Dates](8-Dates).
 
 ### Can I load game mods?
 Yes. Mod zips load straight into the browser, not all mods are compatible but most of them works!
@@ -141,7 +153,7 @@ Yes. The first account signs up freely; everyone after needs the registration ke
 It's in `JunOS/.env` as `OMEGA_REGISTRATION_KEY`, in plain text. Change it to whatever you like and restart.
 
 ### How do I start over?
-**Settings > Factory Reset** wipes every chat, memory and setting on your account and keeps the account. To wipe the whole install: [Uninstall](4-Uninstall).
+**Settings > Account > Factory Reset** wipes every chat, memory and setting on your account and keeps the account. To wipe the whole install: [Uninstall](4-Uninstall).
 
 ## Keeping her running
 

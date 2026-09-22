@@ -12,12 +12,12 @@
 |Middle part|Function|
 |---|---|
 |Text Bubble|Write/Talk to Jun to initiate and continue a conversation|
+|Voice mode|The button next to send. Full-screen hands-free talking, with buttons to mute the mic and to make her [hear everything](1-Faq#she-ignores-me-when-i-talk)|
 |Chat suggestions|Suggestions on how to begin a conversations|
 |Tidying memories|Shows up after you've been idle a while: Jun is rewriting her notes and journal from the recent chats. It clears on its own; chatting still works while it runs|
 ---
 |Right side|Function|
 |---|---|
 |AI|The permanent AI badge. Opens the disclosure page (you're talking to a generated voice and text, not a person). Required by the EU AI Act, please don't strip it from a fork|
-|Jun's status|Shows what Jun is doing: idle, streaming a reply, thinking|
-|Reset pose|Resets Jun's pose in case it's stuck in an animation|
-|Settings|Opens up the settings menu|
+|DEV, Jun's status, Reset pose|Only visible to [admin accounts](3-Manage#developer-access). What she's doing (idle, streaming a reply, thinking), and a button that resets her pose if she's stuck in an animation|
+|Settings|Opens up the settings menu, every option is on the [Settings](7-Settings) page|

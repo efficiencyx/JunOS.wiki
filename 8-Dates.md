@@ -1,0 +1,66 @@
+# Dates
+
+Jun doesn't live only in the chat window. She can go shopping with you, sing karaoke, eat out, or deal you a few hands of blackjack.
+
+The catch: **it's her call.** You can ask, she can say no. She'll also ask you out herself now and then.
+
+---
+
+## How to ask her
+
+Two ways, both end up in the same place:
+
+* **Just ask in chat.** "Wanna go get dinner?" works. If she agrees, she finishes her line and takes you there.
+* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Handy on smaller models, which sometimes say yes in words and then forget to actually go.
+
+She won't go anywhere while you're idle, and you can't open the date pages by typing their address: without her yes they send you straight back to the chat. Coming back to the chat ends the trip, so the next outing needs a new yes.
+
+### Force her
+
+For admins there's also a **Force her** button next to each **Ask her**. It skips the asking and opens the place directly. On a single-user install where you'd rather not ask permission at all, set this in `.env` and restart:
+
+```
+FREE_ROAM=on
+```
+
+That removes the "her call" part completely and shows the **Force her** buttons to every account.
+
+---
+
+## Annalie's shop
+
+Her wardrobe. Clothing layers, colors and decals, and she tries things on and tells you what she thinks of each change. Whatever she ends up wearing, she keeps wearing back home, and you can save looks to put back on later.
+
+Your [game mods](1-Faq#can-i-load-game-mods) show up here too.
+
+## Karaoke night
+
+Bring a song: an `.mp3` or `.wav` file from your computer. She splits it into the music and the vocals, fetches timed lyrics online from lrclib.net (only the song's title, artist, album and length go out, read from the file's tags or its name), and then you sing.
+
+Pick how:
+
+* **Solo** - you sing the whole song, then Jun takes over.
+* **Sing together** - both of you, every line.
+* **Pick our lines** - after loading you choose who sings each line.
+
+Lyrics not found, or wrong? **use my own lyrics file** takes an `.lrc` or `.txt`. At the end she scores your take, and remembers it.
+
+Needs the karaoke service (`KARAOKE=on`, the default). If it's off or still starting, she'll tell you the room is closed. Splitting a song takes seconds on a graphics card and minutes on the CPU.
+
+## Eating out
+
+Lunch before 4 pm, dinner after. She picks one of three restaurants, and the same date always gets the same one.
+
+You tap your dish on the menu, **Call the waiter**, and she orders **her own** food. You don't get to order for her. Chat across the table, then **Ask for the bill** to walk home. She remembers the date afterwards, including what you both had.
+
+## Blackjack
+
+Played at home, on the chat page, so there's no trip. You hit or stand, then she makes her move, turn by turn until both of you stand or somebody busts. She plays her own hand with no dealer rules (yes, she might stand on 12), and reacts to every hand.
+
+---
+
+## Things to know
+
+* **Nothing said on a date is saved as chat history.** The restaurant and the card table are kept out of your conversations. After a restaurant date or a karaoke take she saves a short memory note instead, so she can bring it up later.
+* **Replies are quicker there on purpose.** She doesn't think before answering on the date page or at the table, so a move doesn't take 20 seconds.
+* **She said yes but nothing opened?** Smaller models sometimes agree in words and never actually leave. Use **Ask her** from Settings instead of typing, it gets her to actually go much more often. See [Common Fixes](9-Common-Fixes#she-said-yes-but-we-didnt-go).

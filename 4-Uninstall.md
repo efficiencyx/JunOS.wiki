@@ -61,3 +61,5 @@ docker run --rm -v omega_omega_state:/state -v "$HOME":/in alpine \
 ```
 
 The volume is `omega_omega_state` whatever the install folder was called (the Compose project is named `omega`); `docker volume ls` confirms it.
+
+The chats and memories in that backup are encrypted. They only open again with each account's password or recovery code, so keep those if you plan to come back.

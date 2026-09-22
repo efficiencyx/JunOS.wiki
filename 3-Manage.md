@@ -11,6 +11,7 @@ Everything here assumes the install folder is called `JunOS` and sits in the fol
 | Change a setting | [Changing a setting](#changing-a-setting) |
 | Give her a bigger/smaller brain | [Swapping the model](#swapping-the-model) |
 | Add or remove people | [Accounts](#accounts) |
+| Get back in after forgetting a password | [Forgot your password](#forgot-your-password) |
 | Keep my chats safe | [Backups](#backups) |
 | Get the newest version | [Updating](#updating) |
 
@@ -25,7 +26,7 @@ Two very different layouts, because Linux runs her in Docker and Windows doesn't
 | What | Where |
 |---|---|
 | Code, `.env`, `start.sh` | the `JunOS` folder |
-| Accounts, chats, memories, settings | Docker volume `omega_omega_state`, mounted at `/var/lib/omega` inside the php container (the database is `omega.sqlite`) |
+| Accounts, chats, memories, settings | Docker volume `omega_omega_state`, mounted at `/var/lib/omega` inside the php container (the database is `omega.sqlite`, her notes are in `memory/`) |
 | Downloaded model weights | Docker volume `omega_ollama_data` |
 | Logs | inside the containers, read with `./JunOS/start.sh logs` |
 
@@ -40,7 +41,7 @@ Everything is inside the `JunOS` folder.
 | What | Where |
 |---|---|
 | Code, `.env`, `start.ps1` | `JunOS\` |
-| Accounts, chats, memories, settings | `JunOS\runtime\state\omega.sqlite` |
+| Accounts, chats, memories, settings | `JunOS\runtime\state\` (the database is `omega.sqlite`, her notes are in `memory\`) |
 | Downloaded model weights | `JunOS\runtime\ollama-models\` |
 | Logs | `JunOS\runtime\logs\` |
 | Portable PHP | `JunOS\runtime\php\` |
@@ -72,8 +73,11 @@ If you said **no** to the docker group during the install, every one of those ne
 Every start prints which card she landed on:
 
 ```
-ollama is running on: NVIDIA GeForce RTX 3060 (cuda, 12.0 GiB)
+ollama is running on:
+  NVIDIA GeForce RTX 3060 (cuda, 12.0 GiB)
 ```
+
+If the second line says `CPU. no GPU at all, ollama gave up on the card` and you have one, see [NVIDIA](2-Install#nvidia) or [AMD](2-Install#amd).
 
 Anything you type after the subcommand is passed to Docker Compose untouched, so `./JunOS/start.sh logs --tail 50 php` works, and a bare `./JunOS/start.sh --build php` rebuilds just the web container.
 
@@ -144,6 +148,7 @@ A few that matter for day-to-day running:
 | `VOICE=off` | no speech. Stops the TTS service from starting at all |
 | `KARAOKE=off` | no song splitting. On Linux this also skips building a large container image |
 | `FLEE_BANS=off` | she can no longer time you out for being awful to her, see [She walked out on me](#she-walked-out-on-me) |
+| `FREE_ROAM=on` | she no longer decides when you go out, every account gets the **Force her** buttons, see [Dates](8-Dates) |
 | `OMEGA_NUM_CTX=` | how much conversation she keeps in her head. Bigger costs VRAM |
 | `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her. Needs `OMEGA_ALLOW_INSECURE_PUBLIC_HTTP=1` too, and read the warning on the [install page](2-Install#letting-your-phone-in) first |
 
@@ -204,7 +209,15 @@ Keep the empty line there. An empty value is read as "you meant this", and updat
 
 Only do this if she's bound to `127.0.0.1`, or you trust everyone on your network. It's not a password.
 
-### Deleting an account, or resetting a password
+### Forgot your password
+
+On the login screen press **forgot password?**, then type the account's email, its recovery code and a new password. The chats and memories stay, you're signed out everywhere else, and the same recovery code keeps working afterwards. Five tries an hour, then it makes you wait.
+
+The recovery code is shown once at signup (older accounts got theirs on the first login after the encryption update). Lost both the password and the code? Then that account's chats and memory can't be opened any more. Not by you, not by an admin, not from a backup. The only way forward is a new account.
+
+**Do not reset a password by editing the database.** The password also unlocks the account's encryption key, so a password written straight into the `users` table lets the login through the first check and then fails with "Your data key would not open. Use your recovery code." Use the recovery code instead.
+
+### Deleting an account
 
 There's no admin screen for this, on purpose - it's a one-user-per-house program. You do it in the database.
 
@@ -220,34 +233,28 @@ docker exec -i omega-php php -r 'foreach ((new PDO("sqlite:/var/lib/omega/omega.
 .\JunOS\runtime\php\php.exe -r 'foreach ((new PDO("sqlite:JunOS/runtime/state/omega.sqlite"))->query("SELECT id, email, role FROM users") as $u) echo "$u[id]  $u[email]  $u[role]\n";'
 ```
 
-Same command with the query swapped does the rest. Removing someone by the id the listing printed:
+Removing someone by the id the listing printed:
 
 ```sh
 docker exec -i omega-php php -r 'echo (new PDO("sqlite:/var/lib/omega/omega.sqlite"))->exec("DELETE FROM users WHERE id = 3"), " row(s)\n";'
 ```
 
-Setting a new password for them:
+On Windows it's the same line with `.\JunOS\runtime\php\php.exe -r` in front of the quoted code and `sqlite:JunOS/runtime/state/omega.sqlite` as the path.
 
-```sh
-docker exec -i omega-php php -r '$db = new PDO("sqlite:/var/lib/omega/omega.sqlite"); $st = $db->prepare("UPDATE users SET password_hash = ? WHERE id = ?"); $st->execute([password_hash("the new password", PASSWORD_DEFAULT), 3]);'
-```
-
-On Windows it's the same two lines with `.\JunOS\runtime\php\php.exe -r` in front of the quoted code and `sqlite:JunOS/runtime/state/omega.sqlite` as the path.
-
-Two warnings. Take a [backup](#backups) before anything with the word DELETE in it. And deleting the user leaves their conversations behind, orphaned to a user id nobody holds any more - if you want those gone too, sign in as them and run Factory Reset first, then delete the account.
+Two warnings. Take a [backup](#backups) before anything with the word DELETE in it. And deleting the user leaves their conversations and memory files behind, orphaned to a user id nobody holds any more (still encrypted, so nobody can read them either) - if you want those gone too, sign in as them and run Factory Reset first, then delete the account.
 
 On Windows, stop her before writing to the database, so the web server and the memory worker aren't holding it open. On Linux the `docker exec` goes through the same container the app runs in, so it's safe while she's up.
 
 ### Factory reset (one account)
 
-In the app: **Settings > Factory Reset**. It erases every conversation, memory, relationship score, wardrobe preset and preference belonging to the account you're signed in as, and signs out your other sessions. The account and the password survive. Other accounts are untouched.
+In the app: **Settings > Account > Factory Reset**. It erases every conversation, memory, relationship score, wardrobe preset and preference belonging to the account you're signed in as, and signs out your other sessions. The account and the password survive. Other accounts are untouched.
 
 There is no undo. Back up first if you might want it back.
 
 ### Developer access
 
 Should i even mention this if i want this to be secret?
-Well you ventured into the wiki and read all the yap before this so i think you deserve it. here you go: Admin is a hidden role that unlocks the developer panel, the on-screen stats HUD, mood editing, and the dataset review tool (SIKE! that's for my testers only!). It's off unless you deliberately turn it on.
+Well you ventured into the wiki and read all the yap before this so i think you deserve it. here you go: Admin is a hidden role that unlocks the developer panel, the on-screen stats HUD, mood editing, her status pill and the reset-pose button in the top bar, the **Force her** buttons in [Dates](8-Dates), and the dataset review tool (SIKE! that's for my testers only!). It's off unless you deliberately turn it on.
 
 1. Add a key of your choosing to `.env`, then restart:
 
@@ -272,7 +279,7 @@ If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. Clearing 
 
 ## Backups
 
-The whole of her - accounts, chats, memories, relationship state, wardrobe - is one SQLite file. Model weights are not worth backing up; they re-download.
+The whole of her - accounts, chats, memories, relationship state, wardrobe - is one folder: the SQLite database plus her memory notes next to it. The commands below copy the whole folder. Model weights are not worth backing up; they re-download.
 
 **Linux**, with her stopped:
 
@@ -301,7 +308,7 @@ Restore by copying it back over `JunOS\runtime\state`.
 
 Copying the database while she's running can catch a half-written write. Stop her first, it takes four seconds.
 
-And the boring reminder: that file is every conversation you have ever had with her, in plain readable text. Back it up somewhere you'd be comfortable having read out loud.
+And the boring reminder: chats and memories inside the backup are encrypted, but only with a key your password or recovery code unlocks. **The backup is useless without one of them**, so keep the recovery code somewhere safe (not in the same place as the backup). Emails, relationship scores and the wardrobe are stored unencrypted, and a backup made before the encryption update is plain readable text. Store it like you'd store a diary.
 
 ---
 
