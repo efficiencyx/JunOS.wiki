@@ -99,7 +99,7 @@ The Linux steps should work with Docker Desktop, on the CPU. Honestly i don't ow
 Let Express pick. It reads your VRAM and takes a conservative quant. The [table](2-Install#picking-a-different-model) shows what it picks and what you can step up to if there's room.
 
 ### Do I need a second model for memory or lore?
-No. Lore lookup and cross-chat recall are plain text matching - keyword/IDF over the corpus, plain substring search over your (decrypted) history. No embedder. The only extra model is the tiny one that names your chats, and it sits on the CPU.
+No. Lore lookup, picking which notes she reads and cross-chat recall are all plain text matching - keyword/IDF over the lore and over her notes, word matching over your (decrypted) history. No embedder. The only extra model is the tiny one that names your chats, and it sits on the CPU.
 
 ### Why is the first start so slow?
 It's downloading her brain, 2 to 12 GB. Watch it with `./JunOS/start.sh logs ollama`. After that a start is 30-90 seconds.
@@ -116,6 +116,8 @@ Speculative decoding. A small model guesses ahead, Jun checks the guesses in one
 
 ### Does she remember things?
 Yes. She'll bring up things you said in other chats, and while you're away a background worker rewrites her notes and journal. It's not the context window - a huge context won't make her remember last week.
+
+Once she has more notes than fit in one turn, she reads the newest few plus the ones that share words with what you just said. So a note she skipped a minute ago comes back as soon as you mention its topic.
 
 ### She walked out and won't talk to me. Bug?
 No. If you push her far enough she leaves, and the door stays shut 5 minutes the first time, doubling up to 30. A day of good behaviour resets it. `FLEE_BANS=off` disables the lockout. [Manage](3-Manage#she-walked-out-on-me).
