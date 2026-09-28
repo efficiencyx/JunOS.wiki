@@ -74,6 +74,10 @@ Something between you and her is buffering. Only happens if you put her behind y
 
 You hit the rate limit (90 messages a minute, two open replies at a time). Wait a minute. If you're scripting her or sharing one IP with a lot of people, the limits are in `webapp/api/chat.php` and the nginx config.
 
+## Certificate warning right after turning on HTTPS
+
+Expected for the first minute or so on a fresh `prod` install. The web server starts on a temporary self-signed certificate so Let's Encrypt can reach it, and switches to the real one by itself once it's issued, no restart needed. If the warning is still there after a few minutes, run `./JunOS/start.sh logs certbot`: it says why. Almost always the domain doesn't point at this machine yet, or port 80 isn't reachable from the internet. It keeps retrying on its own (after 1, 4 and 16 minutes, then hourly), so fix that and wait.
+
 ## A setting in `.env` did nothing
 
 `.env` is only read on start. Restart her.

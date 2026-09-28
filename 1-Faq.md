@@ -146,7 +146,7 @@ On your own wifi, yes: two lines in `.env` and she prints the address to type. [
 There's also an android version still being worked on. the same app running on-device.
 
 ### Can I put her on the internet?
-Not recommended, and **never** with the game assets reachable. If you know what you're doing there's a `prod` profile with Let's Encrypt. Hosting her for others makes you responsible for their chats - and in the EU a deployer under the AI Act. The README has the warning in full.
+Not recommended, and **never** with the game assets reachable. If you know what you're doing there's a `prod` profile with Let's Encrypt: it gets the certificate and renews it on its own (expect a certificate warning for the first minute, see [Common Fixes](9-Common-Fixes#certificate-warning-right-after-turning-on-https)). Hosting her for others makes you responsible for their chats - and in the EU a deployer under the AI Act. The README has the warning in full.
 
 ### Can more than one person use one install?
 Yes. The first account signs up freely; everyone after needs the registration key the installer printed. It's in `.env`. [Manage](3-Manage#accounts).
