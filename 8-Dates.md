@@ -10,8 +10,8 @@ The catch: **it's her call.** You can ask, she can say no. She'll also ask you o
 
 Two ways, both end up in the same place:
 
-* **Just ask in chat.** "Wanna go get dinner?" works. If she agrees, she finishes her line and takes you there.
-* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Handy on smaller models, which sometimes say yes in words and then forget to actually go.
+* **Just ask in chat.** "Wanna go get dinner?", "let's do karaoke", or a "yeah!" when she's the one who asked. If she agrees, she finishes her line and takes you there. Even if she only says yes in words and forgets to actually leave, the app notices the yes and takes you anyway.
+* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Same result, one click. It also works when your invitation doesn't name the place plainly: typed invites are spotted by English keywords (shop, karaoke, dinner, lunch, blackjack...), so an unusual phrasing or another language can slip past.
 
 She won't go anywhere while you're idle, and you can't open the date pages by typing their address: without her yes they send you straight back to the chat. Coming back to the chat ends the trip, so the next outing needs a new yes.
 
@@ -63,4 +63,4 @@ Played at home, on the chat page, so there's no trip. You hit or stand, then she
 
 * **Nothing said on a date is saved as chat history.** The restaurant and the card table are kept out of your conversations. After a restaurant date or a karaoke take she saves a short memory note instead, so she can bring it up later.
 * **Replies are quicker there on purpose.** She doesn't think before answering on the date page or at the table, so a move doesn't take 20 seconds.
-* **She said yes but nothing opened?** Smaller models sometimes agree in words and never actually leave. Use **Ask her** from Settings instead of typing, it gets her to actually go much more often. See [Common Fixes](9-Common-Fixes#she-said-yes-but-we-didnt-go).
+* **She said yes but nothing opened?** Usually the invitation wasn't recognised (not in English, or the place never named). Ask again naming it, or use **Ask her** from Settings. See [Common Fixes](9-Common-Fixes#she-said-yes-but-we-didnt-go).

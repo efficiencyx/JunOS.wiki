@@ -52,7 +52,7 @@ The password was accepted but it can't unlock the account's encryption key. That
 
 ## She said yes but we didn't go
 
-Smaller models sometimes agree in words and never actually take you anywhere. Ask through **Settings > Dates > Ask her** instead of typing it, that phrasing gets her to actually go much more often. If you're an admin, or have `FREE_ROAM=on`, **Force her** skips the question. More in [Dates](8-Dates).
+A yes in words is normally enough now: when your message is an invitation, the app takes you there even if she forgets to. What it can miss is the invitation itself. It looks for English words naming the place (shop, karaoke, dinner, lunch, blackjack...), so try again naming it plainly, or use **Settings > Dates > Ask her**, which always counts. A "no", "later" or "tomorrow" anywhere in her answer counts as a no. If you're an admin, or have `FREE_ROAM=on`, **Force her** skips the question. More in [Dates](8-Dates).
 
 ## The shop / karaoke page sends me back to the chat
 
