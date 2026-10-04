@@ -149,7 +149,7 @@ There's also an android version still being worked on. the same app running on-d
 Not recommended, and **never** with the game assets reachable. If you know what you're doing there's a `prod` profile with Let's Encrypt: it gets the certificate and renews it on its own (expect a certificate warning for the first minute, see [Common Fixes](9-Common-Fixes#certificate-warning-right-after-turning-on-https)). Hosting her for others makes you responsible for their chats - and in the EU a deployer under the AI Act. The README has the warning in full.
 
 ### Can more than one person use one install?
-Yes. The first account signs up freely; everyone after needs the registration key the installer printed. It's in `.env`. [Manage](3-Manage#accounts).
+Yes. The first account signs up freely as long as she only listens on this machine; everyone after needs the registration key the installer printed. It's in `.env`. [Manage](3-Manage#accounts).
 
 ### I forgot the registration key.
 It's in `JunOS/.env` as `OMEGA_REGISTRATION_KEY`, in plain text. Change it to whatever you like and restart.

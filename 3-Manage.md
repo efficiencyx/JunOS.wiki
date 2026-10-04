@@ -191,7 +191,7 @@ If she answers slowly after a swap, she probably didn't fit on the card: see [Is
 
 ### The registration key
 
-The **first** account on a fresh install signs up with no key. Every account after that needs the key the installer generated and printed at the end. It lives in `.env`:
+The **first** account on a fresh install signs up with no key, as long as she only listens on this machine (`BIND_ADDR=127.0.0.1`, the default). Opened her to your network before making your account? Then the first one needs the key too. Every account after that needs the key the installer generated and printed at the end. It lives in `.env`:
 
 ```
 OMEGA_REGISTRATION_KEY=a1b2c3d4e5f6...

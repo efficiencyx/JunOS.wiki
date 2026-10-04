@@ -45,13 +45,23 @@ Same shape as the Windows one - it asks before each destructive step:
 3. **Also delete the Docker volumes?** This is the one that matters: those volumes hold every account, every conversation, every memory and the downloaded weights, and they normally survive a reinstall. Say `n` and a later reinstall picks up exactly where you left off.
    Say `y` and it **tars the state volume to `~/jun-backup-<date>.tar.gz` before deleting it**, with the stack already down so the database isn't mid-write. The weights aren't backed up, they re-download.
 4. **Also remove the Docker images?** They rebuild on a reinstall. Yes saves a few GB.
-5. It deletes the `JunOS` folder.
+5. **Remove you from the docker group?** Only asked if the installer added you. It takes effect at your next login.
+6. **Restore the port setting?** Only asked if you're on rootless Docker and the installer let normal programs use port 80 and up. This puts the old value back.
+7. It deletes the `JunOS` folder.
 
-`./JunOS/uninstall.sh -y` skips every question and takes all of it: containers, volumes, images, folder. The backup tarball is still written.
+`./JunOS/uninstall.sh -y` skips every question and takes all of it: containers, volumes, images, the system changes, folder. The backup tarball is still written.
 
 Add `sudo` in front if you said no to the docker group during the install.
 
-**Left behind on purpose:** Docker, git, any Python installed for the asset extraction, and your docker group membership. Package manager's job, not ours.
+**Left behind on purpose:** Docker, git and any Python installed for the asset extraction. Package manager's job, not ours.
+
+Installed before the uninstaller learned to undo the system changes? Then it has no record of them, and you undo them by hand:
+
+```sh
+sudo gpasswd -d "$USER" docker
+sudo rm /etc/sysctl.d/99-jun-unprivileged-ports.conf
+sudo sysctl net.ipv4.ip_unprivileged_port_start=1024
+```
 
 Restoring that backup later, into a fresh install that's stopped:
 
