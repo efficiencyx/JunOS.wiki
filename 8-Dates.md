@@ -51,7 +51,11 @@ Needs the karaoke service (`KARAOKE=on`, the default). If it's off or still star
 
 Lunch before 4 pm, dinner after. She picks one of three restaurants, and the same date always gets the same one.
 
-You tap your dish on the menu, **Call the waiter**, and she orders **her own** food. You don't get to order for her. Chat across the table, then **Ask for the bill** to walk home. She remembers the date afterwards, including what you both had.
+You tap your dish on the menu, **Call the waiter**, and she orders **her own** food. You don't get to order for her.
+
+Then you wait, like at a real restaurant. Drinks come out in about half a minute, a steak or a risotto takes three to four, and the ticket above the chat box shows how long is left. Talk to her while the kitchen works. Go quiet and she'll fill the silence herself. Admins (or everyone with `FREE_ROAM=on`) get a **Skip the wait** button.
+
+Once the food arrives, eat and chat across the table, then **Ask for the bill** to walk home. She remembers the date afterwards, including what you both had.
 
 ## Blackjack
 
