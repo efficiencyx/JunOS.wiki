@@ -35,7 +35,7 @@ Only what you ask for. **During install** it downloads tools and code. **On firs
 No. No analytics, no crash reports, no usage ping, no update check. Nothing reports back to this project. An older build had a `TELEMETRY` knob, it's gone. If you ever find anything `TELEMETRY`-related in an install, something has gone TERRIBLY wrong, Follow the details in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
 
 ### Where are my chats?
-On your machine, in one SQLite database plus a folder of memory notes. The chats, titles, saved settings and her memory are encrypted with a key that belongs to your account, so the file alone isn't readable. Your email, the relationship gauges and the wardrobe are not encrypted. Where exactly, and how to back it up: [Manage](3-Manage#where-everything-lives).
+On your machine, in one SQLite database plus a folder of memory notes. The chats, titles, saved settings, her memory and the reason she gave if she ever walked out on you are encrypted with a key that belongs to your account, so the file alone isn't readable. Your email, the relationship gauges and the wardrobe are not encrypted. Where exactly, and how to back it up: [Manage](3-Manage#where-everything-lives).
 
 ### Do I need an account anywhere?
 No. The account you create is local to your install. The email can be fake, but you'll need to type the same one again if you ever use your recovery code.

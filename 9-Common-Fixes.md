@@ -38,7 +38,7 @@ Her body wasn't extracted from the game. [Install her body later](2-Install#inst
 ## The mic doesn't work
 
 * The browser has to be allowed to use the mic. Check the little icon in the address bar.
-* On a phone over plain `http://` (your home wifi, not `localhost`) most browsers refuse the mic entirely. That's the browser, not her.
+* On a phone, use the `https://` address the launcher printed and click through the certificate warning. Browsers only give the mic to HTTPS pages.
 * She hears you but won't answer? She thinks you're talking to someone else in the room. Turn on **Hear everything** in **Settings > Voice**.
 * She keeps cutting herself off: she's hearing her own voice through your speakers. Use headphones, or turn off **Interrupt her**.
 
@@ -73,6 +73,10 @@ Something between you and her is buffering. Only happens if you put her behind y
 ## "Too many requests" while chatting
 
 You hit the rate limit (90 messages a minute, two open replies at a time). Wait a minute. If you're scripting her or sharing one IP with a lot of people, the limits are in `webapp/api/chat.php` and the nginx config.
+
+## "Your connection is not private"
+
+Expected. She always runs on HTTPS, with a certificate your install made for itself, and nobody vouches for that one. Click **Advanced** and **Proceed** (Firefox: **Accept the Risk and Continue**); the connection is encrypted either way. Chrome asks again after a while, and when her address changes (new wifi address, new `BIND_ADDR`) she makes a new certificate, so expect one more warning.
 
 ## Certificate warning right after turning on HTTPS
 

@@ -104,14 +104,15 @@ There is no `restart` on Windows. Run `stop`, then start her again. (Starting he
 
 ```
   ▸ service status
+    ✓ caddy      running (pid 18240)
     ✓ php        running (pid 18244)
     ✓ memory     running (pid 18250)
     ✓ tts        running (pid 18260)
     ✓ ollama     running (pid 17012)
-    ✓ web UI     http://127.0.0.1:8080
+    ✓ web UI     https://127.0.0.1:8080
 ```
 
-`memory` is the background worker that tidies chats into long-term memories. `llamacpp` only shows up if you switched provider.
+`caddy` is the web server that does the HTTPS. `memory` is the background worker that tidies chats into long-term memories. `llamacpp` only shows up if you switched provider.
 
 ---
 
@@ -150,7 +151,7 @@ A few that matter for day-to-day running:
 | `FLEE_BANS=off` | she can no longer time you out for being awful to her, see [She walked out on me](#she-walked-out-on-me) |
 | `FREE_ROAM=on` | she no longer decides when you go out, every account gets the **Force her** buttons, see [Dates](8-Dates) |
 | `OMEGA_NUM_CTX=` | how much conversation she keeps in her head. Bigger costs VRAM |
-| `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her. Needs `OMEGA_ALLOW_INSECURE_PUBLIC_HTTP=1` too, and read the warning on the [install page](2-Install#letting-your-phone-in) first |
+| `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her (still HTTPS, the phone gets the same certificate warning). Read the warning on the [install page](2-Install#letting-your-phone-in) first |
 
 `.env` holds your registration key and, if you use OpenRouter, an API key. Keep it to `chmod 600` on Linux (the installer does this) and don't paste it into an issue.
 
@@ -273,7 +274,7 @@ Without `OMEGA_DEV_KEY` in `.env` the unlock is refused no matter what you type.
 
 Jun can end a conversation and refuse to talk for a bit. It's deliberate. The lockout starts at 5 minutes and doubles each time it happens, capped at 30. A day without one resets the counter. history, settings and the rest of the app keep working the whole time if you decide to rip the lockout screen.
 
-If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
+If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. The reason she gave for leaving is stored encrypted, like the chats. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
 
 ---
 
@@ -355,7 +356,7 @@ ollama ps                             # Windows, in a new terminal
 
 `100% GPU` in the `PROCESSOR` column is what you want. `73% GPU` or `100% CPU` means the model didn't fit and the rest is running on the processor, which is why she's slow. Either pick a smaller row from the [model table](2-Install#picking-a-different-model) or close whatever else is eating VRAM.
 
-**3. Is the web UI answering?** <https://localhost> on Linux, <http://127.0.0.1:8080> on Windows. The first reply after a start is always slow - the model is being loaded into the card. The second one tells you the truth about her speed.
+**3. Is the web UI answering?** <https://localhost> on Linux, <https://127.0.0.1:8080> on Windows (the certificate warning is expected, click through it). The first reply after a start is always slow - the model is being loaded into the card. The second one tells you the truth about her speed.
 
 For the specific "she's slow and I want her faster" conversation, see [Performance](5-Performance).
 
