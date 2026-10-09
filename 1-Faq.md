@@ -24,7 +24,7 @@ Long answer: If you just want to chat with her you do not need the game. If you 
 No. Not in a fork, nowhere. They're for your own use only. That's the deal with the game's creator that makes this project possible.
 
 ### What's the license?
-MIT for the code. Her art is not included and not covered - see the NOTICE in [`LICENSE`](https://github.com/efficiencyx/JunOS/blob/main/LICENSE).
+Apache-2.0 for the code, see [`LICENSE`](https://github.com/efficiencyx/JunOS/blob/main/LICENSE). Her art is not included and not covered - the rules for it are in [`NOTICE`](https://github.com/efficiencyx/JunOS/blob/main/NOTICE).
 
 ## Privacy
 
