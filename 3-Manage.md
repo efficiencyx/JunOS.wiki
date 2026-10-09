@@ -89,7 +89,9 @@ GPU=cpu ./JunOS/start.sh      # also: GPU=nvidia, GPU=amd
 
 ### Windows
 
-Run these from the folder above `JunOS`:
+The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has **Start**, **Stop**, **Open Jun OS**, **Open folder**, **Logs**, **Update** and **Uninstall** buttons. No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
+
+The terminal way, from the folder above `JunOS`:
 
 | What | Command |
 |---|---|
