@@ -315,7 +315,9 @@ And the boring reminder: chats and memories inside the backup are encrypted, but
 
 ## Updating
 
-Run the same one-liner you installed with. It finds the existing folder, pulls the newest code into it, and restarts her. Your `.env`, your accounts and your chats are kept.
+Run the same one-liner you installed with. It finds the existing folder, moves it to the newest version on its release channel, and restarts her. Your `.env`, your accounts and your chats are kept.
+
+The channel is `JUN_CHANNEL` in `.env`: `stable` (newest full release, the default), `latest` (newest release, pre-releases included) or `experimental` (`main`). Change it there, or for one run put `JUN_CHANNEL=latest` in front of the Linux line (`set JUN_CHANNEL=latest` in Command Prompt first on Windows). Installs from before channels existed stay on `experimental` until you pick. She never steps back to an older release on her own. The [install page](2-Install#updating-her) has the details.
 
 **Linux:**
 
@@ -331,7 +333,7 @@ powershell irm https://raw.githubusercontent.com/efficiencyx/JunOS/main/install.
 
 It runs from wherever you are - inside the `JunOS` folder or in the folder above it, both work, it walks up looking for the install before it considers cloning a second one.
 
-If it says it couldn't fast-forward, you have local edits or a branch of your own, and it keeps the code that's on disk rather than stomping on it. Sort the git state out yourself and re-run:
+If it says files were changed by hand or it couldn't fast-forward, you have local edits or a branch of your own, and it keeps the code that's on disk rather than stomping on it. Sort the git state out yourself and re-run:
 
 ```sh
 git -C JunOS status

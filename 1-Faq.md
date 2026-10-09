@@ -163,7 +163,7 @@ It's in `JunOS/.env` as `OMEGA_REGISTRATION_KEY`, in plain text. Change it to wh
 [Manage](3-Manage#everyday-commands). `./JunOS/start.sh` / `stop` / `status` / `logs` on Linux, `powershell .\JunOS\start.ps1` with the same words on Windows.
 
 ### How do I update?
-Run the install one-liner again. It finds the existing folder, pulls, restarts. `.env`, accounts and chats are kept. [Manage](3-Manage#updating).
+Run the install one-liner again. It finds the existing folder, moves it along its release channel (Stable unless you picked otherwise), restarts. `.env`, accounts and chats are kept. [Manage](3-Manage#updating).
 
 ### How do I uninstall?
 `uninstall.ps1` on Windows, `uninstall.sh` on Linux. Both ask before every step. [Uninstall](4-Uninstall).
