@@ -25,9 +25,9 @@ Every start prints where she landed. If it says `CPU. no GPU at all, ollama gave
 * **NVIDIA:** the container toolkit is missing, or its device file is stale. If `nvidia-smi` works on the host, regenerate it with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` and restart. Full steps: [NVIDIA](2-Install#nvidia).
 * **AMD:** older Radeon cards need `HSA_OVERRIDE_GFX_VERSION` in `.env`. [AMD](2-Install#amd).
 
-## She's invisible
+## She's just a purple outline
 
-Her body wasn't extracted from the game. [Install her body later](2-Install#installing-her-body-later).
+That's the placeholder. Her body wasn't extracted from the game. [Install her body later](2-Install#installing-her-body-later).
 
 ## No voice
 
