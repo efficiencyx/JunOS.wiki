@@ -317,20 +317,20 @@ And the boring reminder: chats and memories inside the backup are encrypted, but
 
 ## Updating
 
-Run the same one-liner you installed with. It finds the existing folder, moves it to the newest version on its release channel, and restarts her. Your `.env`, your accounts and your chats are kept.
+On Windows press **Update** in the Jun OS app. Or run the installer again, `JunSetup.exe` or the same line you installed with: it finds the existing folder, moves it to the newest version on its release channel, and restarts her. Your `.env`, your accounts and your chats are kept.
 
 The channel is `JUN_CHANNEL` in `.env`: `stable` (newest full release, the default), `latest` (newest release, pre-releases included) or `experimental` (`main`). Change it there, or for one run put `JUN_CHANNEL=latest` in front of the Linux line (`set JUN_CHANNEL=latest` in Command Prompt first on Windows). Installs from before channels existed stay on `experimental` until you pick. She never steps back to an older release on her own. The [install page](2-Install#updating-her) has the details.
 
 **Linux:**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/efficiencyx/JunOS/main/install.sh | bash
+curl -fsSL https://github.com/efficiencyx/JunOS/releases/latest/download/install.sh | bash
 ```
 
-**Windows:**
+**Windows, from a terminal:**
 
 ```powershell
-powershell irm https://raw.githubusercontent.com/efficiencyx/JunOS/main/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell irm https://github.com/efficiencyx/JunOS/releases/latest/download/install.ps1 -OutFile install.ps1; powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 It runs from wherever you are - inside the `JunOS` folder or in the folder above it, both work, it walks up looking for the install before it considers cloning a second one.
