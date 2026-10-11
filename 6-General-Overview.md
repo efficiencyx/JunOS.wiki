@@ -7,6 +7,7 @@
 |New chat|Creates a new chat with Jun|
 |Search chats|Searches a chat by name|
 |Recent|A list of all the chats with Jun|
+|Achievements|25 of them, from *Yapper* to *Door Slammed*, grouped into chatting, outings, feelings and her habits. Each climbs Bronze, Silver, Gold, Diamond. They unlock nothing, they're for bragging, and some stay hidden until you stumble into one|
 |Host's name|Shows the logged user and when clicked it opens up the settings menu|
 ---
 |Middle part|Function|

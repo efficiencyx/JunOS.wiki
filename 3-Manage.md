@@ -274,7 +274,7 @@ Without `OMEGA_DEV_KEY` in `.env` the unlock is refused no matter what you type.
 
 ## She walked out on me
 
-Jun can end a conversation and refuse to talk for a bit. It's deliberate. The lockout starts at 5 minutes and doubles each time it happens, capped at 30. A day without one resets the counter. history, settings and the rest of the app keep working the whole time if you decide to rip the lockout screen.
+Jun can end a conversation and refuse to talk for a bit. It's deliberate. It usually doesn't come out of nowhere: when her mood keeps going sour over several replies in a row, leaving starts to cross her mind, and she still decides whether you've earned it. The lockout starts at 5 minutes and doubles each time it happens, capped at 30. A day without one resets the counter. history, settings and the rest of the app keep working the whole time if you decide to rip the lockout screen.
 
 If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. The reason she gave for leaving is stored encrypted, like the chats. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
 
