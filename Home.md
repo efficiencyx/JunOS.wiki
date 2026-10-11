@@ -1,13 +1,23 @@
-Welcome to the JunOS wiki!
+# Jun OS Wiki
 
-This wiki will include information on all the features of the project.
-### *Index*
-* [1 Faq](1-Faq)
-* [2 Install](2-Install)
-* [3 Manage](3-Manage)
-* [4 Uninstall](4-Uninstall)
-* [5 Performance](5-Performance)
-* [6 General Overview](6-General-Overview)
-* [7 Settings](7-Settings)
-* [8 Dates](8-Dates)
-* [9 Common Fixes](9-Common-Fixes)
+How to install Jun, keep her running, and fix her when she isn't.
+
+New here? Start with [Install](2-Install).
+
+## Setup
+
+* [Install](2-Install) - Windows, Linux, graphics cards, picking a model
+* [Manage](3-Manage) - starting, stopping, logs, settings, backups, updates
+* [Performance](5-Performance) - when she's slow
+* [Uninstall](4-Uninstall) - what gets removed and what stays
+
+## Using her
+
+* [General Overview](6-General-Overview) - the main screen
+* [Settings](7-Settings) - every option in the settings menu
+* [Dates](8-Dates) - going out with her
+
+## Help
+
+* [FAQ](1-Faq)
+* [Common Fixes](9-Common-Fixes)
