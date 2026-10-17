@@ -76,7 +76,13 @@ You hit the rate limit (90 messages a minute, two open replies at a time). Wait 
 
 ## "Your connection is not private"
 
-Expected. She always runs on HTTPS, with a certificate your install made for itself, and nobody vouches for that one. Click **Advanced** and **Proceed** (Firefox: **Accept the Risk and Continue**); the connection is encrypted either way. Chrome asks again after a while, and when her address changes (new wifi address, new `BIND_ADDR`) she makes a new certificate, so expect one more warning.
+She always runs on HTTPS, with a certificate signed by a small certificate authority your install made for itself. The browser warns until that authority is trusted on the device you're using. The installer offers to do it, and you can do it anytime:
+
+* **Linux:** `./JunOS/start.sh trust`, then restart the browser. It asks for your `sudo` password. For Chrome and Firefox it needs `certutil` (`libnss3-tools` on Ubuntu/Debian, `nss-tools` on Fedora, `nss` on Arch), it tells you when that's missing.
+* **Windows:** `powershell .\JunOS\start.ps1 trust` from the folder above `JunOS`, and click **Yes** on the Windows security warning about "Jun OS local CA". Edge and Chrome stop warning after a restart. Firefox only reads that store when `security.enterprise_roots.enabled` is `true` in `about:config`.
+* **A phone**, or you'd rather not: click **Advanced** and **Proceed** (Firefox: **Accept the Risk and Continue**). The connection is encrypted either way.
+
+The authority can only vouch for local names and private addresses, so trusting it doesn't let it vouch for any real website. When her address changes (new wifi address, new `BIND_ADDR`) she makes a new certificate with the same authority, so a trusting computer doesn't notice. If the launcher says *the local CA changed*, run the trust command again. The uninstaller takes it back out.
 
 ## Certificate warning right after turning on HTTPS
 

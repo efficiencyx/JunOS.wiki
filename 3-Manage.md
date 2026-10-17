@@ -46,6 +46,7 @@ Everything is inside the `JunOS` folder.
 | Logs | `JunOS\runtime\logs\` |
 | Portable PHP | `JunOS\runtime\php\` |
 | Which processes she started | `JunOS\runtime\pids.json` |
+| Her certificate and the authority that signs it | `JunOS\runtime\caddy\tls\` |
 
 Deleting the `JunOS` folder on Windows **does** take the chats and the weights with it. Back up first if you care: [Backups](#backups).
 
@@ -65,6 +66,7 @@ Run these from the folder above `JunOS`:
 | What's running | `./JunOS/start.sh status` |
 | Follow all logs | `./JunOS/start.sh logs` |
 | Follow one service's logs | `./JunOS/start.sh logs ollama` |
+| Make the browser trust her certificate | `./JunOS/start.sh trust` |
 
 `restart` rebuilds the containers before bringing them back up, so it's also what you run after pulling new code by hand.
 
@@ -99,6 +101,7 @@ The terminal way, from the folder above `JunOS`:
 | Start without opening the browser | `powershell .\JunOS\start.ps1 -NoBrowser` |
 | Stop | `powershell .\JunOS\start.ps1 stop` |
 | What's running | `powershell .\JunOS\start.ps1 status` |
+| Make the browser trust her certificate | `powershell .\JunOS\start.ps1 trust` |
 
 There is no `restart` on Windows. Run `stop`, then start her again. (Starting her twice in a row mostly works: the web server and the memory worker get replaced, and an Ollama that's already up is reused. `stop` first is the version that always does what you meant.)
 
@@ -153,7 +156,7 @@ A few that matter for day-to-day running:
 | `FLEE_BANS=off` | she can no longer time you out for being awful to her, see [She walked out on me](#she-walked-out-on-me) |
 | `FREE_ROAM=on` | she no longer decides when you go out, every account gets the **Force her** buttons, see [Dates](8-Dates) |
 | `OMEGA_NUM_CTX=` | how much conversation she keeps in her head. Bigger costs VRAM |
-| `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her (still HTTPS, the phone gets the same certificate warning). Read the warning on the [install page](2-Install#letting-your-phone-in) first |
+| `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her (still HTTPS, the phone gets a certificate warning to click through). Read the warning on the [install page](2-Install#letting-your-phone-in) first |
 
 `.env` holds your registration key and, if you use OpenRouter, an API key. Keep it to `chmod 600` on Linux (the installer does this) and don't paste it into an issue.
 
@@ -360,7 +363,7 @@ ollama ps                             # Windows, in a new terminal
 
 `100% GPU` in the `PROCESSOR` column is what you want. `73% GPU` or `100% CPU` means the model didn't fit and the rest is running on the processor, which is why she's slow. Either pick a smaller row from the [model table](2-Install#picking-a-different-model) or close whatever else is eating VRAM.
 
-**3. Is the web UI answering?** <https://localhost> on Linux, <https://127.0.0.1:8080> on Windows (the certificate warning is expected, click through it). The first reply after a start is always slow - the model is being loaded into the card. The second one tells you the truth about her speed.
+**3. Is the web UI answering?** <https://localhost> on Linux, <https://127.0.0.1:8080> on Windows (a certificate warning means her certificate isn't trusted here yet, see [Common Fixes](9-Common-Fixes#your-connection-is-not-private)). The first reply after a start is always slow - the model is being loaded into the card. The second one tells you the truth about her speed.
 
 For the specific "she's slow and I want her faster" conversation, see [Performance](5-Performance).
 

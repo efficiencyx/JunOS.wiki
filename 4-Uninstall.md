@@ -20,7 +20,8 @@ It asks before every step and touches nothing until you say yes:
 2. It stops her services (`start.ps1 stop`).
 3. **Uninstall Ollama too?** It's a normal machine-wide app. `n` keeps it for whatever else you use it for.
 4. **Also delete `C:\Users\You\.ollama`?** Only asked if that folder exists, i.e. you had an Ollama of your own before Jun. It prints the size first, because it's usually several GB of models that have nothing to do with her.
-5. It deletes the `JunOS` folder.
+5. **Remove Jun's local certificate authority from your trust store?** Only asked if you trusted her certificate. Windows asks you to confirm once more.
+6. It deletes the `JunOS` folder.
 
 That last step takes your chats, memories, settings, her weights and her extracted body with it. There is no undo - [back up](3-Manage#backups) `JunOS\runtime\state` first if you might want her back.
 
@@ -47,7 +48,8 @@ Same shape as the Windows one - it asks before each destructive step:
 4. **Also remove the Docker images?** They rebuild on a reinstall. Yes saves a few GB.
 5. **Remove you from the docker group?** Only asked if the installer added you. It takes effect at your next login.
 6. **Restore the port setting?** Only asked if you're on rootless Docker and the installer let normal programs use port 80 and up. This puts the old value back.
-7. It deletes the `JunOS` folder.
+7. **Remove Jun's local certificate authority from this machine's trust stores?** Only asked if you trusted her certificate. It takes it out of the system store (your `sudo` password) and the browsers it was added to.
+8. It deletes the `JunOS` folder.
 
 `./JunOS/uninstall.sh -y` skips every question and takes all of it: containers, volumes, images, the system changes, folder. The backup tarball is still written.
 
