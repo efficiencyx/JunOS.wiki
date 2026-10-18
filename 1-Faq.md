@@ -143,7 +143,7 @@ Yes. Mod zips load straight into the browser, not all mods are compatible but mo
 ### Can I use her on my phone?
 On your own wifi, yes: two lines in `.env` and she prints the address to type. [Install](2-Install#letting-your-phone-in).
 
-There's also an android version still being worked on. the same app running on-device.
+There's also an android version still being worked on, the same app running on-device. Every [release](https://github.com/efficiencyx/JunOS/releases) carries it as `JunOS.apk` if you want to try it early: arm64 phones on Android 10 or newer, and the first start downloads a ~2.6 GB model.
 
 ### Can I put her on the internet?
 Not recommended, and **never** with the game assets reachable. If you know what you're doing there's a `prod` profile with Let's Encrypt: it gets the certificate and renews it on its own (expect a certificate warning for the first minute, see [Common Fixes](9-Common-Fixes#certificate-warning-right-after-turning-on-https)). Hosting her for others makes you responsible for their chats - and in the EU a deployer under the AI Act. The README has the warning in full.
