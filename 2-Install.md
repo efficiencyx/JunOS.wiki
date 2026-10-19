@@ -361,7 +361,7 @@ Things worth knowing on CPU:
 Run the whole thing on Google Colab without installing anything. It's pratically a free demo: Colab wipes accounts, chats and downloads when the session ends.
 
 1. Open <https://colab.research.google.com/github/efficiencyx/JunOS/blob/main/colab.ipynb>.
-2. **Runtime > Change runtime type**, pick a **TPU** if Colab offers you one, then **Save**. She answers way faster on a TPU than on the free **T4 GPU**, which is the fallback. A v6e-1 runs the 12B, a v5e-1 is too small for it.
+2. **Runtime > Change runtime type**, pick a **TPU** if Colab offers you one, then **Save**. She answers way faster on a TPU than on the free **T4 GPU**, which is the fallback. A v6e-1 runs the full 12B. A v5e-1 runs a slightly compressed copy of it with a shorter memory, the notebook picks that one for you.
 3. **Runtime > Run all**. Wait for the green checkmarks, 3 to 15 minutes the first time. (Yes, that fast! they give 10Gbps links :O) A TPU adds 10-20 minutes the first time while it compiles her.
 4. Click the link printed under **Step 3** in the notebook. If it 404s, wait 30 seconds and reload.
 
