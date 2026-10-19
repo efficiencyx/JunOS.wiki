@@ -91,7 +91,7 @@ Not implemented. Got one and want to help? Contact me.
 The Linux steps should work with Docker Desktop, on the CPU. Honestly i don't own a Mac so it's untested territory.
 
 ### No decent computer at all?
-[Google Colab](2-Install#no-computer-google-colab) runs the whole thing on a free T4. It's a disposable demo - accounts, chats and downloads vanish when the session ends.
+[Google Colab](2-Install#no-computer-google-colab) runs the whole thing for you, on a TPU if Colab offers one (way faster) or the free T4. It's a disposable demo - accounts, chats and downloads vanish when the session ends.
 
 ## Models
 
