@@ -371,7 +371,7 @@ The same notebook can lend Jun just its GPU or TPU while everything else stays o
 
 1. In **Step 1** set **Mode** to *Inference only (Jun runs on my PC)* and run all three steps.
 2. **Step 3** prints a few lines starting with `AI_PROVIDER=`. Copy them.
-3. Give them to Jun. On Linux run `./start.sh link` in the Jun folder and paste. On Windows press **Notebook link** in the manager and paste. (Installing from scratch? Pick **Cloud** in the installer, it asks for them.)
+3. Give them to Jun. On Linux run `./start.sh link` in the `JunOS` folder and paste. On Windows press **Notebook link** in the manager and paste. (Installing from scratch? Pick **Cloud** in the installer, it asks for them.)
 4. Restart Jun: `./start.sh` on Linux, **Stop** then **Start** in the manager on Windows.
 
 Keep the notebook tab open. The URL and key in those lines change every time Step 3 runs. You don't have to remember that: when you start Jun and the old link doesn't answer, `./start.sh` (or **Start** in the manager) says so and asks for the new lines. Your messages travel to the notebook through a Cloudflare tunnel while this is on; switch back by restoring your old `AI_PROVIDER` and `OLLAMA_URL` lines in `.env` (or deleting them) and restarting.
