@@ -67,6 +67,7 @@ Run these from the folder above `JunOS`:
 | Follow all logs | `./JunOS/start.sh logs` |
 | Follow one service's logs | `./JunOS/start.sh logs ollama` |
 | Make the browser trust her certificate | `./JunOS/start.sh trust` |
+| Paste new lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small) | `./JunOS/start.sh link` |
 
 `restart` rebuilds the containers before bringing them back up, so it's also what you run after pulling new code by hand.
 
@@ -91,7 +92,7 @@ GPU=cpu ./JunOS/start.sh      # also: GPU=nvidia, GPU=amd
 
 ### Windows
 
-The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has **Start**, **Stop**, **Open Jun OS**, **Open folder**, **Logs**, **Update** and **Uninstall** buttons. No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
+The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has **Start**, **Stop**, **Open Jun OS**, **Open folder**, **Logs**, **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Update** and **Uninstall** buttons. No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
 
 The terminal way, from the folder above `JunOS`:
 
@@ -102,6 +103,7 @@ The terminal way, from the folder above `JunOS`:
 | Stop | `powershell .\JunOS\start.ps1 stop` |
 | What's running | `powershell .\JunOS\start.ps1 status` |
 | Make the browser trust her certificate | `powershell .\JunOS\start.ps1 trust` |
+| Paste new lines from the Colab notebook | `powershell .\JunOS\start.ps1 link` |
 
 There is no `restart` on Windows. Run `stop`, then start her again. (Starting her twice in a row mostly works: the web server and the memory worker get replaced, and an Ollama that's already up is reused. `stop` first is the version that always does what you meant.)
 
