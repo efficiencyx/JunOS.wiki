@@ -171,7 +171,7 @@ On Windows, **Update** in the Jun OS app. On Linux, run the install line again. 
 ### She's slow.
 Almost always the model not fitting on the card. `ollama ps` tells you. [Performance](5-Performance#1-measure-first).
 
-### She's just a purple outline.
+### She shows "Placeholder" / "404 Assets not extracted".
 That's the placeholder, her body wasn't extracted. [Install](2-Install#installing-her-body-later).
 
 ### Something else is broken.
