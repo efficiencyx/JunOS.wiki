@@ -322,7 +322,7 @@ And the boring reminder: chats and memories inside the backup are encrypted, but
 
 ## Updating
 
-On Windows press **Update** in the Jun OS app. Or run the installer again, `JunSetup.exe` or the same line you installed with: it finds the existing folder, moves it to the newest version on its release channel, and restarts her. Your `.env`, your accounts and your chats are kept.
+On Windows press **Update** in the Jun OS app. Or run the installer again, the same line you installed with or the newest `JunSetup-<version>.exe` from the [latest release](https://github.com/efficiencyx/JunOS/releases/latest) (an exe only ever installs its own version, an old one won't move you forward): it finds the existing folder, moves it to that version, and restarts her. Your `.env`, your accounts and your chats are kept.
 
 The channel is `JUN_CHANNEL` in `.env`: `stable` (newest full release, the default), `latest` (newest release, pre-releases included) or `experimental` (`main`). Change it there, or for one run put `JUN_CHANNEL=latest` in front of the Linux line (`set JUN_CHANNEL=latest` in Command Prompt first on Windows). Installs from before channels existed stay on `experimental` until you pick. She never steps back to an older release on her own. The [install page](2-Install#updating-her) has the details.
 
