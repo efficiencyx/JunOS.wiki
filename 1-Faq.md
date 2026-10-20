@@ -172,7 +172,7 @@ On Windows, **Update** in the Jun OS app. On Linux, run the install line again. 
 Almost always the model not fitting on the card. `ollama ps` tells you. [Performance](5-Performance#1-measure-first).
 
 ### She shows "Placeholder" / "404 Assets not extracted".
-That's the placeholder, her body wasn't extracted. [Install](2-Install#installing-her-body-later).
+The checker-pattern character is a placeholder, her body wasn't extracted. [Install](2-Install#installing-her-body-later).
 
 ### Something else is broken.
 [Common Fixes](9-Common-Fixes) first, then the table on the [install page](2-Install#when-something-goes-wrong). Still stuck: open an issue and fill the required details.

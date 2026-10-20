@@ -27,7 +27,7 @@ Every start prints where she landed. If it says `CPU. no GPU at all, ollama gave
 
 ## She shows "Placeholder" / "404 Assets not extracted"
 
-That's the placeholder. Her body wasn't extracted from the game. [Install her body later](2-Install#installing-her-body-later).
+The checker-pattern character is a placeholder. Her body wasn't extracted from the game. [Install her body later](2-Install#installing-her-body-later).
 
 ## No voice
 
