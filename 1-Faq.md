@@ -163,7 +163,7 @@ It's in `JunOS/.env` as `OMEGA_REGISTRATION_KEY`, in plain text. Change it to wh
 [Manage](3-Manage#everyday-commands). `./JunOS/start.sh` / `stop` / `status` / `logs` on Linux, `powershell .\JunOS\start.ps1` with the same words on Windows.
 
 ### How do I update?
-On Windows, **Update** in the Jun OS app. On Linux, run the install line again. Either way it finds the existing folder, moves it along its release channel (Stable unless you picked otherwise), restarts. `.env`, accounts and chats are kept. [Manage](3-Manage#updating).
+On Windows, **Update** in the Jun OS app. On Linux, run the install line again. Either way it finds the existing folder, moves it along its release channel (Stable unless you picked otherwise), restarts. `.env`, accounts and chats are kept. On Windows it also swaps the bundled PHP for the newest one when yours is older, which is how PHP security fixes reach you. [Manage](3-Manage#updating).
 
 ### How do I uninstall?
 `uninstall.ps1` on Windows, `uninstall.sh` on Linux. Both ask before every step. [Uninstall](4-Uninstall).
