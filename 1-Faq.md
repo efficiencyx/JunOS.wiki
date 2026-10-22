@@ -29,10 +29,10 @@ Apache-2.0 for the code, see [`LICENSE`](https://github.com/efficiencyx/JunOS/bl
 ## Privacy
 
 ### Does anything leave my machine?
-Only what you ask for. **During install** it downloads tools and code. **On first run** it downloads the model weights from Hugging Face, once. **While you use her:** a DuckDuckGo query only when your message starts with `/search `, a lyrics lookup on lrclib.net only when you load a song for karaoke, and openrouter.ai only if you *chose* OpenRouter as the provider. The full list is in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
+Only what you ask for. **During install** it downloads tools and code. **On first run** it downloads the model weights from Hugging Face, once. **While you use her:** a DuckDuckGo query only when your message starts with `/search `, a lyrics lookup on lrclib.net only when you load a song for karaoke, and openrouter.ai only if you *chose* OpenRouter as the provider. **On every start**, only if you turned on the update checker: one request to GitHub's public release list. The full list is in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
 
 ### Is there telemetry?
-No. No analytics, no crash reports, no usage ping, no update check. Nothing reports back to this project. An older build had a `TELEMETRY` knob, it's gone. If you ever find anything `TELEMETRY`-related in an install, something has gone TERRIBLY wrong, Follow the details in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
+No. No analytics, no crash reports, no usage ping. Nothing reports back to this project. The update checker the installer offers is off unless you say yes, and it only reads GitHub's public release list. GitHub sees your IP address like any website does, nothing about you or your install is sent. An older build had a `TELEMETRY` knob, it's gone. If you ever find anything `TELEMETRY`-related in an install, something has gone TERRIBLY wrong, Follow the details in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
 
 ### Where are my chats?
 On your machine, in one SQLite database plus a folder of memory notes. The chats, titles, saved settings, her memory and the reason she gave if she ever walked out on you are encrypted with a key that belongs to your account, so the file alone isn't readable. Your email, the relationship gauges and the wardrobe are not encrypted. Where exactly, and how to back it up: [Manage](3-Manage#where-everything-lives).

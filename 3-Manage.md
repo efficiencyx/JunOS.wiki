@@ -346,6 +346,10 @@ If it says files were changed by hand or it couldn't fast-forward, you have loca
 git -C JunOS status
 ```
 
+### The update checker
+
+If you said yes when the installer asked, every start asks GitHub whether a newer release is out on your channel, and tells you once she's up. That's all it does, updating is still you. The exception is a release whose name ends in `-security`: it fixes something serious in the version you run, so she refuses to start until you update. The Windows app offers the update right away. Can't update yet? `./JunOS/start.sh --ignore-security` or `powershell .\JunOS\start.ps1 -IgnoreSecurity` starts her anyway, `JUN_IGNORE_SECURITY=1` in `.env` makes that stick (the Windows app goes through `.env`). Turn the checker on or off with `UPDATE_CHECK=on` or `off` in `.env`. On the `experimental` channel there's no release to compare with, so it stays quiet.
+
 Updates never rewrite an `.env` value you set. New settings arrive commented out in `.env.example`, so it's worth a look after a big update to see what's new.
 
 ---

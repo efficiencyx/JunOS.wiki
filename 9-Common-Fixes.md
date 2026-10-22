@@ -88,6 +88,10 @@ The authority can only vouch for local names and private addresses, so trusting 
 
 Expected for the first minute or so on a fresh `prod` install. The web server starts on a temporary self-signed certificate so Let's Encrypt can reach it, and switches to the real one by itself once it's issued, no restart needed. If the warning is still there after a few minutes, run `./JunOS/start.sh logs certbot`: it says why. Almost always the domain doesn't point at this machine yet, or port 80 isn't reachable from the internet. It keeps retrying on its own (after 1, 4 and 16 minutes, then hourly), so fix that and wait.
 
+## She won't start: "SECURITY: ... is out"
+
+The [update checker](3-Manage#the-update-checker) found a release ending in `-security`, newer than yours. It fixes something serious, the link it prints says what. Update her (the **Update** button on Windows, the install line again on Linux) and start her again. If she was already running from before, she still is, so stop her until you've updated. Can't update right now? `./JunOS/start.sh --ignore-security` (Windows: `powershell .\JunOS\start.ps1 -IgnoreSecurity`) starts her anyway, at your own risk.
+
 ## A setting in `.env` did nothing
 
 `.env` is only read on start. Restart her.
