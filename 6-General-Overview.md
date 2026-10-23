@@ -15,7 +15,7 @@
 |Text Bubble|Write/Talk to Jun to initiate and continue a conversation|
 |Voice mode|The button next to send. Full-screen hands-free talking, with buttons to mute the mic and to make her [hear everything](1-Faq#she-ignores-me-when-i-talk)|
 |Chat suggestions|Suggestions on how to begin a conversations|
-|Tidying memories|Shows up after you've been idle a while: Jun is going back over the recent chats and updating her notes and journal, one chat at a time. You can't send her anything while it runs. **Sit with her** opens her filing cabinet: file the notes she's writing into the right drawer and she tells you when she'd have put one somewhere else. **Interrupt** stops her straight away; she keeps what she finished and picks up the rest next time|
+|Tidying memories|Shows up after you've been idle a while: Jun is going back over the recent chats and updating her notes and journal, one chat at a time. You can't send her anything while it runs. **Sit with her** opens her filing cabinet: the notes she's writing come flying up, swipe each one into the right folder (or grab it and throw it) and she tells you when she'd have put one somewhere else. **Interrupt** stops her straight away; she keeps what she finished and picks up the rest next time|
 ---
 |Right side|Function|
 |---|---|
