@@ -7,7 +7,7 @@
 |New chat|Creates a new chat with Jun|
 |Search chats|Searches a chat by name|
 |Recent|A list of all the chats with Jun|
-|Achievements|25 of them, from *Yapper* to *Door Slammed*, grouped into chatting, outings, feelings and her habits. Each climbs Bronze, Silver, Gold, Diamond. They unlock nothing, they're for bragging, and some stay hidden until you stumble into one|
+|Achievements|29 of them, from *Yapper* to *Door Slammed*, grouped into chatting, outings, feelings and her habits. Each climbs Bronze, Silver, Gold, Diamond. They unlock nothing, they're for bragging, and some stay hidden until you stumble into one|
 |Host's name|Shows the logged user and when clicked it opens up the settings menu|
 ---
 |Middle part|Function|
@@ -15,7 +15,7 @@
 |Text Bubble|Write/Talk to Jun to initiate and continue a conversation|
 |Voice mode|The button next to send. Full-screen hands-free talking, with buttons to mute the mic and to make her [hear everything](1-Faq#she-ignores-me-when-i-talk)|
 |Chat suggestions|Suggestions on how to begin a conversations|
-|Tidying memories|Shows up after you've been idle a while: Jun is rewriting her notes and journal from the recent chats. It clears on its own; chatting still works while it runs|
+|Tidying memories|Shows up after you've been idle a while: Jun is going back over the recent chats and updating her notes and journal, one chat at a time. You can't send her anything while it runs. **Sit with her** opens her filing cabinet: file the notes she's writing into the right drawer and she tells you when she'd have put one somewhere else. **Interrupt** stops her straight away; she keeps what she finished and picks up the rest next time|
 ---
 |Right side|Function|
 |---|---|

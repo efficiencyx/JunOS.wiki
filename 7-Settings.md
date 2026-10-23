@@ -45,7 +45,7 @@ Shopping, karaoke, blackjack and eating out. Each row has an **Ask her** button,
 | Relationship | Her affection, trust and tension toward you right now. She moves these herself, a little every reply. Read-only unless you're an admin |
 | Saved memories | The notes she keeps about you between chats, grouped by category, plus her journal. Click one to read it. You can also add one by hand with **Add** |
 
-Her memory tidies itself up in the background when you're idle, you'll see "Tidying memories" in the chat while it happens.
+Her memory tidies itself up in the background when you're idle, you'll see "Tidying memories" in the chat while it happens. Come back in the middle of it and you can sit with her at her filing cabinet, or interrupt her.
 
 ## Privacy
 
@@ -61,4 +61,4 @@ A link to the privacy notice: what she stores on this machine and what she never
 
 ## Developer (admins only)
 
-Only visible after you unlocked [Developer access](3-Manage#developer-access). The on-screen HUD (tokens/s, VRAM, RAM, loaded model), a switch to stop her idle nudges, sliders to set her relationship gauges directly, and logs of her actions, tool calls, the raw stream and the full prompt sent on the last message.
+Only visible after you unlocked [Developer access](3-Manage#developer-access). The on-screen HUD (tokens/s, VRAM, RAM, loaded model, and a live log of the memory pass), **Run now** to start a memory pass without waiting for her to go idle, a switch to stop her idle nudges, sliders to set her relationship gauges directly, and logs of her actions, tool calls, the raw stream and the full prompt sent on the last message.
