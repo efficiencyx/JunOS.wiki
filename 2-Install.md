@@ -65,7 +65,7 @@ A system folder (like `C:\Windows\System32`) or a folder inside OneDrive won't b
 ### Step 3 - Express, Custom or Cloud inference
 
 * **Express (recommended)** looks at your hardware, picks a model that fits your graphics card, turns on the voice, and rebuilds her body from your game. This is the right answer for almost everyone.
-* **Custom** lets you choose the release channel, the AI provider, the model, whether the voice is on, and so on. Every option has a default.
+* **Custom** lets you choose the release channel, the AI provider, the model and its quant, whether the voice is on, and so on. Every option has a default.
 * **Cloud inference** installs everything except the model. Her brain runs on the [Colab notebook](#already-installed-but-your-graphics-card-is-too-small) in inference-only mode instead, so your messages go there. Paste the lines its Step 3 printed into the box (or leave it empty and add them later), and pick whether you want the voice and karaoke.
 
 The last page, before anything downloads, has a box for the [update checker](#updating-her), ticked unless you untick it.
@@ -187,7 +187,7 @@ curl -fsSL https://github.com/efficiencyx/JunOS/releases/latest/download/install
 **how should I install?**
 
 * Press **Enter** for **Express**. Hardware is detected, a model that fits your card is picked, voice is enabled, her body gets rebuilt from your game.
-* Type `2` for **Custom** to choose provider, model, voice, karaoke and so on yourself. Every question has a default.
+* Type `2` for **Custom** to choose provider, model, quant, voice, karaoke and so on yourself. Every question has a default.
 * Type `3` for **Cloud** to install everything except the model, which runs on the [Colab notebook](#already-installed-but-your-graphics-card-is-too-small) instead. It asks you to paste the lines the notebook printed (an empty line skips that), then about voice and karaoke.
 
 Whichever you pick, it also asks whether to turn on the [update checker](#updating-her). Enter means yes.
@@ -386,7 +386,7 @@ Keep the notebook tab open. The URL and key in those lines change every time Ste
 
 ### Picking a different model
 
-Express picks a model from the memory on your card, conservatively. The full table:
+Express picks a model from the memory on your card, conservatively. Custom asks for the size and then the quant, and pressing Enter on the quant takes the same pick Express would make. The full table:
 
 | Card memory | Express picks | Room for more? Try |
 |---|---|---|
