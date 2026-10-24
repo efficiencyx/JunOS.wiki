@@ -5,8 +5,8 @@
 |---|---|
 |ΩJun|Opens up the side menu to view the chats with Jun|
 |New chat|Creates a new chat with Jun|
-|Search chats|Searches a chat by name|
-|Recent|A list of all the chats with Jun|
+|Search chats|Finds chats by name or by anything either of you said in them. Click a result to open that chat at the line that matched. Esc closes the search|
+|Recent|Your chats with Jun, newest first. **Load older** at the bottom shows the next 100|
 |Achievements|29 of them, from *Yapper* to *Door Slammed*, grouped into chatting, outings, feelings and her habits. Each climbs Bronze, Silver, Gold, Diamond. They unlock nothing, they're for bragging, and some stay hidden until you stumble into one|
 |Host's name|Shows the logged user and when clicked it opens up the settings menu|
 ---
