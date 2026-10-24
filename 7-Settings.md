@@ -43,7 +43,7 @@ Shopping, karaoke, blackjack and eating out. Each row has an **Ask her** button,
 | Setting | What it does |
 |---|---|
 | Relationship | Her affection, trust and tension toward you right now. She moves these herself, a little every reply. Read-only unless you're an admin |
-| Saved memories | The notes she keeps about you between chats, grouped by category, plus her journal. Click one to read it. You can also add one by hand with **Add** |
+| Saved memories | The notes she keeps about you between chats, grouped by category, plus her journal. Click one to read it, see where it came from (a chat, a date, karaoke, her memory pass, or you) and open that chat at the line it came from. If her memory pass rewrote it, **Changed** lists what it used to say. You can also add one by hand with **Add** |
 
 Her memory tidies itself up in the background when you're idle, you'll see "Tidying memories" in the chat while it happens. Come back in the middle of it and you can sit with her at her filing cabinet, or interrupt her.
 
