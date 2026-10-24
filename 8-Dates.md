@@ -43,7 +43,7 @@ Pick how:
 * **Sing together** - both of you, every line.
 * **Pick our lines** - after loading you choose who sings each line.
 
-Lyrics not found, or wrong? **use my own lyrics file** takes an `.lrc` or `.txt`. At the end she scores your take, and remembers it.
+Lyrics not found, or wrong? **use my own lyrics file** takes an `.lrc` or `.txt`. At the end she scores your take, and remembers it. The score is about singing the right words at the right time, not about pitch. Sing the same file again and the score tells you how it compares to your best. It also tells you whether you tend to come in early or late, and marks the lines that ran early or late. Lines where you missed a lot of words get a **Practice** button that plays just that line again, with her vocal on so you can hear how it goes. Practice isn't scored.
 
 Needs the karaoke service (`KARAOKE=on`, the default). If it's off or still starting, she'll tell you the room is closed. Splitting a song takes seconds on a graphics card and minutes on the CPU.
 
