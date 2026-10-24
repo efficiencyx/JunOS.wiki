@@ -27,7 +27,7 @@ Two very different layouts, because Linux runs her in Docker and Windows doesn't
 |---|---|
 | Code, `.env`, `start.sh` | the `JunOS` folder |
 | Accounts, chats, memories, settings | Docker volume `omega_omega_state`, mounted at `/var/lib/omega` inside the php container (the database is `omega.sqlite`, her notes are in `memory/`) |
-| Downloaded model weights | Docker volume `omega_ollama_data` |
+| Downloaded model weights | Docker volume `omega_llamacpp_cache` (`omega_ollama_data` on Ollama) |
 | Logs | inside the containers, read with `./JunOS/start.sh logs` |
 
 The `omega_` prefix is the Compose project name (`name: omega` in `docker-compose.yml`), so the volumes are called that whatever you named the install folder. `docker volume ls` lists them.
@@ -42,7 +42,7 @@ Everything is inside the `JunOS` folder.
 |---|---|
 | Code, `.env`, `start.ps1` | `JunOS\` |
 | Accounts, chats, memories, settings | `JunOS\runtime\state\` (the database is `omega.sqlite`, her notes are in `memory\`) |
-| Downloaded model weights | `JunOS\runtime\ollama-models\` |
+| Downloaded model weights | `JunOS\runtime\llama-cache\` (`JunOS\runtime\ollama-models\` on Ollama) |
 | Logs | `JunOS\runtime\logs\` |
 | Portable PHP | `JunOS\runtime\php\` |
 | Which processes she started | `JunOS\runtime\pids.json` |
@@ -65,7 +65,7 @@ Run these from the folder above `JunOS`:
 | Restart (after editing `.env`) | `./JunOS/start.sh restart` |
 | What's running | `./JunOS/start.sh status` |
 | Follow all logs | `./JunOS/start.sh logs` |
-| Follow one service's logs | `./JunOS/start.sh logs ollama` |
+| Follow one service's logs | `./JunOS/start.sh logs llamacpp` |
 | Make the browser trust her certificate | `./JunOS/start.sh trust` |
 | Paste new lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small) | `./JunOS/start.sh link` |
 
@@ -76,11 +76,11 @@ If you said **no** to the docker group during the install, every one of those ne
 Every start prints which card she landed on:
 
 ```
-ollama is running on:
-  NVIDIA GeForce RTX 3060 (cuda, 12.0 GiB)
+llama.cpp is running on:
+  CUDA0: NVIDIA GeForce RTX 3060 (12288 MiB, 11530 MiB free)
 ```
 
-If the second line says `CPU. no GPU at all, ollama gave up on the card` and you have one, see [NVIDIA](2-Install#nvidia) or [AMD](2-Install#amd).
+If the second line says `CPU. no GPU at all, llama.cpp found no card` (on Ollama: `ollama gave up on the card`) and you have one, see [NVIDIA](2-Install#nvidia) or [AMD](2-Install#amd).
 
 Anything you type after the subcommand is passed to Docker Compose untouched, so `./JunOS/start.sh logs --tail 50 php` works, and a bare `./JunOS/start.sh --build php` rebuilds just the web container.
 
@@ -105,7 +105,7 @@ The terminal way, from the folder above `JunOS`:
 | Make the browser trust her certificate | `powershell .\JunOS\start.ps1 trust` |
 | Paste new lines from the Colab notebook | `powershell .\JunOS\start.ps1 link` |
 
-There is no `restart` on Windows. Run `stop`, then start her again. (Starting her twice in a row mostly works: the web server and the memory worker get replaced, and an Ollama that's already up is reused. `stop` first is the version that always does what you meant.)
+There is no `restart` on Windows. Run `stop`, then start her again. (Starting her twice in a row mostly works: the web server and the memory worker get replaced, and a llama-server or Ollama that's already up is reused. `stop` first is the version that always does what you meant.)
 
 `status` prints one line per service and then pokes the web UI:
 
@@ -115,25 +115,25 @@ There is no `restart` on Windows. Run `stop`, then start her again. (Starting he
     ✓ php        running (pid 18244)
     ✓ memory     running (pid 18250)
     ✓ tts        running (pid 18260)
-    ✓ ollama     running (pid 17012)
+    ✓ llamacpp   running (pid 17012)
     ✓ web UI     https://127.0.0.1:8080
 ```
 
-`caddy` is the web server that does the HTTPS. `memory` is the background worker that tidies chats into long-term memories. `llamacpp` only shows up if you switched provider.
+`caddy` is the web server that does the HTTPS. `memory` is the background worker that tidies chats into long-term memories. `ollama` shows up there instead of `llamacpp` if you picked Ollama.
 
 ---
 
 ## Logs
 
-**Linux:** `./JunOS/start.sh logs <service>`, Ctrl + C to stop watching. The services are `nginx`, `php`, `ollama`, `tts`, `karaoke`, and `llamacpp` / `certbot` if you use them.
+**Linux:** `./JunOS/start.sh logs <service>`, Ctrl + C to stop watching. The services are `nginx`, `php`, `llamacpp`, `tts`, `karaoke`, and `ollama` / `certbot` if you use them.
 
-**Windows:** plain text files in `JunOS\runtime\logs\`, two per service, `<name>.log` for normal output and `<name>.err.log` for errors. The names are `php`, `memory`, `tts`, `ollama`, `llamacpp`. Open them in Notepad, or tail one live:
+**Windows:** plain text files in `JunOS\runtime\logs\`, two per service, `<name>.log` for normal output and `<name>.err.log` for errors. The names are `php`, `memory`, `tts`, `llamacpp`, `ollama`. Open them in Notepad, or tail one live:
 
 ```powershell
 Get-Content .\JunOS\runtime\logs\php.err.log -Wait -Tail 50
 ```
 
-Which one do you want? `ollama` (or `llamacpp`) for anything about the model - downloads, out-of-memory, it running on the CPU when it shouldn't. `php` for the app itself - login, chat, memory, settings. `tts` for the voice. `karaoke` for song splitting.
+Which one do you want? `llamacpp` (or `ollama`) for anything about the model - downloads, out-of-memory, it running on the CPU when it shouldn't. `php` for the app itself - login, chat, memory, settings. `tts` for the voice. `karaoke` for song splitting.
 
 When you open an issue, the last ~50 lines of the relevant one is what we need.
 
@@ -166,19 +166,28 @@ A few that matter for day-to-day running:
 
 ## Swapping the model
 
-The model she thinks with is `OLLAMA_MODELS_TO_PULL=` in `.env`. Pick a name from the table on the [install page](2-Install#picking-a-different-model), put it in, restart. The new weights download on that start - watch `./JunOS/start.sh logs ollama` (Linux) or `JunOS\runtime\logs\ollama.log` (Windows), because the first start with a new model is a 2-12 GB download and she won't answer until it lands.
+The model she thinks with is `LLAMACPP_MODEL_HF=` in `.env` (`OLLAMA_MODELS_TO_PULL=` if you picked Ollama). Pick a name from the table on the [install page](2-Install#picking-a-different-model), put it in, restart. The new weights download on that start - watch `./JunOS/start.sh logs llamacpp` (Linux) or `JunOS\runtime\logs\llamacpp.err.log` (Windows), because the first start with a new model is a 2-12 GB download and she won't answer until it lands.
 
 The names all look like this:
 
 ```
+LLAMACPP_MODEL_HF=efficiencyx/Jun-LoRA-E4B-GGUF:Q6_K
 OLLAMA_MODELS_TO_PULL=hf.co/efficiencyx/Jun-LoRA-E4B-GGUF:Q6_K
 ```
 
 `E2B` is the small one, `E4B` the middle, `12B` the big one. The `:Q4_K_M` / `:Q6_K` / `:Q8_0` suffix is how much precision is kept, higher is smarter but heavier.
 
-The old model is **not** deleted. The picker in the app's settings lists everything installed, so you can switch between pulled models without touching `.env` at all - `.env` only decides what gets downloaded and what she starts on.
+The old model is **not** deleted. On llama.cpp you can list several names separated by commas, and the picker in the app's settings offers all of them (the first is the one she starts on). On Ollama the picker lists everything already pulled, so you can switch without touching `.env` at all.
 
-Getting rid of a model you don't want any more:
+Getting rid of a model you don't want any more, on llama.cpp (this removes every quant of that size):
+
+```sh
+docker exec omega-llamacpp rm -rf /root/.cache/llama.cpp/huggingface/hub/models--efficiencyx--Jun-LoRA-12B-GGUF   # Linux
+```
+
+On Windows delete the folder `JunOS\runtime\llama-cache\huggingface\hub\models--efficiencyx--Jun-LoRA-12B-GGUF`.
+
+On Ollama:
 
 ```sh
 docker exec omega-ollama ollama rm hf.co/efficiencyx/Jun-LoRA-12B-GGUF:Q8_0   # Linux
@@ -360,14 +369,14 @@ Three questions, in order.
 
 **1. Are the services up?** `./JunOS/start.sh status` / `powershell .\JunOS\start.ps1 status`. Anything missing, go read that service's [log](#logs).
 
-**2. Is she on the graphics card?** Send her a message first so the model is loaded, then:
+**2. Is she on the graphics card?** On llama.cpp, look in the `llamacpp` [log](#logs) for `offloaded 49/49 layers to GPU` (the numbers depend on the model). Fewer layers than the total means part of her runs on the processor. On Ollama, send her a message first so the model is loaded, then:
 
 ```sh
 docker exec omega-ollama ollama ps    # Linux
 ollama ps                             # Windows, in a new terminal
 ```
 
-`100% GPU` in the `PROCESSOR` column is what you want. `73% GPU` or `100% CPU` means the model didn't fit and the rest is running on the processor, which is why she's slow. Either pick a smaller row from the [model table](2-Install#picking-a-different-model) or close whatever else is eating VRAM.
+where `100% GPU` in the `PROCESSOR` column is what you want. Either way, a model that didn't fit has the rest running on the processor, which is why she's slow. Either pick a smaller row from the [model table](2-Install#picking-a-different-model) or close whatever else is eating VRAM.
 
 **3. Is the web UI answering?** <https://localhost> on Linux, <https://127.0.0.1:8080> on Windows (a certificate warning means her certificate isn't trusted here yet, see [Common Fixes](9-Common-Fixes#your-connection-is-not-private)). The first reply after a start is always slow - the model is being loaded into the card. The second one tells you the truth about her speed.
 

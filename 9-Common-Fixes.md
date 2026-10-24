@@ -8,22 +8,22 @@ Commands are for Linux from the folder above `JunOS`. On Windows, logs are files
 
 ## She's slow
 
-Almost always the model not fitting on your graphics card. Send her a message, then:
+Almost always the model not fitting on your graphics card. On llama.cpp, the `llamacpp` log says how much of her made it onto the card:
 
 ```sh
-docker exec omega-ollama ollama ps    # Windows: ollama ps
+./JunOS/start.sh logs llamacpp | grep offloaded    # Windows: JunOS\runtime\logs\llamacpp.err.log
 ```
 
-Anything other than `100% GPU` in the `PROCESSOR` column means part of her is running on the CPU. Pick a smaller model or free up VRAM: [Performance](5-Performance#2-make-her-fit).
+`offloaded 49/49 layers to GPU` is what you want (the numbers depend on the model), fewer than all means part of her runs on the CPU. On Ollama it's `docker exec omega-ollama ollama ps` (Windows: `ollama ps`), and anything other than `100% GPU` means the same. Pick a smaller model or free up VRAM: [Performance](5-Performance#2-make-her-fit).
 
 The first reply after every start is always slow, the model is being loaded. Judge her on the second.
 
 ## She's on the CPU but I have a graphics card
 
-Every start prints where she landed. If it says `CPU. no GPU at all, ollama gave up on the card`:
+Every start prints where she landed. If it says `CPU. no GPU at all, llama.cpp found no card` (or `ollama gave up on the card`):
 
 * **NVIDIA:** the container toolkit is missing, or its device file is stale. If `nvidia-smi` works on the host, regenerate it with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` and restart. Full steps: [NVIDIA](2-Install#nvidia).
-* **AMD:** older Radeon cards need `HSA_OVERRIDE_GFX_VERSION` in `.env`. [AMD](2-Install#amd).
+* **AMD:** llama.cpp uses Vulkan and needs no override. On Ollama, older Radeon cards need `HSA_OVERRIDE_GFX_VERSION` in `.env`. [AMD](2-Install#amd).
 
 ## She shows "Placeholder" / "404 Assets not extracted"
 

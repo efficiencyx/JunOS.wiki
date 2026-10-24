@@ -10,14 +10,22 @@ Every change on this page is a line in `JunOS/.env` followed by a restart (`./Ju
 
 ## 1. Measure first
 
-Send her a message so the model is actually loaded, then:
+On llama.cpp (the default) the model server's log is the whole story. Look for the `offloaded` line:
+
+```sh
+./JunOS/start.sh logs llamacpp | grep offloaded    # Windows: JunOS\runtime\logs\llamacpp.err.log
+```
+
+`offloaded 49/49 layers to GPU` means all of her is on the card (the numbers depend on the model). Fewer than all is the `71% GPU` row below, no `offloaded` line or `0/49` is the `100% CPU` row.
+
+On Ollama, send her a message so the model is actually loaded, then:
 
 ```sh
 docker exec omega-ollama ollama ps    # Linux
 ollama ps                             # Windows, in a new terminal
 ```
 
-The `PROCESSOR` column is the whole story.
+and read the `PROCESSOR` column.
 
 | It says | What it means |
 |---|---|
@@ -36,13 +44,13 @@ Two things that look like slowness but aren't:
 
 A model needs its weights in VRAM **plus** room for the context. She reserves 2 GB of working room on top of the weights and sizes the rest from what's left.
 
-If `ollama ps` says anything under 100% GPU, in order:
+If part of her is on the CPU, in order:
 
 1. **Close whatever else is using the card.** A game, a browser with a lot of tabs, another local model. VRAM is not shared politely.
 2. **Drop a quant level.** `Q8_0` → `Q6_K` → `Q4_K_M` on the same model is the cheapest quality you'll ever trade. See [swapping the model](3-Manage#swapping-the-model) and the [table](2-Install#picking-a-different-model).
 3. **Drop a size.** `12B` → `E4B` → `E2B`. Bigger steps down, bigger difference in what she can hold together over a long scene.
 
-She has one self-defence here worth knowing about, so it doesn't look like a bug: Ollama decides how many layers go on the card **once**, when the model loads, based on whatever VRAM was free at that moment. If something else owned the card then, that bad split sticks for as long as she stays loaded. So when she notices she's partially offloaded *and* the weights should have fit, she evicts herself once so the next load gets an idle card. At most once every 10 minutes - if it comes back just as badly, something else genuinely has your VRAM and reloading every turn would be worse than being slow.
+On Ollama she has one self-defence here worth knowing about, so it doesn't look like a bug: Ollama decides how many layers go on the card **once**, when the model loads, based on whatever VRAM was free at that moment. If something else owned the card then, that bad split sticks for as long as she stays loaded. So when she notices she's partially offloaded *and* the weights should have fit, she evicts herself once so the next load gets an idle card. At most once every 10 minutes - if it comes back just as badly, something else genuinely has your VRAM and reloading every turn would be worse than being slow.
 
 **Reporting the card as smaller than it is.** If another program permanently owns part of your VRAM, tell her so she stops planning around memory she can't have:
 
@@ -69,7 +77,7 @@ Which direction do you want?
 * **Smaller** if she's spilling onto the CPU, or if prompt evaluation before each reply has become the slow part. 6144 is still a long conversation.
 * **Bigger** only if you have VRAM to spare and you want her to remember more of a long scene verbatim. Long-term memory doesn't live here - she consolidates chats into notes - so a huge context is not the fix for "she forgot something from last week."
 
-Getting this wrong in the "bigger" direction is how a model that used to fit stops fitting. Check `ollama ps` after changing it.
+Getting this wrong in the "bigger" direction is how a model that used to fit stops fitting. Check [where she landed](#1-measure-first) after changing it.
 
 ---
 
@@ -102,7 +110,7 @@ It needs the stack up and the models pulled, tries every depth, and writes the f
 
 It also stamps which card it measured on. Swap your GPU and the start scripts notice the stamp doesn't match what's in the box and re-measure before handing you the app. `MTP_AUTOTUNE=off` in `.env` stops that - worth knowing if you're on the llama.cpp provider, where the sweep restarts the server once per depth and that boot is not a quick one.
 
-**The drafter has to match.** It must be the same Gemma size and the same QAT branch Jun was fine-tuned from. A mismatched one still runs and nothing warns you - it just guesses wrong far more often (2.10 accepted tokens per pass instead of 2.74). Left empty, the tuner derives the right one from your chat model: `Jun-LoRA-12B-GGUF` drafts off `Jun-LoRA-12B-MTP-GGUF`. Set `OLLAMA_MTP=` by hand only if the drafter lives somewhere else.
+**The drafter has to match.** It must be the same Gemma size and the same QAT branch Jun was fine-tuned from. A mismatched one still runs and nothing warns you - it just guesses wrong far more often (2.10 accepted tokens per pass instead of 2.74). Left empty, the tuner derives the right one from your chat model: `Jun-LoRA-12B-GGUF` drafts off `Jun-LoRA-12B-MTP-GGUF`. Set `LLAMACPP_MTP=` (`OLLAMA_MTP=` on Ollama) by hand only if the drafter lives somewhere else.
 
 Gemma 4 only, and the drafter wants its own slice of VRAM. On a card that's already full this is might be worse than without. not your next move - [fitting](#2-make-her-fit) is.
 
@@ -114,8 +122,8 @@ These ship enabled, listed so you don't go looking for them:
 
 | Line | What it does |
 |---|---|
-| `OLLAMA_FLASH_ATTENTION=1` | faster attention, less memory for the same context |
-| `OLLAMA_KV_CACHE_TYPE=q8_0` | the context cache at 8-bit. Roughly halves what the context costs in VRAM for no quality you'd notice |
+| `OLLAMA_FLASH_ATTENTION=1` | Ollama only: faster attention, less memory for the same context (llama.cpp turns it on by itself) |
+| `OLLAMA_KV_CACHE_TYPE=q8_0` | Ollama only: the context cache at 8-bit. Roughly halves what the context costs in VRAM for no quality you'd notice |
 | `TITLE_MODEL=...Titlewen...` | a tiny separate model that names conversations. Pinned to the CPU and kept loaded on purpose, so it can never take VRAM or a GPU slot from her. Empty it to just truncate the first message instead |
 
 ---
@@ -154,7 +162,7 @@ She works without a card. Expect a few words per second rather than a stream - f
 * Express already picked `E2B Q4_K_M` for you. **Don't hand-pick something bigger.** A 12B on a CPU is several minutes per reply.
 * Keep the voice on the CPU (it's already there) - both engines run in real time.
 * Karaoke splitting takes minutes instead of seconds. `KARAOKE=off` if you'll never use it.
-* MTP is mainly a GPU optimisation. Benchmark it or skip it (`OLLAMA_MTP=` empty in `.env` turns it off).
+* MTP is mainly a GPU optimisation. Benchmark it or skip it (`LLAMACPP_MTP=` or `OLLAMA_MTP=` empty in `.env` turns it off).
 
 ---
 
@@ -175,5 +183,5 @@ OMEGA_STREAM_IDLE_S=300     # hang up if nothing has arrived for this long
 
 * **A bigger model on a card it doesn't fit on.** A 12B spilling onto the CPU is worse in every way than an E4B that fits.
 * **More system RAM**, if the model is on the GPU. It's VRAM that's binding.
-* **Raising `OLLAMA_NUM_PARALLEL`**. It's 1 because she's one person talking to one model. Parallel slots divide the context between them.
+* **Raising `OLLAMA_NUM_PARALLEL`** (Ollama). It's 1 because she's one person talking to one model. Parallel slots divide the context between them.
 * **Bigger context to fix forgetfulness.** Her long-term memory is consolidated notes, not the context window.

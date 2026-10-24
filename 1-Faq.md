@@ -102,7 +102,7 @@ Let Express pick. It reads your VRAM and takes a conservative quant. The [table]
 No. Lore lookup, picking which notes she reads and cross-chat recall are all plain text matching - keyword/IDF over the lore and over her notes, word matching over your (decrypted) history. No embedder. The only extra model is the tiny one that names your chats, and it sits on the CPU.
 
 ### Why is the first start so slow?
-It's downloading her brain, 2 to 12 GB. Watch it with `./JunOS/start.sh logs ollama`. After that a start is 30-90 seconds.
+It's downloading her brain, 2 to 12 GB. Watch it with `./JunOS/start.sh logs llamacpp`. After that a start is 30-90 seconds.
 
 ### Can I use ChatGPT / Claude / a cloud model instead?
 Through OpenRouter, yes - `AI_PROVIDER=openrouter` plus a key. Beware that your chats then leave the machine, and honestly they could do whatever they want with them.
@@ -169,7 +169,7 @@ On Windows, **Update** in the Jun OS app. On Linux, run the install line again. 
 `uninstall.ps1` on Windows, `uninstall.sh` on Linux. Both ask before every step. [Uninstall](4-Uninstall).
 
 ### She's slow.
-Almost always the model not fitting on the card. `ollama ps` tells you. [Performance](5-Performance#1-measure-first).
+Almost always the model not fitting on the card. The model server's log tells you. [Performance](5-Performance#1-measure-first).
 
 ### She shows "Placeholder" / "404 Assets not extracted".
 The checker-pattern character is a placeholder, her body wasn't extracted. [Install](2-Install#installing-her-body-later).

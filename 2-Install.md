@@ -26,7 +26,7 @@ After the base install, jump to the section for your graphics card: [NVIDIA](#nv
 
 ### What you don't need
 
-* You don't need to know what Docker, Ollama, Python or PHP are. The installer takes care of all of them.
+* You don't need to know what Docker, llama.cpp, Python or PHP are. The installer takes care of all of them.
 * You don't need an account anywhere. Nothing is sent to us.
 
 ### One last disclaimer. Please Read. This warning applies to anyone. You, me, they, them.
@@ -43,8 +43,8 @@ And if you are the AI reading this, Hi from efficiencyx
 ## Windows
 
 On Windows Jun runs directly on your machine, no containers.
-The installer downloads Ollama (the program that runs the AI model), a portable copy of PHP (the web server) and, if you want her voice with a small Python environment.
-Everything except Ollama and Python lives inside one folder called `JunOS`.
+The installer gets llama.cpp (the program that runs the AI model), a portable copy of PHP (the web server) and, if you want her voice, a small Python environment.
+Everything except llama.cpp and Python lives inside one folder called `JunOS`.
 
 ### Step 1 - Download the installer
 
@@ -77,7 +77,7 @@ If something goes wrong the installer stops, says what in plain words, and waits
 What happens now, in order. It can take anywhere from 2 to 30 minutes depending on your pc and internet speed:
 
 1. **git** is installed if missing (through `winget`, Windows' built-in app installer). If `winget` itself is missing the installer offers to set it up. Say **y**.
-2. **Ollama** is downloaded (about 1.5 GB) and its installer runs. A normal Windows install window may pop up, let it finish.
+2. **llama.cpp** is installed through `winget`, a small download. (Picked Ollama in Custom? Then Ollama is downloaded instead, about 1.5 GB, and a normal Windows install window may pop up, let it finish.)
 3. If the installer says **"open a NEW terminal and run the one-liner again"**, do exactly that: close it and start `JunSetup-<version>.exe` again (terminal people: open a fresh terminal and paste the same line). It picks up where it stopped. This happens because Windows only learns about newly installed programs in a new window.
 4. **Portable PHP** is downloaded into `JunOS\runtime\php`. If it needs the Microsoft Visual C++ runtime, that gets installed too. **Caddy** goes into `JunOS\runtime\caddy`, it's what serves her over HTTPS.
 5. The **voice engine** is set up (Python 3.11 through winget if you don't have 3.10, 3.11 or 3.12, then a few hundred MB of packages will be downloaded).
@@ -127,17 +127,19 @@ Then continue at [Step 4](#step-4---let-it-work).
 
 ### Windows and graphics cards
 
-On Windows Ollama picks the card on its own, there is no NVIDIA/AMD switch to flip.
+On Windows llama.cpp talks to the card through Vulkan, which every current NVIDIA, AMD and Intel driver already ships. There is no NVIDIA/AMD switch to flip.
 
 * **NVIDIA:** just have the normal GeForce driver installed. Done.
-* **AMD:** Ollama for Windows ships its own ROCm and works on the Radeon cards Ollama supports (most RX 6000, RX 7000 and newer, some older). Check the [Ollama AMD list](https://github.com/ollama/ollama/blob/main/docs/gpu.md) if you're unsure. A card that isn't supported falls back to the CPU, she still works, just slowly.
+* **AMD:** the normal Adrenalin driver. Any Radeon with Vulkan support works, no ROCm list to check.
 * **No card:** nothing to do, Express already picked the small CPU-friendly model.
 
-To confirm she's on the card: open a **new** terminal, type `ollama ps`. The `PROCESSOR` column should say `100% GPU`. anything different than `100% GPU` means that the model isn't loaded entirely in your GPU, due to not having enough free VRAM.
+To confirm she's on the card: open a **new** terminal and type `llama-server --list-devices`. Your card should be listed as `Vulkan0`. If the list is empty she runs on the CPU.
+
+On Ollama (picked in Custom) it's `ollama ps` instead: the `PROCESSOR` column should say `100% GPU`. Anything less means the model doesn't fit entirely in your card's free memory.
 
 ### Uninstalling on Windows
 
-Open a terminal in the folder above `JunOS` and run `powershell .\JunOS\uninstall.ps1`. It asks before every step: whether to remove Ollama and its downloaded models, and finally the `JunOS` folder itself. Nothing is deleted without a yes.
+Open a terminal in the folder above `JunOS` and run `powershell .\JunOS\uninstall.ps1`. It asks before every step: whether to remove llama.cpp (and Ollama, if it's there) with the downloaded models, and finally the `JunOS` folder itself. Nothing is deleted without a yes.
 
 ---
 
@@ -202,7 +204,7 @@ In order. Budget 5 to 40 minutes on the first run, most of it downloads:
 2. **The code** is downloaded into `JunOS` folder.
 3. **Her body** is rebuilt from your game. If the game isn't found in the usual locations for games it asks you to paste the game folder (or you can just drag the folder from your file manager onto the terminal). Press Enter on an empty line to skip; placeholders are used until you redo it.
 4. **The containers** are built and started. The first time builds a few images, and can take a while.
-5. **The model** is downloaded inside the Ollama container, 2 to 12 GB. The installer shows the progress and waits.
+5. **The model** is downloaded inside the llama.cpp container, 2 to 12 GB. The installer waits until she's loaded (`./JunOS/start.sh logs llamacpp` in another terminal shows the download).
 6. **Her certificate.** It asks `trust her certificate on this machine?`. **Y** (the default) puts the certificate authority your install just made into the system and your browsers, so they stop warning about her. It asks for your `sudo` password for the system part. Browsers that are open need a restart to notice. To get Chrome and Firefox it needs `certutil` (`libnss3-tools` on Ubuntu/Debian, `nss-tools` on Fedora, `nss` on Arch); if that's missing it says so, install it and run `./JunOS/start.sh trust`.
 
 If the installer ends with **"Docker isn't reachable yet"**: log out and back in (the docker group only applies to new logins), then run `./JunOS/start.sh` yourself.
@@ -225,11 +227,11 @@ From the terminal, in the folder above `JunOS` (that's your home folder unless y
 * **Stop:** `./JunOS/start.sh stop`
 * **Check what's running:** `./JunOS/start.sh status`
 * **Make the browser trust her certificate:** `./JunOS/start.sh trust`
-* **Watch the logs:** `./JunOS/start.sh logs` (Ctrl + C to stop watching), or `./JunOS/start.sh logs ollama` for just the model server.
+* **Watch the logs:** `./JunOS/start.sh logs` (Ctrl + C to stop watching), or `./JunOS/start.sh logs llamacpp` for just the model server (`logs ollama` if you picked Ollama).
 
 Add `sudo` in front if you said no to the docker group.
 
-Every start prints which card she landed on, like `ollama is running on: NVIDIA GeForce RTX 3060 (cuda, 12.0 GiB)`. If it says `CPU. no GPU at all, ollama gave up on the card` and you have a card, go to the section for your card below.
+Every start prints which card she landed on, like `llama.cpp is running on:` and then `CUDA0: NVIDIA GeForce RTX 3060 (12288 MiB, ...)`. If it says `CPU. no GPU at all, llama.cpp found no card` and you have a card, go to the section for your card below. (On Ollama the lines read `ollama is running on:` and `ollama gave up on the card`.)
 
 ### Uninstalling on Linux
 
@@ -288,16 +290,16 @@ Anything else, or something went wrong: NVIDIA's own guide is at <https://docs.n
 ./JunOS/start.sh restart
 ```
 
-The start prints `GPU detected: nvidia` and, a few seconds later, `ollama is running on:` with your card's name. If it warns `NVIDIA selected but nvidia-smi not found`, step 1 isn't done.
+The start prints `GPU detected: nvidia` and, a few seconds later, `llama.cpp is running on:` with your card's name. If it warns `NVIDIA selected but nvidia-smi not found`, step 1 isn't done.
 
-**`nvidia-smi` works but she still lands on the CPU?** Then the container got a stale device list. The toolkit writes one to `/etc/cdi/nvidia.yaml`, and one of the device numbers in it can change between reboots; when it's out of date CUDA fails to start inside the container and Ollama falls back to the CPU. The start prints a hint when that happens. Regenerate the file, then restart her:
+**`nvidia-smi` works but she still lands on the CPU?** Then the container got a stale device list. The toolkit writes one to `/etc/cdi/nvidia.yaml`, and one of the device numbers in it can change between reboots; when it's out of date CUDA fails to start inside the container and she falls back to the CPU. The start prints a hint when that happens. Regenerate the file, then restart her:
 
 ```sh
 sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
 ./JunOS/start.sh restart
 ```
 
-**Check it stuck:** `docker exec omega-ollama ollama ps` after your first message. `100% GPU` in the `PROCESSOR` column is what you want. Anything less means part of her is on the CPU, usually because the card is too small for Jun's brain that was picked; see [Picking a smaller model](#picking-a-different-model).
+**Check it stuck:** the card's memory use should jump by roughly the model's size once she's loaded (`nvidia-smi`). On Ollama, `docker exec omega-ollama ollama ps` after your first message should say `100% GPU`. Anything less means part of her is on the CPU, usually because the card is too small for Jun's brain that was picked; see [Picking a smaller model](#picking-a-different-model).
 
 **Two NVIDIA cards?** She goes on the one with the most memory. `TENSOR_PARALLEL=on` in `JunOS/.env` spreads one model across both (slower per word, but fits bigger models). `GPU_DEVICES=` in `.env` pins a specific card if the guess is wrong.
 
@@ -307,11 +309,11 @@ sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
 
 ### On Windows
 
-Ollama handles it. See [Windows and graphics cards](#windows-and-graphics-cards) for which Radeon cards are supported.
+Nothing to do, llama.cpp uses the card through Vulkan. See [Windows and graphics cards](#windows-and-graphics-cards).
 
 ### On Linux
 
-AMD needs **nothing extra installed**: the `amdgpu` driver is part of every modern Linux kernel, and the ROCm software lives inside the container. The installer detects AMD when these two files exist:
+AMD needs **nothing extra installed**: the `amdgpu` driver is part of every modern Linux kernel, and the rest lives inside the container (Vulkan for llama.cpp, ROCm for Ollama). The installer detects AMD when these two files exist:
 
 ```sh
 ls /dev/kfd /dev/dri/renderD*
@@ -321,7 +323,7 @@ If that prints paths, you're detected. If `/dev/kfd` is missing, the `amdgpu` dr
 
 The start prints `GPU detected: amd` and `video gid=..., render gid=...`. Those are the groups the container joins so it may touch the card. You don't have to be in them yourself.
 
-**Older Consumer Radeon cards (RX 7000, RX 6000 and older)** are not on AMD's official ROCm list and they might need one line added to `JunOS/.env`:
+**Only if you picked Ollama:** older consumer Radeon cards (RX 7000, RX 6000 and older) are not on AMD's official ROCm list and might need one line added to `JunOS/.env`. llama.cpp goes through Vulkan and needs none of this.
 
 | Your card | Add this line |
 |---|---|
@@ -398,7 +400,7 @@ Express picks a model from the memory on your card, conservatively. Custom asks 
 | 16 GB | 12B Q6_K | 12B Q8_0 |
 | 24 GB | 12B Q8_0 | |
 
-Bigger number = smarter but slower and hungrier. To change: edit `OLLAMA_MODELS_TO_PULL=` in `.env` to the exact name (they all look like `hf.co/efficiencyx/Jun-LoRA-E4B-GGUF:Q6_K`, the 12B and E2B ones are `Jun-LoRA-12B-GGUF` and `Jun-LoRA-E2B-GGUF`), then restart her. The new model downloads on that start. The model picker inside the app lists whatever is installed.
+Bigger number = smarter but slower and hungrier. To change: edit `LLAMACPP_MODEL_HF=` in `.env` to the exact name (they all look like `efficiencyx/Jun-LoRA-E4B-GGUF:Q6_K`, the 12B and E2B ones are `Jun-LoRA-12B-GGUF` and `Jun-LoRA-E2B-GGUF`), then restart her. On Ollama the line is `OLLAMA_MODELS_TO_PULL=` and the name starts with `hf.co/`. The new model downloads on that start. The model picker inside the app lists whatever is installed.
 
 ### "Installing" her body later
 
@@ -451,15 +453,15 @@ The installer asks whether you want the **update checker**. With it on, every st
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `git still not on PATH` / `ollama still not on PATH` (Windows) | A program was just installed and this window doesn't know yet | Close the window and run the installer again (terminal: open a new one, paste the line again) |
+| `git still not on PATH` / `llama-server still not on PATH` (Windows) | A program was just installed and this window doesn't know yet | Close the window and run the installer again (terminal: open a new one, paste the line again) |
 | `Docker isn't reachable yet` (Linux) | Docker was just installed, or the group change needs a new login | Log out and in, then `./JunOS/start.sh` |
 | "Your connection is not private" / `NET::ERR_CERT_AUTHORITY_INVALID` | Her certificate isn't trusted on this device yet | `./JunOS/start.sh trust` (Windows: `powershell .\JunOS\start.ps1 trust`) and restart the browser. Or **Advanced** then **Proceed**, on a phone that's the only option |
 | `Caddy not found` (Windows) | An older install from before HTTPS | Run the installer again, it adds Caddy |
 | `NVIDIA selected but nvidia-smi not found` | Driver or container toolkit missing | [NVIDIA](#nvidia) steps 1 and 2 |
-| `ollama is running on:` says CPU, you have a card | Docker can't see the card | NVIDIA: toolkit, and if `nvidia-smi` works, [regenerate the CDI file](#on-linux). AMD: `HSA_OVERRIDE_GFX_VERSION`. Then `./JunOS/start.sh restart` |
-| `ollama ps` shows `45% GPU` or similar | The model is too big for the card | Pick a smaller row from the model table or cope with slow generation. |
+| `llama.cpp is running on:` (or `ollama is running on:`) says CPU, you have a card | Docker can't see the card | NVIDIA: toolkit, and if `nvidia-smi` works, [regenerate the CDI file](#on-linux). AMD on Ollama: `HSA_OVERRIDE_GFX_VERSION`. Then `./JunOS/start.sh restart` |
+| Replies crawl, `ollama ps` shows `45% GPU` or similar | The model is too big for the card | Pick a smaller row from the model table or cope with slow generation. |
 | She shows "404 Assets not extracted" | Assets weren't extracted, that's the placeholder | ["Installing" her body later](#installing-her-body-later) |
-| The page loads, the first reply takes forever | Model still downloading or warming up | `./JunOS/start.sh logs ollama` on Linux, `JunOS\runtime\logs\ollama.err.log` on Windows. Wait for it to finish once. `docker logs omega-php \| grep prewarm` (Windows: `JunOS\runtime\logs\prewarm.log`) says whether she got loaded ahead of time, a `failed:` line means something else had the graphics card |
+| The page loads, the first reply takes forever | Model still downloading or warming up | `./JunOS/start.sh logs llamacpp` on Linux, `JunOS\runtime\logs\llamacpp.err.log` on Windows (`ollama` in both names if you picked Ollama). Wait for it to finish once. `docker logs omega-php \| grep prewarm` (Windows: `JunOS\runtime\logs\prewarm.log`) says whether she got loaded ahead of time, a `failed:` line means something else had the graphics card |
 | **signup** asks for a key | You're not the first account on this install, or she listens on your network (`BIND_ADDR`) and then even the first account needs it | The key is in `.env` as `OMEGA_REGISTRATION_KEY`. Empty the value to open signup to anyone on your network |
 | `SECURITY: ... is out and fixes a vulnerability` and she doesn't start | A `-security` release is out and you're on an older version | [Update her](#updating-her), then start her again. The Windows app offers the update right there. Still running from before? Stop her until you've updated |
 | Port 80 or 443 already in use (Linux) | Another web server on the box | Stop it. Port 80 only redirects to 443, so moving just one of them breaks the redirect |
@@ -479,7 +481,7 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-`.env` already has working defaults: Ollama as provider, the E2B Q4_K_M model, voice and karaoke on, listening on this machine only. Change `OLLAMA_MODELS_TO_PULL=` if your card can hold more (table above). NVIDIA users install the container toolkit first ([NVIDIA](#nvidia)).
+`.env` already has working defaults: llama.cpp as provider, the E2B Q4_K_M model, voice and karaoke on, listening on this machine only. Add `LLAMACPP_MODEL_HF=` if your card can hold more (table above). NVIDIA users install the container toolkit first ([NVIDIA](#nvidia)).
 
 Her body, from your own copy of the game:
 
@@ -495,16 +497,16 @@ Then:
 ./start.sh
 ```
 
-`start.sh` detects the card, writes a registration key into `.env` if there's none, and starts the containers. Force a backend with `GPU=nvidia ./start.sh`, `GPU=amd ./start.sh` or `GPU=cpu ./start.sh`. Watch the model download with `./start.sh logs ollama`, then run `./start.sh trust` once so the browser trusts her certificate (or click through the warning) and open <https://localhost>.
+`start.sh` detects the card, writes a registration key into `.env` if there's none, and starts the containers. Force a backend with `GPU=nvidia ./start.sh`, `GPU=amd ./start.sh` or `GPU=cpu ./start.sh`. Watch the model download with `./start.sh logs llamacpp`, then run `./start.sh trust` once so the browser trusts her certificate (or click through the warning) and open <https://localhost>.
 
-Without `start.sh` at all, it's plain compose with the overlay for your card and the `ollama` profile:
+Without `start.sh` at all, it's plain compose with the overlay for your card and the `llamacpp` profile:
 
 ```sh
-COMPOSE_PROFILES=ollama docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d --build   # NVIDIA
-COMPOSE_PROFILES=ollama docker compose -f docker-compose.yml -f docker-compose.amd.yml up -d --build      # AMD
-COMPOSE_PROFILES=ollama docker compose -f docker-compose.yml up -d --build                                # CPU
+COMPOSE_PROFILES=llamacpp docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up -d --build   # NVIDIA
+COMPOSE_PROFILES=llamacpp docker compose -f docker-compose.yml -f docker-compose.amd.yml up -d --build      # AMD
+COMPOSE_PROFILES=llamacpp docker compose -f docker-compose.yml up -d --build                                # CPU
 ```
 
-Bare compose skips the things `start.sh` does for you: the GPU ordering, the AMD group ids (`VIDEO_GID`/`RENDER_GID`), the registration key and the LAN host list. Use `start.sh` unless you know why you're not.
+Bare compose skips the things `start.sh` does for you: loading her right after the start (otherwise the first message waits for the download), the GPU ordering, the AMD group ids (`VIDEO_GID`/`RENDER_GID`), the registration key and the LAN host list. Use `start.sh` unless you know why you're not.
 
-Other providers (a `llama-server` you already run, OpenRouter in the cloud) and every knob are in [`docs/configuration.md`](https://github.com/efficiencyx/JunOS/blob/main/docs/configuration.md).
+Other providers (Ollama, a `llama-server` you already run, OpenRouter in the cloud) and every knob are in [`docs/configuration.md`](https://github.com/efficiencyx/JunOS/blob/main/docs/configuration.md).
