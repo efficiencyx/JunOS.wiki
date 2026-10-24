@@ -55,7 +55,7 @@ You tap your dish on the menu, **Call the waiter**, and she orders **her own** f
 
 Then you wait, like at a real restaurant. Drinks come out in about half a minute, a steak or a risotto takes three to four, and the ticket above the chat box shows how long is left. Talk to her while the kitchen works. Go quiet and she'll fill the silence herself. Admins (or everyone with `FREE_ROAM=on`) get a **Skip the wait** button.
 
-Once the food arrives, eat and chat across the table, then **Ask for the bill** to walk home. She remembers the date afterwards, including what you both had.
+Once the food arrives, eat and chat across the table, then **Ask for the bill** to walk home. She remembers the date afterwards: where you went, what you both had, and up to two things from the table talk worth keeping (something you told her, a joke that landed, a fight). Anything one of you promised goes into her plans. If there was something worth keeping, the bill shows it before you walk home. If it was all small talk, she only remembers the meal. Leave through **Head home** before the bill and she only remembers the meal.
 
 ## Blackjack
 
