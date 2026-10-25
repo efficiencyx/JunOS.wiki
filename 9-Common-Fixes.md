@@ -97,6 +97,16 @@ The [update checker](3-Manage#the-update-checker) found a release ending in `-se
 
 The **Jun OS** window still says *Running* after **Stop**, or the uninstaller says access to `caddy.exe` (or `php.exe`) is denied. Something she started is still running without being on her list. Open Task Manager (`Ctrl+Shift+Esc`), end every `caddy`, `php`, `python` and `llama-server` running from the `JunOS` folder, then press **Stop** or run the uninstaller again. Versions after 1.0.8 find and end those by themselves on Stop.
 
+## Windows: "web server did not come up", port 8080 is forbidden
+
+The start stops with `listen tcp 127.0.0.1:8080: bind: An attempt was made to access a socket in a way forbidden by its access permissions`, while the **Jun OS** window may still say *Running* and the browser shows `SSL_ERROR_RX_RECORD_TOO_LONG` or a page that isn't hers. Another program already uses port 8080, often an older Jun OS from a different folder or some other local web server. Versions after 1.0.8 name it in the error (`port 8080 is taken by ...`). To find it yourself, run this in PowerShell:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8080 -State Listen | ForEach-Object { Get-Process -Id $_.OwningProcess } | Select-Object Id, ProcessName, Path
+```
+
+Close that program (or end it in Task Manager) and press **Start** again. If you want to keep it, give her another port instead: add `JUN_PORT=8090` to `JunOS\.env` and start her again, she's then at `https://127.0.0.1:8090`. If the command finds nothing, Windows itself reserved the port (Hyper-V, WSL and Docker Desktop do that, `netsh interface ipv4 show excludedportrange protocol=tcp` lists the ranges): pick a `JUN_PORT` outside them.
+
 ## The phone app can't reach your PC
 
 The app's start screen says why:
