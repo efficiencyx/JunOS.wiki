@@ -34,6 +34,7 @@ The checker-pattern character is a placeholder. Her body wasn't extracted from t
 1. **Settings > Voice > Enable voice** is on?
 2. `VOICE` in `JunOS/.env` isn't `off`?
 3. Still nothing: `./JunOS/start.sh logs tts`. The very first start downloads about 300 MB of voice weights, give it a minute.
+4. The log says `OverflowError: Python int too large to convert to C ssize_t`? An install from late October 2026 got a broken voice package. Update her (the **Update** button on Windows, the install line again on Linux) and start her again.
 
 ## The mic doesn't work
 
