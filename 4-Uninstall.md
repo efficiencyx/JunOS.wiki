@@ -17,12 +17,12 @@ powershell .\JunOS\uninstall.ps1
 It asks before every step and touches nothing until you say yes:
 
 1. **Continue?** - everything after this is destructive.
-2. It stops her services (`start.ps1 stop`).
+2. It stops her services (`start.ps1 stop`), plus anything else still running from the `JunOS` folder.
 3. **Uninstall llama.cpp too?** Only asked if it's installed. It's a normal machine-wide app (from winget). `n` keeps it for whatever else you use it for. The models Jun downloaded for it live in the `JunOS` folder and go with it.
 4. **Uninstall Ollama too?** Same, only if it's there.
 5. **Also delete `C:\Users\You\.ollama`?** Only asked if that folder exists, i.e. you had an Ollama of your own before Jun. It prints the size first, because it's usually several GB of models that have nothing to do with her.
 6. **Remove Jun's local certificate authority from your trust store?** Only asked if you trusted her certificate. Windows asks you to confirm once more.
-7. It deletes the `JunOS` folder.
+7. It deletes the `JunOS` folder. If something still holds a file in it, the window stays open with the error instead of closing, see [Common Fixes](9-Common-Fixes#windows-stop-doesnt-stop-her-or-the-uninstaller-cant-delete-the-folder).
 
 That last step takes your chats, memories, settings, her weights and her extracted body with it. There is no undo - [back up](3-Manage#backups) `JunOS\runtime\state` first if you might want her back.
 

@@ -92,6 +92,10 @@ Expected for the first minute or so on a fresh `prod` install. The web server st
 
 The [update checker](3-Manage#the-update-checker) found a release ending in `-security`, newer than yours. It fixes something serious, the link it prints says what. Update her (the **Update** button on Windows, the install line again on Linux) and start her again. If she was already running from before, she still is, so stop her until you've updated. Can't update right now? `./JunOS/start.sh --ignore-security` (Windows: `powershell .\JunOS\start.ps1 -IgnoreSecurity`) starts her anyway, at your own risk.
 
+## Windows: Stop doesn't stop her, or the uninstaller can't delete the folder
+
+The **Jun OS** window still says *Running* after **Stop**, or the uninstaller says access to `caddy.exe` (or `php.exe`) is denied. Something she started is still running without being on her list. Open Task Manager (`Ctrl+Shift+Esc`), end every `caddy`, `php`, `python` and `llama-server` running from the `JunOS` folder, then press **Stop** or run the uninstaller again. Versions after 1.0.8 find and end those by themselves on Stop.
+
 ## A setting in `.env` did nothing
 
 `.env` is only read on start. Restart her.
