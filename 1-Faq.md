@@ -82,7 +82,7 @@ With one she streams. and can potentially be smarter. See [Performance](5-Perfor
 
 
 ### NVIDIA or AMD?
-Both. NVIDIA needs the container toolkit on Linux and nothing on Windows; AMD needs nothing on either, though older Radeon cards may want one `.env` line. [Install](2-Install#nvidia).
+Both. NVIDIA needs the container toolkit on Linux (the installer adds it) and nothing on Windows; AMD needs nothing on either, though older Radeon cards may want one `.env` line. [Install](2-Install#nvidia).
 
 ### Intel GPU? Apple Silicon?
 Not implemented. Got one and want to help? Contact me.

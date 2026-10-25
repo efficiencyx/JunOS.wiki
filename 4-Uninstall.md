@@ -49,14 +49,15 @@ Same shape as the Windows one - it asks before each destructive step:
 4. **Also remove the Docker images?** They rebuild on a reinstall. Yes saves a few GB.
 5. **Remove you from the docker group?** Only asked if the installer added you. It takes effect at your next login.
 6. **Restore the port setting?** Only asked if you're on rootless Docker and the installer let normal programs use port 80 and up. This puts the old value back.
-7. **Remove Jun's local certificate authority from this machine's trust stores?** Only asked if you trusted her certificate. It takes it out of the system store (your `sudo` password) and the browsers it was added to.
-8. It deletes the `JunOS` folder.
+7. **Turn NVIDIA's no-cgroups back off?** Only asked if you're on rootless Docker and the installer turned it on so containers could use your card.
+8. **Remove Jun's local certificate authority from this machine's trust stores?** Only asked if you trusted her certificate. It takes it out of the system store (your `sudo` password) and the browsers it was added to.
+9. It deletes the `JunOS` folder.
 
 `./JunOS/uninstall.sh -y` skips every question and takes all of it: containers, volumes, images, the system changes, folder. The backup tarball is still written.
 
 Add `sudo` in front if you said no to the docker group during the install.
 
-**Left behind on purpose:** Docker, git and any Python installed for the asset extraction. Package manager's job, not ours.
+**Left behind on purpose:** Docker, git, any Python installed for the asset extraction, and the NVIDIA Container Toolkit (the uninstaller prints which of NVIDIA's repository files the installer added). Package manager's job, not ours.
 
 Installed before the uninstaller learned to undo the system changes? Then it has no record of them, and you undo them by hand:
 

@@ -174,7 +174,7 @@ cd /mnt/bigdrive
 
 Skip this step if you don't have an NVIDIA card.
 
-Docker needs one extra piece to see NVIDIA cards, and the installer does **not** put it there for you. See [NVIDIA](#nvidia) below, install the toolkit, then come back here. (You can also do it after the install and just restart her; she'll run on the CPU until then.)
+Make sure `nvidia-smi` prints a table with your card in it (see [NVIDIA](#nvidia) step 1). Docker also needs one extra piece to see the card, the **NVIDIA Container Toolkit**. The installer adds it for you in the next step, so there's nothing else to do here.
 
 ### Step 4 - Run the installer
 
@@ -200,6 +200,7 @@ In order. Budget 5 to 40 minutes on the first run, most of it downloads:
 
 1. **Missing tools.** If git or Docker are missing it asks `install ... with apt-get?` (or dnf, pacman, zypper, whatever your distro uses). Answer **y**. It will ask for your password, that's `sudo`, type it and press Enter (nothing appears while you type a password, that's normal).
    * On **Bazzite** and other immutable systems it layers the packages and then tells you to **reboot and run the one-liner again**. Do that.
+   * **NVIDIA card?** If Docker can't see it yet, it installs the NVIDIA Container Toolkit from NVIDIA's own repository and restarts Docker. **Express** does this by itself, **Custom** asks `install it from NVIDIA's repo?` (Enter means yes). On rootless Docker it always asks, because it also changes one NVIDIA setting for every Docker on the machine. Say no and she runs on the CPU; running the installer again asks again.
    * When Docker was just installed it asks `add <you> to the docker group?`. **y** means you can run her without typing `sudo` every time. **N** is the safer choice, it keeps Docker behind a password; then every command in this page that touches her needs `sudo` in front (`sudo ./start.sh`). Pick what you're more comfortable with. we suggest NOT adding the group since it's less secure. **Express** asks this too, it's the one question it won't answer for you. An unattended install (`JUN_YES=1`) leaves you out of the group unless you also set `JUN_DOCKER_GROUP=1`.
 2. **The code** is downloaded into `JunOS` folder.
 3. **Her body** is rebuilt from your game. If the game isn't found in the usual locations for games it asks you to paste the game folder (or you can just drag the folder from your file manager onto the terminal). Press Enter on an empty line to skip; placeholders are used until you redo it.
@@ -235,7 +236,7 @@ Every start prints which card she landed on, like `llama.cpp is running on:` and
 
 ### Uninstalling on Linux
 
-From the folder above `JunOS`, run `./JunOS/uninstall.sh` (with `sudo` in front if you said no to the docker group). It asks before every step: whether to delete the Docker volumes (every account, every chat, the downloaded model; your accounts, chats and memory notes are saved to `~/jun-backup-<date>.tar.gz` first, the model is not), whether to remove the Docker images, whether to undo what the installer changed on your system (taking you back out of the docker group if it added you, and the port setting it changes for rootless Docker), and finally the `JunOS` folder itself. Nothing is deleted without a yes. Say no to the volumes and a reinstall picks your chats and the model back up. The long version: [Uninstall](4-Uninstall).
+From the folder above `JunOS`, run `./JunOS/uninstall.sh` (with `sudo` in front if you said no to the docker group). It asks before every step: whether to delete the Docker volumes (every account, every chat, the downloaded model; your accounts, chats and memory notes are saved to `~/jun-backup-<date>.tar.gz` first, the model is not), whether to remove the Docker images, whether to undo what the installer changed on your system (taking you back out of the docker group if it added you, and the port and NVIDIA settings it changes for rootless Docker), and finally the `JunOS` folder itself. Nothing is deleted without a yes. Say no to the volumes and a reinstall picks your chats and the model back up. The long version: [Uninstall](4-Uninstall).
 
 ---
 
@@ -251,13 +252,13 @@ Two things need to be true, in this order:
 
 **1. The NVIDIA driver is installed.** Open a terminal and type `nvidia-smi`. If you get a table with your card's name, you're good. If you get "command not found", install the driver the way your distro does it (Ubuntu: **Software & Updates > Additional Drivers**, pick the newest `nvidia-driver-xxx`, reboot).
 
-**2. Docker can see the card.** This is the **NVIDIA Container Toolkit**, and the installer does not add it for you. Pick your distro:
+**2. Docker can see the card.** This is the **NVIDIA Container Toolkit**. The installer offers to add it when it's missing, so normally you're done here. Said no, or it failed? Run the installer again, or do it by hand. Pick your distro:
 
 **Ubuntu / Debian / Mint / Pop!_OS:**
 
 ```sh
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
-curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo tee /usr/share/keyrings/nvidia-container-toolkit-keyring.asc > /dev/null
+echo 'deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.asc] https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /' | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
 sudo apt-get update
 sudo apt-get install -y nvidia-container-toolkit
 ```
@@ -282,6 +283,14 @@ sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 ```
 
+**Rootless Docker** reads its own settings file, and needs one more line that applies to every Docker on the machine:
+
+```sh
+nvidia-ctk runtime configure --runtime=docker --config=$HOME/.config/docker/daemon.json
+sudo nvidia-ctk config --set nvidia-container-cli.no-cgroups --in-place
+systemctl --user restart docker
+```
+
 Anything else, or something went wrong: NVIDIA's own guide is at <https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html>.
 
 **3. Restart her** so she picks the card up:
@@ -290,7 +299,7 @@ Anything else, or something went wrong: NVIDIA's own guide is at <https://docs.n
 ./JunOS/start.sh restart
 ```
 
-The start prints `GPU detected: nvidia` and, a few seconds later, `llama.cpp is running on:` with your card's name. If it warns `NVIDIA selected but nvidia-smi not found`, step 1 isn't done.
+The start prints `GPU detected: nvidia` and, a few seconds later, `llama.cpp is running on:` with your card's name. If it warns `NVIDIA selected but nvidia-smi not found`, step 1 isn't done. If it warns `NVIDIA card found but Docker can't use it`, step 2 isn't.
 
 **`nvidia-smi` works but she still lands on the CPU?** Then the container got a stale device list. The toolkit writes one to `/etc/cdi/nvidia.yaml`, and one of the device numbers in it can change between reboots; when it's out of date CUDA fails to start inside the container and she falls back to the CPU. The start prints a hint when that happens. Regenerate the file, then restart her:
 
@@ -458,6 +467,8 @@ The installer asks whether you want the **update checker**. With it on, every st
 | "Your connection is not private" / `NET::ERR_CERT_AUTHORITY_INVALID` | Her certificate isn't trusted on this device yet | `./JunOS/start.sh trust` (Windows: `powershell .\JunOS\start.ps1 trust`) and restart the browser. Or **Advanced** then **Proceed**, on a phone that's the only option |
 | `Caddy not found` (Windows) | An older install from before HTTPS | Run the installer again, it adds Caddy |
 | `NVIDIA selected but nvidia-smi not found` | Driver or container toolkit missing | [NVIDIA](#nvidia) steps 1 and 2 |
+| `NVIDIA card found but Docker can't use it` (she starts on the CPU) | Container toolkit missing | Run the installer again and say yes to the toolkit, or [NVIDIA](#nvidia) step 2 by hand |
+| `could not select device driver "nvidia" with capabilities: [[gpu]]` | Container toolkit missing, on an install from before the installer offered it | Same as above |
 | `llama.cpp is running on:` (or `ollama is running on:`) says CPU, you have a card | Docker can't see the card | NVIDIA: toolkit, and if `nvidia-smi` works, [regenerate the CDI file](#on-linux). AMD on Ollama: `HSA_OVERRIDE_GFX_VERSION`. Then `./JunOS/start.sh restart` |
 | Replies crawl, `ollama ps` shows `45% GPU` or similar | The model is too big for the card | Pick a smaller row from the model table or cope with slow generation. |
 | She shows "404 Assets not extracted" | Assets weren't extracted, that's the placeholder | ["Installing" her body later](#installing-her-body-later) |
