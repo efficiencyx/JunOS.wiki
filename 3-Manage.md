@@ -14,6 +14,7 @@ Everything here assumes the install folder is called `JunOS` and sits in the fol
 | Get back in after forgetting a password | [Forgot your password](#forgot-your-password) |
 | Keep my chats safe | [Backups](#backups) |
 | Get the newest version | [Updating](#updating) |
+| Use her from the phone app | [The phone app](2-Install#the-phone-app-lan-and-cloud) |
 
 ---
 
@@ -68,6 +69,7 @@ Run these from the folder above `JunOS`:
 | Follow one service's logs | `./JunOS/start.sh logs llamacpp` |
 | Make the browser trust her certificate | `./JunOS/start.sh trust` |
 | Paste new lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small) | `./JunOS/start.sh link` |
+| Show the QR code that pairs the [phone app](2-Install#the-phone-app-lan-and-cloud) | `./JunOS/start.sh phone` |
 
 `restart` rebuilds the containers before bringing them back up, so it's also what you run after pulling new code by hand.
 
@@ -92,7 +94,7 @@ GPU=cpu ./JunOS/start.sh      # also: GPU=nvidia, GPU=amd
 
 ### Windows
 
-The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has **Start**, **Stop**, **Open Jun OS**, **Open folder**, **Logs**, **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Update** and **Uninstall** buttons. No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
+The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has **Start**, **Stop**, **Open Jun OS**, **Open folder**, **Logs**, **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Phone** (the QR code that pairs the [phone app](2-Install#the-phone-app-lan-and-cloud)), **Update** and **Uninstall** buttons. No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
 
 The terminal way, from the folder above `JunOS`:
 
@@ -104,6 +106,7 @@ The terminal way, from the folder above `JunOS`:
 | What's running | `powershell .\JunOS\start.ps1 status` |
 | Make the browser trust her certificate | `powershell .\JunOS\start.ps1 trust` |
 | Paste new lines from the Colab notebook | `powershell .\JunOS\start.ps1 link` |
+| Show the QR code that pairs the phone app | `powershell .\JunOS\start.ps1 phone` |
 
 There is no `restart` on Windows. Run `stop`, then start her again. (Starting her twice in a row mostly works: the web server and the memory worker get replaced, and a llama-server or Ollama that's already up is reused. `stop` first is the version that always does what you meant.)
 

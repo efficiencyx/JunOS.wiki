@@ -384,10 +384,12 @@ Run the whole thing on Google Colab without installing anything. It's pratically
 
 The same notebook can lend Jun just its GPU or TPU while everything else stays on your computer, chats and memories included. It also works on Kaggle (Add-ons > Secrets for the GitHub credentials, Internet switched on in the notebook settings).
 
-1. In **Step 1** set **Mode** to *Inference only (Jun runs on my PC)* and run all three steps.
+1. In **Step 1** set **Mode** to *Inference only (Jun runs on my PC or phone)* and run all three steps.
 2. **Step 3** prints a few lines starting with `AI_PROVIDER=`. Copy them.
 3. Give them to Jun. On Linux run `./start.sh link` in the `JunOS` folder and paste. On Windows press **Notebook link** in the manager and paste. (Installing from scratch? Pick **Cloud** in the installer, it asks for them.)
 4. Restart Jun: `./start.sh` on Linux, **Stop** then **Start** in the manager on Windows.
+
+Using the phone app instead? Skip steps 2 to 4: Step 3 also shows a QR code. Open the app, pick **Cloud** and scan it. See [The phone app](#the-phone-app-lan-and-cloud).
 
 Keep the notebook tab open. The URL and key in those lines change every time Step 3 runs. You don't have to remember that: when you start Jun and the old link doesn't answer, `./start.sh` (or **Start** in the manager) says so and asks for the new lines. Your messages travel to the notebook through a Cloudflare tunnel while this is on; switch back by restoring your old `AI_PROVIDER` and `OLLAMA_URL` lines in `.env` (or deleting them) and restarting.
 
@@ -435,6 +437,26 @@ The next start prints the address to type on the phone (`reachable as: https://1
 PLEASE Do **not** forward that port on your router or run her behind a reverse proxy unless you know what you are doing and you are following the following instructions. She's built for your living room, not the open internet.
 
 > Hosting her for other people? Their chats now live on your box and you're responsible for them. Encrypt the machine and its backups, don't hand the database around, and edit [webapp/privacy.html](https://github.com/efficiencyx/JunOS/blob/main/webapp/privacy.html) to say what you actually store. In the EU that also makes you a deployer under the AI Act (art. 50 transparency, in force since 2 August 2026) - Jun ships the disclosure side already (age gate, permanent AI badge, provenance metadata on generated speech), so please don't strip it out of your fork.
+
+### The phone app: LAN and Cloud
+
+The Android app (`JunOS-<version>.apk` on the [releases page](https://github.com/efficiencyx/JunOS/releases)) asks every time you open it where she should think this time:
+
+* **Local**: on the phone itself, offline. The first time you pick it, it downloads the ~2.9 GB model.
+* **LAN**: on your PC, over your home wifi. The PC runs the bigger model, so she's sharper than on the phone.
+* **Cloud**: on the [Colab or Kaggle notebook](#already-installed-but-your-graphics-card-is-too-small) in inference only mode.
+
+Your chats and memories stay on the phone whichever you pick, the PC or the notebook only does the thinking. In Cloud mode what she reads passes through Google and Cloudflare, the app says so next to the option.
+
+Pairing the phone with your PC, once:
+
+1. Jun OS has to be running on the PC. On Linux run `./JunOS/start.sh phone`. On Windows press **Phone** in the Jun OS window (or `powershell .\JunOS\start.ps1 phone`).
+2. The first time, it asks to turn LAN mode on. That means `BIND_ADDR=0.0.0.0` (her login page becomes reachable from your wifi, see above) plus a key for the phone. Say yes and she restarts.
+3. A QR code shows up. In the app pick **LAN**, press **Scan pairing code** and point it at the screen. Scanning it with the phone's camera app works too.
+
+That's it, nothing to type and no certificate warning: the code tells the app which certificate is your PC's. The code contains the key, so don't post a photo of it. To unpair every phone, change `JUN_LAN_TOKEN` in `.env` and restart. A new phone, or one that says it can't reach the PC after a while, just scans a fresh code.
+
+On Windows one request runs at a time, so the phone and the browser on the PC take turns.
 
 ### Password recovery
 

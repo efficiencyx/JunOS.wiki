@@ -97,6 +97,15 @@ The [update checker](3-Manage#the-update-checker) found a release ending in `-se
 
 The **Jun OS** window still says *Running* after **Stop**, or the uninstaller says access to `caddy.exe` (or `php.exe`) is denied. Something she started is still running without being on her list. Open Task Manager (`Ctrl+Shift+Esc`), end every `caddy`, `php`, `python` and `llama-server` running from the `JunOS` folder, then press **Stop** or run the uninstaller again. Versions after 1.0.8 find and end those by themselves on Stop.
 
+## The phone app can't reach your PC
+
+The app's start screen says why:
+
+* **Can't reach**: the phone has to be on the same wifi, and Jun OS has to be running on the PC. Then run `./JunOS/start.sh phone` again (on Windows press **Phone**) and scan the new code: the PC's address may have changed. On Windows, if it says it couldn't add the firewall rule, run the command it prints in an admin PowerShell.
+* **LAN mode is off**: run `./JunOS/start.sh phone` (on Windows press **Phone**), it asks to turn it on.
+* **Doesn't know this phone anymore** or **has a new certificate**: the key or her certificate changed on the PC. Scan a fresh code.
+* **Can't reach the notebook** (Cloud): the Colab session ended or Step 3 ran again. Run Step 3 and scan the new code.
+
 ## A setting in `.env` did nothing
 
 `.env` is only read on start. Restart her.
