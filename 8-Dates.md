@@ -67,4 +67,5 @@ Played at home, on the chat page, so there's no trip. You hit or stand, then she
 
 * **Nothing said on a date is saved as chat history.** The restaurant and the card table are kept out of your conversations. After a restaurant date or a karaoke take she saves a short memory note instead, so she can bring it up later.
 * **Replies are quicker there on purpose.** She doesn't think before answering on the date page or at the table, so a move doesn't take 20 seconds.
+* **On the phone app** the shop, eating out and blackjack work the same way. Karaoke doesn't, she'll tell you the room is closed. **Force her** is always there, it's your phone. After a restaurant date she remembers where you went and what you both had, but not the table talk.
 * **She said yes but nothing opened?** Usually the invitation wasn't recognised (not in English, or the place never named). Ask again naming it, or use **Ask her** from Settings. See [Common Fixes](9-Common-Fixes#she-said-yes-but-we-didnt-go).
