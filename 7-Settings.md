@@ -45,7 +45,7 @@ Shopping, karaoke, blackjack and eating out. Each row has an **Ask her** button,
 | Relationship | Her affection, trust and tension toward you right now. She moves these herself, a little every reply. Read-only unless you're an admin |
 | Saved memories | The notes she keeps about you between chats, grouped by category, plus her journal. Click one to read it, see where it came from (a chat, a date, karaoke, her memory pass, or you) and open that chat at the line it came from. If her memory pass rewrote it, **Changed** lists what it used to say. You can also add one by hand with **Add** |
 
-Her memory tidies itself up in the background when you're idle, you'll see "Tidying memories" in the chat while it happens. Come back in the middle of it and you can sit with her at her filing cabinet, or interrupt her. The Android app doesn't do this: on the phone her notes are only ever added, never tidied or rewritten, so there's no **Changed** list and no journal update.
+Her memory tidies itself up in the background when you're idle, you'll see "Tidying memories" in the chat while it happens. Come back in the middle of it and you can sit with her at her filing cabinet, or interrupt her. If the model gets stuck repeating itself, she asks it again up to three times. After that the chat says she broke, and she tries the whole thing again about ten minutes later. The Android app doesn't do this: on the phone her notes are only ever added, never tidied or rewritten, so there's no **Changed** list and no journal update.
 
 ## Privacy
 
