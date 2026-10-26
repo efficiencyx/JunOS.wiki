@@ -50,8 +50,9 @@ Same shape as the Windows one - it asks before each destructive step:
 5. **Remove you from the docker group?** Only asked if the installer added you. It takes effect at your next login.
 6. **Restore the port setting?** Only asked if you're on rootless Docker and the installer let normal programs use port 80 and up. This puts the old value back.
 7. **Turn NVIDIA's no-cgroups back off?** Only asked if you're on rootless Docker and the installer turned it on so containers could use your card.
-8. **Remove Jun's local certificate authority from this machine's trust stores?** Only asked if you trusted her certificate. It takes it out of the system store (your `sudo` password) and the browsers it was added to.
-9. It deletes the `JunOS` folder.
+8. **Close https in firewalld?** Only asked if pairing the phone opened it (Fedora, Bazzite).
+9. **Remove Jun's local certificate authority from this machine's trust stores?** Only asked if you trusted her certificate. It takes it out of the system store (your `sudo` password) and the browsers it was added to.
+10. It deletes the `JunOS` folder.
 
 `./JunOS/uninstall.sh -y` skips every question and takes all of it: containers, volumes, images, the system changes, folder. The backup tarball is still written.
 

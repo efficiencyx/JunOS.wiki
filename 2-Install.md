@@ -451,7 +451,7 @@ Your chats and memories stay on the phone whichever you pick, the PC or the note
 Pairing the phone with your PC, once:
 
 1. Jun OS has to be running on the PC. On Linux run `./JunOS/start.sh phone`. On Windows press **Phone** in the Jun OS window (or `powershell .\JunOS\start.ps1 phone`).
-2. The first time, it asks to turn LAN mode on. That means `BIND_ADDR=0.0.0.0` (her login page becomes reachable from your wifi, see above) plus a key for the phone. Say yes and she restarts.
+2. The first time, it asks to turn LAN mode on. That means `BIND_ADDR=0.0.0.0` (her login page becomes reachable from your wifi, see above) plus a key for the phone. Say yes and she restarts. On Fedora or Bazzite it then asks to open https in the firewall, which needs your password. Say yes there too, or the phone can't get through.
 3. A QR code shows up. In the app pick **LAN**, press **Scan pairing code** and point it at the screen. Scanning it with the phone's camera app works too.
 
 That's it, nothing to type and no certificate warning: the code tells the app which certificate is your PC's. The code contains the key, so don't post a photo of it. To unpair every phone, change `JUN_LAN_TOKEN` in `.env` and restart. A new phone, or one that says it can't reach the PC after a while, just scans a fresh code.
