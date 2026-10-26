@@ -380,6 +380,8 @@ Run the whole thing on Google Colab without installing anything. It's pratically
 3. **Runtime > Run all**. Wait for the green checkmarks, 3 to 15 minutes the first time. (Yes, that fast! they give 10Gbps links :O) A TPU adds 10-20 minutes the first time while it compiles her.
 4. Click the link printed under **Step 3** in the notebook. If it 404s, wait 30 seconds and reload.
 
+Step 3 keeps running after the link shows up and prints her logs as she works. That's on purpose: Colab ends a session once no cell is running, so leave it be. Stopping it doesn't stop her, the session just starts counting as idle.
+
 ### Already installed, but your graphics card is too small?
 
 The same notebook can lend Jun just its GPU or TPU while everything else stays on your computer, chats and memories included. It also works on Kaggle (Add-ons > Secrets for the GitHub credentials, Internet switched on in the notebook settings).
@@ -391,7 +393,7 @@ The same notebook can lend Jun just its GPU or TPU while everything else stays o
 
 Using the phone app instead? Skip steps 2 to 4: Step 3 also shows a QR code. Open the app, pick **Cloud** and scan it. See [The phone app](#the-phone-app-lan-and-cloud).
 
-Keep the notebook tab open. The URL and key in those lines change every time Step 3 runs. You don't have to remember that: when you start Jun and the old link doesn't answer, `./start.sh` (or **Start** in the manager) says so and asks for the new lines. Your messages travel to the notebook through a Cloudflare tunnel while this is on; switch back by restoring your old `AI_PROVIDER` and `OLLAMA_URL` lines in `.env` (or deleting them) and restarting.
+Keep the notebook tab open and Step 3 running (it prints her logs so the session doesn't count as idle). The URL and key in those lines change every time Step 3 runs. You don't have to remember that: when you start Jun and the old link doesn't answer, `./start.sh` (or **Start** in the manager) says so and asks for the new lines. Your messages travel to the notebook through a Cloudflare tunnel while this is on; switch back by restoring your old `AI_PROVIDER` and `OLLAMA_URL` lines in `.env` (or deleting them) and restarting.
 
 ---
 
