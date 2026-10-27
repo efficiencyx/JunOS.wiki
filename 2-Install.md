@@ -461,6 +461,10 @@ That's it, nothing to type and no certificate warning: the code tells the app wh
 
 On Windows one request runs at a time, so the phone and the browser on the PC take turns.
 
+No PC for Cloud? Press **Start Colab session** in the app. The notebook opens inside it: sign in with Google, then **Runtime > Run all**. When Step 3 finishes she connects by herself and the page hides. Colab keeps running behind a "Colab session running" notification, that's what stops Colab from deciding you left. **Show** brings the notebook back, **Stop** ends it. If Colab asks whether you're still there, a notification tells you to go answer it.
+
+Google sometimes refuses to sign in inside apps. Press **Google won't sign me in here**: the notebook opens in your browser, set Mode to **Inference only**, run it, and paste Step 3's link with **Paste link**. Keep that browser tab open, Colab ends the session when it's gone.
+
 ### Password recovery
 
 Signup shows a recovery code once. Keep it somewhere private, separate from your state backups. Use **forgot password?** on the login screen with your email and code to set a new password. Losing both the password and code means encrypted chats and memory cannot be recovered from a backup alone. Existing accounts receive a code on their first login after the encryption upgrade.

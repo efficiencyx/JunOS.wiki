@@ -118,7 +118,7 @@ The app's start screen says why:
 * **Can't reach**: the phone has to be on the same wifi, and Jun OS has to be running on the PC. Then run `./JunOS/start.sh phone` again (on Windows press **Phone**) and scan the new code: the PC's address may have changed. Turn off any VPN on the phone, most of them send local traffic through the tunnel too. On Windows, if it says it couldn't add the firewall rule, run the command it prints in an admin PowerShell. On Fedora or Bazzite, `start.sh phone` offers to open https in the firewall. If you said no, run it again, or run the `sudo firewall-cmd` line it prints.
 * **LAN mode is off**: run `./JunOS/start.sh phone` (on Windows press **Phone**), it asks to turn it on.
 * **Doesn't know this phone anymore** or **has a new certificate**: the key or her certificate changed on the PC. Scan a fresh code.
-* **Can't reach the notebook** (Cloud): the Colab session ended or Step 3 ran again. Run Step 3 and scan the new code.
+* **Can't reach the notebook** (Cloud): the Colab session ended or Step 3 ran again. Run Step 3 and scan the new code. Started from the app with **Start Colab session**? Pressing **Stop** on its notification ends the session. Battery savers on some Xiaomi, Samsung and OnePlus phones kill it too: set Jun OS to unrestricted battery use. Free Colab stops any session after about 12 hours.
 
 ## A setting in `.env` did nothing
 
