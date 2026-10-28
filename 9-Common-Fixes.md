@@ -25,6 +25,17 @@ Every start prints where she landed. If it says `CPU. no GPU at all, llama.cpp f
 * **NVIDIA:** the container toolkit is missing, or its device file is stale. Missing: the start says `NVIDIA card found but Docker can't use it`, run the installer again and it offers to add it. Stale: if `nvidia-smi` works on the host, regenerate it with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` and restart. Full steps: [NVIDIA](2-Install#nvidia).
 * **AMD:** llama.cpp uses Vulkan and needs no override. On Ollama, older Radeon cards need `HSA_OVERRIDE_GFX_VERSION` in `.env`. [AMD](2-Install#amd).
 
+## The boot screen has a red KO
+
+Each line on the boot screen is a real check.
+
+* **neural-core** KO: the model isn't answering. She keeps trying and lets you in once it does. Still red after a minute? Look at the logs: `./JunOS/start.sh logs` on Linux, **Logs** in JunOS.exe on Windows, Step 3's output on Colab.
+* **live2d-rig** KO: her body was never extracted, you get the placeholder. See below.
+* **voice-synth** KO: the voice service is off or down. Chat works without it, see [No voice](#no-voice).
+* **lore-corpus** KO: her lore file is missing, so she knows less about her own world. Reinstall or update her.
+
+Only neural-core keeps you on the boot screen.
+
 ## She shows "Placeholder" / "404 Assets not extracted"
 
 The checker-pattern character is a placeholder. Her body wasn't extracted from the game. [Install her body later](2-Install#installing-her-body-later).
@@ -45,7 +56,7 @@ The checker-pattern character is a placeholder. Her body wasn't extracted from t
 
 ## I forgot my password
 
-**forgot password?** on the login screen, with your email and recovery code. [Details](3-Manage#forgot-your-password).
+**forgot password?** on the login screen, with your email and recovery code. [Details](3-Manage#forgot-your-password). If you still know it and just want a new one, it's in [Settings > Account](7-Settings#account).
 
 ## "Your data key would not open"
 

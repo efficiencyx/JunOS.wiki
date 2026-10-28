@@ -16,6 +16,7 @@ These are per-account and saved on the server, so they follow you to your phone.
 | Reasoning | How hard she thinks before answering: `auto`, `low`, `medium`, `high`. **Auto** decides per message and only thinks on the hard ones. Higher is smarter on tricky questions and slower to start talking |
 | Think | Shows her chain of thought as it streams. Ignored when Reasoning is `auto` |
 | System prompt | Reloads her personality file from the server. You only need it if you edited that file |
+| Her texts as notifications | While you're away she writes you a few texts. With this on, each one pops up as a notification when it's due, as long as the page stays open (minimized is fine), even after you stop the server. Close the page and they wait for you in the chat. Only shows where the browser allows notifications: `localhost`, `https://`, or the phone app, where they arrive with the app closed |
 
 ## Voice
 
@@ -24,7 +25,7 @@ These are per-account and saved on the server, so they follow you to your phone.
 | Master volume | Her voice and the karaoke playback, everywhere on the site |
 | Enable voice | Speak replies out loud |
 | Engine | **Kokoro** or **Pocket-TTS**. Both run on the CPU in real time |
-| Voice | Which voice the engine uses |
+| Voice | Which voice the engine uses. **Play** next to it says one line in that voice, press again to stop |
 | Language | Pocket-TTS only. **Auto-detect** picks the language of each reply from its text |
 | Speed | Playback speed, 0.5x to 2.0x |
 | Microphone | Talk to her instead of typing. Use headphones, on speakers she can hear herself |
@@ -42,8 +43,8 @@ Shopping, karaoke, blackjack and eating out. Each row has an **Ask her** button,
 
 | Setting | What it does |
 |---|---|
-| Relationship | Her affection, trust and tension toward you right now. She moves these herself, a little every reply. Read-only unless you're an admin |
-| Saved memories | The notes she keeps about you between chats, grouped by category, plus her journal. Click one to read it, see where it came from (a chat, a date, karaoke, her memory pass, or you) and open that chat at the line it came from. If her memory pass rewrote it, **Changed** lists what it used to say. You can also add one by hand with **Add** |
+| Relationship | Her affection, trust and tension toward you right now. She moves these herself, a little every reply. Read-only unless you're an admin. Under it, a timeline of how each one moved, with your dates marked and the times she walked out in red. Hover it to see the values at that moment |
+| Saved memories | The notes she keeps about you between chats, grouped by category, plus her journal. Click one to read it, see where it came from (a chat, a date, karaoke, her memory pass, or you) and open that chat at the line it came from. If her memory pass rewrote it, **Changed** lists what it used to say. You can also add one by hand with **Add**. To change a note, open it and **Ask her to change this**: she reads your ask and decides. She won't touch fights, betrayals or other things that hurt, or the key facts (your name, promises, boundaries), and she won't rewrite what happened in your favour. Her answer shows right there. Admins get a text box with **Save** and **Delete** instead |
 
 Her memory tidies itself up in the background when you're idle, you'll see "Tidying memories" in the chat while it happens. Come back in the middle of it and you can sit with her at her filing cabinet, or interrupt her. If the model gets stuck repeating itself, she asks it again up to three times. After that the chat says she broke, and she tries the whole thing again about ten minutes later. The Android app doesn't do this: on the phone her notes are only ever added, never tidied or rewritten, so there's no **Changed** list and no journal update.
 
@@ -56,6 +57,8 @@ A link to the privacy notice: what she stores on this machine and what she never
 | Setting | What it does |
 |---|---|
 | About | Version info. Also the secret door to [Developer access](3-Manage#developer-access) |
+| Password | Current and new password, then **Change**. Your recovery code keeps working, and every other device gets signed out. Not in the phone app, it has no accounts |
+| Rated replies | Admins only. **Export** downloads every reply you gave a thumbs up or down, with the chat before it, as a JSONL file. They stay on this machine until you download them |
 | Factory Reset | Erases every conversation, memory and setting on **your** account. The account itself survives. No undo |
 | Sign out | Ends the session on this device |
 
