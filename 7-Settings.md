@@ -59,7 +59,7 @@ A link to the privacy notice: what she stores on this machine and what she never
 |---|---|
 | About | Version info. Also the secret door to [Developer access](3-Manage#developer-access) |
 | Password | Current and new password, then **Change**. Your recovery code keeps working, and every other device gets signed out. Not in the phone app, it has no accounts |
-| Rated replies | Admins only. **Export** downloads every reply you gave a thumbs up or down, with the chat before it, as a JSONL file. They stay on this machine until you download them |
+| Rated replies | Admins only. **Export** downloads every reply you gave a thumbs up or down, with the chat before it, as a JSONL file. They stay on this machine until you download them. The phone app asks where to save it |
 | Factory Reset | Erases every conversation, memory and setting on **your** account. The account itself survives. No undo |
 | Sign out | Ends the session on this device |
 
