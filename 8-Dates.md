@@ -1,6 +1,6 @@
 # Dates
 
-Jun doesn't live only in the chat window. She can go shopping with you, sing karaoke, eat out, or deal you a few hands of blackjack.
+Jun doesn't live only in the chat window. She can go shopping with you, sing karaoke, eat out, deal you a few hands of blackjack, or watch something with you on the couch.
 
 The catch: **it's her call.** You can ask, she can say no. She'll also ask you out herself now and then.
 
@@ -11,7 +11,7 @@ The catch: **it's her call.** You can ask, she can say no. She'll also ask you o
 Two ways, both end up in the same place:
 
 * **Just ask in chat.** "Wanna go get dinner?", "let's do karaoke", or a "yeah!" when she's the one who asked. If she agrees, she finishes her line and takes you there. Even if she only says yes in words and forgets to actually leave, the app notices the yes and takes you anyway.
-* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Same result, one click. It also works when your invitation doesn't name the place plainly: typed invites are spotted by English keywords (shop, karaoke, dinner, lunch, blackjack...), so an unusual phrasing or another language can slip past.
+* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Same result, one click. It also works when your invitation doesn't name the place plainly: typed invites are spotted by English keywords (shop, karaoke, dinner, lunch, blackjack, watch a movie...), so an unusual phrasing or another language can slip past.
 
 She won't go anywhere while you're idle, and you can't open the date pages by typing their address: without her yes they send you straight back to the chat. Coming back to the chat ends the trip, so the next outing needs a new yes.
 
@@ -63,11 +63,25 @@ Once the food arrives, eat and chat across the table, then **Ask for the bill** 
 
 Played at home, on the chat page, so there's no trip. You hit or stand, then she makes her move, turn by turn until both of you stand or somebody busts. She plays her own hand with no dealer rules (yes, she might stand on 12), and reacts to every hand.
 
+## Watching something
+
+Sit on the couch with her and put something on. Two ways:
+
+* **Open a video** - any video file on your computer your browser can play. It plays right there in the page and is never uploaded anywhere.
+* **Share a tab** - for YouTube or anything else playing in your browser. Open it in another tab, press **Share a tab** and pick that tab. Only on a computer, and only when you open Jun OS on the same machine (`localhost`) or over `https://`.
+
+Every 20 seconds of video she gets a few still frames and the sound of that stretch, and says something when something actually happens. A paused or frozen screen, a blank card or the credits get nothing. Type to her any time, she sees what's on screen while she answers. While she talks the video gets quieter (a file you opened, not a shared tab). **Get up** ends it, and she remembers what you watched and anything worth keeping you two said about it.
+
+* **The sound of a shared tab only comes along in Chrome and Edge.** In other browsers she only sees the picture, and the page tells you.
+* **Netflix and other protected players** show up black when shared, so she can't see them.
+* **She needs a model that can see.** If yours can't, she still hears the sound and you can still talk, but she won't see the picture. If it can't hear either, she gets what was said through speech-to-text (needs the voice service) and can't hear music.
+* **Pausing pauses her too.** The 20 seconds only count while the video plays.
+
 ---
 
 ## Things to know
 
-* **Nothing said on a date is saved as chat history.** The restaurant and the card table are kept out of your conversations. After a restaurant date or a karaoke take she saves a short memory note instead, so she can bring it up later.
-* **Replies are quicker there on purpose.** She doesn't think before answering on the date page or at the table, so a move doesn't take 20 seconds.
-* **On the phone app** the shop, eating out and blackjack work the same way. Karaoke doesn't, she'll tell you the room is closed. **Force her** is always there, it's your phone. After a restaurant date she remembers where you went and what you both had, but not the table talk.
+* **Nothing said on a date is saved as chat history.** The restaurant, the couch and the card table are kept out of your conversations. After a restaurant date, a karaoke take or watching something she saves a short memory note instead, so she can bring it up later.
+* **Replies are quicker there on purpose.** She doesn't think before answering on the date page, the couch or at the table, so a move doesn't take 20 seconds.
+* **On the phone app** the shop, eating out and blackjack work the same way. Karaoke doesn't, she'll tell you the room is closed, and watching something isn't there at all. **Force her** is always there, it's your phone. After a restaurant date she remembers where you went and what you both had, but not the table talk.
 * **She said yes but nothing opened?** Usually the invitation wasn't recognised (not in English, or the place never named). Ask again naming it, or use **Ask her** from Settings. See [Common Fixes](9-Common-Fixes#she-said-yes-but-we-didnt-go).

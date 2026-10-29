@@ -37,7 +37,7 @@ Empty Engine and Voice lists mean the voice service isn't running (`VOICE=off` i
 
 ## Dates
 
-Shopping, karaoke, blackjack and eating out. Each row has an **Ask her** button, and she decides. Everything about it is on the [Dates](8-Dates) page.
+Shopping, karaoke, blackjack, eating out and watching something. Each row has an **Ask her** button, and she decides. Everything about it is on the [Dates](8-Dates) page.
 
 ## Memory
 
