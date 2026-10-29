@@ -115,7 +115,7 @@ Speculative decoding. A small model guesses ahead, Jun checks the guesses in one
 
 
 ### Does she remember things?
-Yes. She'll bring up things you said in other chats, and while you're away a background worker rewrites her notes and journal. It's not the context window - a huge context won't make her remember last week.
+Yes. She'll bring up things you said in other chats, and while you're away a background worker rewrites her notes and journal. She can also write in the journal herself mid-chat, and plan a text to send you later (up to three waiting at once). It's not the context window - a huge context won't make her remember last week.
 
 Once she has more notes than fit in one turn, she reads the newest few plus the ones that share words with what you just said. So a note she skipped a minute ago comes back as soon as you mention its topic.
 
