@@ -174,6 +174,9 @@ Almost always the model not fitting on the card. The model server's log tells yo
 ### She shows "Placeholder" / "404 Assets not extracted".
 The checker-pattern character is a placeholder, her body wasn't extracted. [Install](2-Install#installing-her-body-later).
 
+### She's all white.
+That's a new account: she starts in the default outfit with no colors picked, and the game's clothes and hair stay white until they're dyed. Color her in [Annalie's shop](8-Dates#annalies-shop).
+
 ### Something else is broken.
 [Common Fixes](9-Common-Fixes) first, then the table on the [install page](2-Install#when-something-goes-wrong). Still stuck: open an issue and fill the required details.
 

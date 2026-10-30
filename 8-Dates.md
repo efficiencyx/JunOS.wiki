@@ -31,6 +31,8 @@ That removes the "her call" part completely and shows the **Force her** buttons 
 
 Her wardrobe. Clothing layers, colors and decals, and she tries things on and tells you what she thinks of each change. Whatever she ends up wearing, she keeps wearing back home, and you can save looks to put back on later.
 
+A new account starts her in the default outfit with no colors picked, so her clothes and hair come out white and grey. That's the game's art before it gets dyed, not a bug. Colors you pick here stay, and you can save the result as a look.
+
 **Wearing**, the first tab, lists only the clothes she has on. Picking a color for her mouth interior makes her open her mouth so you can see it.
 
 Your [game mods](1-Faq#can-i-load-game-mods) show up here too.
