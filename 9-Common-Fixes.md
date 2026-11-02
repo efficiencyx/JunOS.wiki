@@ -143,6 +143,8 @@ Every start prints a `bridge:` line:
 
 In the game, no sign-in box means the game can't reach her. Start Jun OS first, then the game. If you changed her port, or the MelonLoader console shows a certificate error, run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`) and restart the game. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
 
+Native Linux startup crashes also need the replacement mod loader included with the bridge installer. After updating to a release carrying the fix, close the game and rerun the installer with the bridge on. Keep `Plugins/JunBridge.LinuxFix.dll` installed too. If it still crashes, copy the game's `MelonLoader/Latest.log` before starting it again. See [Game bridge](10-Game-Bridge#with-the-mod).
+
 ## A setting in `.env` did nothing
 
 `.env` is only read on start. Restart her.

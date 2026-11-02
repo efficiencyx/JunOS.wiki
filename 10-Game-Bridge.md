@@ -38,7 +38,7 @@ The game and Jun OS stay in step while you play, about once a minute, and the **
 * **Linux, native game**: the installer puts `junos-game.sh` in the game folder. In Steam, set the game's launch options to `"<game folder>/junos-game.sh" # %command%`. The first start takes a minute while it gets set up.
 * **Linux, Proton (Windows version)**: set the launch options to `WINEDLLOVERRIDES="version=n,b" %command%`. The first start from Steam takes a minute while the mod loader sets itself up.
 
-If the native Linux game crashes during startup, check that `Plugins/JunBridge.LinuxFix.dll` is in the game folder. Intermittent crashes can still happen with it installed: the native mod loader can overwrite memory the game is using. A fix is still being worked on. Before starting again, copy `MelonLoader/Latest.log` somewhere else so the failed launch's log isn't replaced. Disabling .NET's concurrent garbage collection or tiered compilation hasn't proved to fix this.
+If the native Linux game crashes during startup, keep `Plugins/JunBridge.LinuxFix.dll` in place. There was also a bug in the mod loader that could overwrite memory and crash later. The native bridge installer now includes a replacement loader for it. After updating to a release carrying that fix, close the game and rerun the installer with the bridge on. Windows and Proton use their existing loader. If it still crashes, save `MelonLoader/Latest.log` before restarting, so the failed launch's log isn't replaced. .NET garbage-collection or tiering settings aren't needed for this fix.
 
 The phone app and the Colab notebook don't read game saves. A mod on your PC can still talk to a Jun OS running on Colab.
 
