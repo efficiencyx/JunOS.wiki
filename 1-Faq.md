@@ -140,6 +140,9 @@ Yes: shopping, karaoke, lunch or dinner, a few hands of blackjack, or watching a
 ### Can I load game mods?
 Yes. Mod zips load straight into the browser, not all mods are compatible but most of them works!
 
+### Does she know what I did in the game?
+If you turn on the [game bridge](10-Game-Bridge), yes: every start reads your newest save, and her memory, affection and outfit follow it. With the in-game mod you can also talk to her inside the game.
+
 ### Can I use her on my phone?
 On your own wifi, yes: two lines in `.env` and she prints the address to type. [Install](2-Install#letting-your-phone-in).
 

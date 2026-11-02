@@ -82,7 +82,8 @@ What happens now, in order. It can take anywhere from 2 to 30 minutes depending 
 4. **Portable PHP** is downloaded into `JunOS\runtime\php`. If it needs the Microsoft Visual C++ runtime, that gets installed too. **Caddy** goes into `JunOS\runtime\caddy`, it's what serves her over HTTPS.
 5. The **voice engine** is set up (Python 3.11 through winget if you don't have 3.10, 3.11 or 3.12, then a few hundred MB of packages will be downloaded).
 6. **Her body** is rebuilt from your game. The installer looks in the usual Steam and itch folders. If it can't find the game, point it at the game folder: **Browse...** in the window, or in the terminal paste the folder (or drag the game's `.exe` onto the window) and press Enter. Leave it empty to skip; she'll use placeholder art and you can redo this later.
-7. **The model** is downloaded on the first start. This is the biggest download, 2 to 12 GB.
+7. **The game bridge**, only if you ticked it: see [Game bridge](10-Game-Bridge).
+8. **The model** is downloaded on the first start. This is the biggest download, 2 to 12 GB.
 
 ### Step 5 - She opens by herself
 

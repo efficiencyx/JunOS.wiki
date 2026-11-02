@@ -131,6 +131,17 @@ The app's start screen says why:
 * **Doesn't know this phone anymore** or **has a new certificate**: the key or her certificate changed on the PC. Scan a fresh code.
 * **Can't reach the notebook** (Cloud): the Colab session ended or Step 3 ran again. Run Step 3 and scan the new code. Started from the app with **Start Colab session**? Pressing **Stop** on its notification ends the session. Battery savers on some Xiaomi, Samsung and OnePlus phones kill it too: set Jun OS to unrestricted battery use. Free Colab stops any session after about 12 hours.
 
+## The game bridge doesn't pick anything up
+
+Every start prints a `bridge:` line:
+
+* **no GAME_SAVE_DIR folder**: the game hasn't saved yet, or `JunOS/.env` points at the wrong folder. Play and save once, then run the installer again with the bridge on.
+* **nobody paired yet**: press **Pair** under Settings > Account > Game bridge.
+* **events held back until the next sign-in**: that's normal. Her memory is locked under your login, so what happened in the game gets written the next time you sign in or chat.
+* **save NOT written: save_not_writable** (Linux): Jun OS can't write the save folder. `chmod -R g+w` on it fixes that. With the game open the write is skipped on purpose.
+
+In the game, `JunOS said 401` in the MelonLoader console means the token is stale: pair again and re-run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`). A certificate error means her certificate isn't trusted yet: `./JunOS/start.sh trust`. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
+
 ## A setting in `.env` did nothing
 
 `.env` is only read on start. Restart her.

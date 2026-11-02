@@ -16,6 +16,7 @@ New here? Start with [Install](2-Install).
 * [General Overview](6-General-Overview) - the main screen
 * [Settings](7-Settings) - every option in the settings menu
 * [Dates](8-Dates) - going out with her
+* [Game bridge](10-Game-Bridge) - her memory, affection and outfit synced with the game
 
 ## Help
 
