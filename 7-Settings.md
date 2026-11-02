@@ -60,7 +60,7 @@ A link to the privacy notice: what she stores on this machine and what she never
 | About | Version info. Also the secret door to [Developer access](3-Manage#developer-access) |
 | Password | Current and new password, then **Change**. Your recovery code keeps working, and every other device gets signed out. Not in the phone app, it has no accounts |
 | Rated replies | Admins only. **Export** downloads every reply you gave a thumbs up or down, with the chat before it, as a JSONL file. They stay on this machine until you download them. The phone app asks where to save it |
-| Game bridge | Only there when the bridge is on. **Pair** shows a token once, for `start.sh bridge` / `start.ps1 bridge`. **Unpair** cuts the game off. See [Game bridge](10-Game-Bridge). Not in the phone app |
+| Game bridge | Only there when the bridge is on. Shows when the game last synced. Signing in from the game pairs it, **Pair** is only for a game on another PC (paste the token as `Token` under `[Sync]` in the game's `UserData/JunBridge.cfg`). **Unpair** cuts the game off. See [Game bridge](10-Game-Bridge). Not in the phone app |
 | Factory Reset | Erases every conversation, memory and setting on **your** account. The account itself survives. No undo |
 | Sign out | Ends the session on this device |
 

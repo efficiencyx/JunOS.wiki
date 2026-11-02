@@ -135,12 +135,13 @@ The app's start screen says why:
 
 Every start prints a `bridge:` line:
 
-* **no GAME_SAVE_DIR folder**: the game hasn't saved yet, or `JunOS/.env` points at the wrong folder. Play and save once, then run the installer again with the bridge on.
-* **nobody paired yet**: press **Pair** under Settings > Account > Game bridge.
+* **no readable save found**: the game hasn't saved yet. Play and save once.
+* **no GAME_SAVE_DIR folder**: `JunOS/.env` points at the wrong folder. Run the installer again with the bridge on.
+* **nobody paired yet**: start the game once and sign in when it asks.
 * **events held back until the next sign-in**: that's normal. Her memory is locked under your login, so what happened in the game gets written the next time you sign in or chat.
 * **save NOT written: save_not_writable** (Linux): Jun OS can't write the save folder. `chmod -R g+w` on it fixes that. With the game open the write is skipped on purpose.
 
-In the game, `JunOS said 401` in the MelonLoader console means the token is stale: pair again and re-run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`). A certificate error means her certificate isn't trusted yet: `./JunOS/start.sh trust`. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
+In the game, no sign-in box means the game can't reach her. Start Jun OS first, then the game. If you changed her port, or the MelonLoader console shows a certificate error, run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`) and restart the game. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
 
 ## A setting in `.env` did nothing
 
