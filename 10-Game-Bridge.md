@@ -20,7 +20,7 @@ Then:
 1. Start Jun OS and make your account, if you haven't.
 2. Start the game. A box asks for your Jun OS email and password. That's the only setup.
 
-Press **F8** in the game to open the sign-in box whenever you need it. Enter your webapp email, choose **Next**, then enter your password and choose **Sign in**. The password is masked. **Not now** or closing the popup cancels sign-in. If chat, history, voice or pairing returns 401 or 403, the box opens automatically and the request tries once more after you sign in.
+Press **F8** in the game to open the sign-in box whenever you need it. Enter your webapp email, choose **Next**, then enter your password and choose **Sign in**. The password is masked. If your keyboard's `@` combination does nothing (for example Italian AltGr + ò), choose **Insert @** in the email popup. It inserts at the cursor; keyboard paste still works. **Not now** or closing the popup cancels sign-in. If chat, history, voice or pairing returns 401 or 403, the box opens automatically and the request tries once more after you sign in.
 
 The game remembers the sign-in for 30 days (or until you change your password), then the box comes back. **Not now** closes it, it asks again the next time you talk to her in the game.
 
