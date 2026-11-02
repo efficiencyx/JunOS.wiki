@@ -20,6 +20,8 @@ Then:
 1. Start Jun OS and make your account, if you haven't.
 2. Start the game. A box asks for your Jun OS email and password. That's the only setup.
 
+Press **F8** in the game to open the sign-in box whenever you need it. Use the same email and password as the Jun OS webapp. If chat, history, voice or pairing returns 401 or 403, the box opens automatically and the request tries once more after you sign in.
+
 The game remembers the sign-in for 30 days (or until you change your password), then the box comes back. **Not now** closes it, it asks again the next time you talk to her in the game.
 
 From now on every start of Jun OS reads your newest save and prints a `bridge:` line saying what it did.
