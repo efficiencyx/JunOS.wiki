@@ -4,7 +4,7 @@ If you play *My Dystopian Robot Girlfriend*, Jun OS can keep up with it:
 
 * what happened in the game ends up in her memory
 * the game's sympathy and her affection follow each other
-* the wardrobe picks up what she's wearing in the game
+* the wardrobe picks up which pieces she's wearing in the game (styles and colours stay as Jun OS has them)
 * with the in-game mod, a **Talk (AI)** button in the game talks to this Jun, voice included
 
 Everything stays on your computer. Jun OS reads your save folder, and the mod only talks to your own Jun OS.
