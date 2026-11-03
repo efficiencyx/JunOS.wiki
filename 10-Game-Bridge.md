@@ -34,7 +34,7 @@ Her affection goes back into the game only with `GAME_SAVE_WRITE=on` in `JunOS/.
 
 ## With the mod
 
-The game and Jun OS stay in step while you play, about once a minute, and the **Talk (AI)** button chats with her. Jun OS has to be running.
+The game and Jun OS stay in step while you play, about once a minute, and the **Talk (AI)** button chats with her. Jun OS has to be running. Every save has its own chat, and it shows up in Jun OS's chat list like any other. Type `/reset` in the game's chat box to start a new one, the old one stays in the list.
 
 * **Windows**: nothing else to do, start the game normally.
 * **Linux, native game**: the installer puts `junos-game.sh` in the game folder. In Steam, set the game's launch options to `"<game folder>/junos-game.sh" # %command%`. The first start takes a minute while it gets set up.
