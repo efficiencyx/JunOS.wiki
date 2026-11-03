@@ -100,7 +100,7 @@ The first message can take a minute while the model warms up.
 
 ### Starting and stopping her later
 
-Double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has buttons to **Start**, **Stop**, **Open Jun OS** in the browser, open her **folder** and her **logs**, **Update** her and **Uninstall** her. No shortcut (you unticked it)? Double-click `JunOS.exe` inside her folder.
+Double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has buttons to **Start**, **Stop**, **Open Jun OS** in the browser, open her **folder** and her **logs**, **Restart** her, **Configure** voice, karaoke and the game bridge, **Update** her and **Uninstall** her. No shortcut (you unticked it)? Double-click `JunOS.exe` inside her folder.
 
 Rather use a terminal? Open one (see [The terminal way](#the-terminal-way)), then:
 
@@ -209,7 +209,7 @@ In order. Budget 5 to 40 minutes on the first run, most of it downloads:
 5. **The model** is downloaded inside the llama.cpp container, 2 to 12 GB. The installer waits until she's loaded (`./JunOS/start.sh logs llamacpp` in another terminal shows the download).
 6. **Her certificate.** It asks `trust her certificate on this machine?`. **Y** (the default) puts the certificate authority your install just made into the system and your browsers, so they stop warning about her. It asks for your `sudo` password for the system part. Browsers that are open need a restart to notice. To get Chrome and Firefox it needs `certutil` (`libnss3-tools` on Ubuntu/Debian, `nss-tools` on Fedora, `nss` on Arch); if that's missing it says so, install it and run `./JunOS/start.sh trust`.
 
-If the installer ends with **"Docker isn't reachable yet"**: log out and back in (the docker group only applies to new logins), then run `./JunOS/start.sh` yourself.
+If the installer ends with **"Docker isn't reachable yet"**: log out and back in (the docker group only applies to new logins), then run `./JunOS/start.sh start` yourself.
 
 ### Step 7 - Open her
 
@@ -225,7 +225,8 @@ Click the **signup** tab, type an email and a password, press **create account**
 
 From the terminal, in the folder above `JunOS` (that's your home folder unless you moved her):
 
-* **Start:** `./JunOS/start.sh`
+* **Start:** `./JunOS/start.sh start`
+* **Menu:** `./JunOS/start.sh` on its own opens a numbered menu with start, stop, logs, configure, update and the rest. Enter starts her
 * **Stop:** `./JunOS/start.sh stop`
 * **Check what's running:** `./JunOS/start.sh status`
 * **Make the browser trust her certificate:** `./JunOS/start.sh trust`
@@ -390,9 +391,9 @@ The same notebook can lend Jun just its GPU or TPU while everything else stays o
 1. In **Step 1** set **Mode** to *Inference only (Jun runs on my PC or phone)* and run all three steps.
 2. **Step 3** prints a few lines starting with `AI_PROVIDER=`. Copy them.
 3. Give them to Jun. On Linux run `./start.sh link` in the `JunOS` folder and paste. On Windows press **Notebook link** in the manager and paste. (Installing from scratch? Pick **Cloud** in the installer, it asks for them.)
-4. Restart Jun: `./start.sh` on Linux, **Stop** then **Start** in the manager on Windows.
+4. Restart Jun: `./start.sh restart` on Linux, **Stop** then **Start** in the manager on Windows.
 
-Using the phone app instead? Skip steps 2 to 4: Step 3 also shows a QR code. Open the app, pick **Cloud** and scan it. See [The phone app](#the-phone-app-lan-and-cloud).
+Using the phone app instead? Skip steps 2 to 4: Step 3 also shows a QR code. Open the app, pick **Cloud** and scan it. See [The phone app](#the-phone-app-lan-cloud-and-online-api).
 
 Keep the notebook tab open and Step 3 running (it prints her logs so the session doesn't count as idle). The URL and key in those lines change every time Step 3 runs. You don't have to remember that: when you start Jun and the old link doesn't answer, `./start.sh` (or **Start** in the manager) says so and asks for the new lines. Your messages travel to the notebook through a Cloudflare tunnel while this is on; switch back by restoring your old `AI_PROVIDER` and `OLLAMA_URL` lines in `.env` (or deleting them) and restarting.
 
@@ -441,15 +442,16 @@ PLEASE Do **not** forward that port on your router or run her behind a reverse p
 
 > Hosting her for other people? Their chats now live on your box and you're responsible for them. Encrypt the machine and its backups, don't hand the database around, and edit [webapp/privacy.html](https://github.com/efficiencyx/JunOS/blob/main/webapp/privacy.html) to say what you actually store. In the EU that also makes you a deployer under the AI Act (art. 50 transparency, in force since 2 August 2026) - Jun ships the disclosure side already (age gate, permanent AI badge, provenance metadata on generated speech), so please don't strip it out of your fork.
 
-### The phone app: LAN and Cloud
+### The phone app: LAN, Cloud and Online API
 
 The Android app (`JunOS-<version>.apk` on the [releases page](https://github.com/efficiencyx/JunOS/releases)) asks every time you open it where she should think this time:
 
 * **Local**: on the phone itself, offline. The first time you pick it, it downloads the ~2.9 GB model.
 * **LAN**: on your PC, over your home wifi. The PC runs the bigger model, so she's sharper than on the phone.
 * **Cloud**: on the [Colab or Kaggle notebook](#already-installed-but-your-graphics-card-is-too-small) in inference only mode.
+* **Online API**: an OpenRouter key or an OpenAI API key typed into the app, or **Sign in with ChatGPT** to use your Plus or Pro plan. Needs no PC and no QR code. It isn't her fine-tune, and most of those models won't do 18+.
 
-Your chats and memories stay on the phone whichever you pick, the PC or the notebook only does the thinking. In Cloud mode what she reads passes through Google and Cloudflare, the app says so next to the option.
+Your chats and memories stay on the phone whichever you pick, the PC or the notebook only does the thinking. With Online API the conversation goes to that company (OpenRouter, OpenAI), so this is the one choice that isn't private. In Cloud mode what she reads passes through Google and Cloudflare, the app says so next to the option.
 
 Pairing the phone with your PC, once:
 
@@ -472,7 +474,7 @@ Signup shows a recovery code once. Keep it somewhere private, separate from your
 
 ### Updating her
 
-On Windows press **Update** in the Jun OS app. Or run the installer again, the same line you installed with or the newest `JunSetup-<version>.exe` from the [latest release](https://github.com/efficiencyx/JunOS/releases/latest) (an exe only ever installs its own version, an old one won't move you forward): it finds the existing install, moves it to that version, and restarts. Your `.env`, accounts and chats are kept.
+On Windows press **Update** in the Jun OS app. Or run the installer again, the same line you installed with or the newest `JunSetup-<version>.exe` from the [latest release](https://github.com/efficiencyx/JunOS/releases/latest) (an exe only ever installs its own version, an old one won't move you forward): it finds the existing install and asks whether to update her with the settings she has now (Enter means yes). Yes keeps every setting in `.env` and asks nothing else, no runs the setup again. Either way it moves her to that version and restarts, and your accounts and chats are kept.
 
 Which version it updates to depends on the **release channel**:
 
@@ -493,7 +495,7 @@ The installer asks whether you want the **update checker**. With it on, every st
 | What you see | What it means | What to do |
 |---|---|---|
 | `git still not on PATH` / `llama-server still not on PATH` (Windows) | A program was just installed and this window doesn't know yet | Close the window and run the installer again (terminal: open a new one, paste the line again) |
-| `Docker isn't reachable yet` (Linux) | Docker was just installed, or the group change needs a new login | Log out and in, then `./JunOS/start.sh` |
+| `Docker isn't reachable yet` (Linux) | Docker was just installed, or the group change needs a new login | Log out and in, then `./JunOS/start.sh start` |
 | "Your connection is not private" / `NET::ERR_CERT_AUTHORITY_INVALID` | Her certificate isn't trusted on this device yet | `./JunOS/start.sh trust` (Windows: `powershell .\JunOS\start.ps1 trust`) and restart the browser. Or **Advanced** then **Proceed**, on a phone that's the only option |
 | `Caddy not found` (Windows) | An older install from before HTTPS | Run the installer again, it adds Caddy |
 | `NVIDIA selected but nvidia-smi not found` | Driver or container toolkit missing | [NVIDIA](#nvidia) steps 1 and 2 |
@@ -535,7 +537,7 @@ runtime/asset-recovery-venv/bin/python tools/recover_assets.py --game "/path/to/
 Then:
 
 ```sh
-./start.sh
+./start.sh start
 ```
 
 `start.sh` detects the card, writes a registration key into `.env` if there's none, and starts the containers. Force a backend with `GPU=nvidia ./start.sh`, `GPU=amd ./start.sh` or `GPU=cpu ./start.sh`. Watch the model download with `./start.sh logs llamacpp`, then run `./start.sh trust` once so the browser trusts her certificate (or click through the warning) and open <https://localhost>.

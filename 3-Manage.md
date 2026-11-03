@@ -14,7 +14,7 @@ Everything here assumes the install folder is called `JunOS` and sits in the fol
 | Get back in after forgetting a password | [Forgot your password](#forgot-your-password) |
 | Keep my chats safe | [Backups](#backups) |
 | Get the newest version | [Updating](#updating) |
-| Use her from the phone app | [The phone app](2-Install#the-phone-app-lan-and-cloud) |
+| Use her from the phone app | [The phone app](2-Install#the-phone-app-lan-cloud-and-online-api) |
 
 ---
 
@@ -61,7 +61,8 @@ Run these from the folder above `JunOS`:
 
 | What | Command |
 |---|---|
-| Start | `./JunOS/start.sh` |
+| Start | `./JunOS/start.sh start` |
+| Open the menu | `./JunOS/start.sh` |
 | Stop | `./JunOS/start.sh stop` |
 | Restart (after editing `.env`) | `./JunOS/start.sh restart` |
 | What's running | `./JunOS/start.sh status` |
@@ -69,7 +70,9 @@ Run these from the folder above `JunOS`:
 | Follow one service's logs | `./JunOS/start.sh logs llamacpp` |
 | Make the browser trust her certificate | `./JunOS/start.sh trust` |
 | Paste new lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small) | `./JunOS/start.sh link` |
-| Show the QR code that pairs the [phone app](2-Install#the-phone-app-lan-and-cloud) | `./JunOS/start.sh phone` |
+| Show the QR code that pairs the [phone app](2-Install#the-phone-app-lan-cloud-and-online-api) | `./JunOS/start.sh phone` |
+
+A bare `./JunOS/start.sh` in a terminal opens her menu, a numbered list in three sections: her (start, stop, restart, status, logs), setup (configure, update, tune MTP, uninstall) and connections (phone, notebook link, game bridge, certificate). Enter starts her. **Configure** turns voice, karaoke, the game bridge and the update check on and off without touching anything else, or runs the whole setup again. Every entry is also a word you can type, as in the table. `start` (or `up`) skips the menu and starts her straight away, and so does `JUN_NO_MENU=1`.
 
 `restart` rebuilds the containers before bringing them back up, so it's also what you run after pulling new code by hand.
 
@@ -94,7 +97,7 @@ GPU=cpu ./JunOS/start.sh      # also: GPU=nvidia, GPU=amd
 
 ### Windows
 
-The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has **Start**, **Stop**, **Open Jun OS**, **Open folder**, **Logs**, **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Phone** (the QR code that pairs the [phone app](2-Install#the-phone-app-lan-and-cloud)), **Update** and **Uninstall** buttons. No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
+The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has its buttons in three sections. **Her**: **Start**, **Stop**, **Restart**, **Open Jun OS**, **Logs**. **Setup**: **Configure** (voice, karaoke and the game bridge on and off, or the full setup again), **Update**, **Tune MTP**, **Open folder**, **Uninstall**. **Connections**: **Phone** (the QR code that pairs the [phone app](2-Install#the-phone-app-lan-cloud-and-online-api)), **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Game bridge** (points the game mod at her again) and **Certificate** (makes the browser trust her). No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
 
 The terminal way, from the folder above `JunOS`:
 
@@ -149,6 +152,8 @@ Every knob lives in `JunOS/.env`. The full list of what each one does is on the 
 1. Open `JunOS/.env` in a text editor (`nano JunOS/.env` on Linux: edit, **Ctrl + O**, Enter, **Ctrl + X**).
 2. Edit or add the line. One `KEY=value` per line, no spaces around the `=`, no quotes needed.
 3. Restart her: `./JunOS/start.sh restart` on Linux, `stop` then start on Windows.
+
+Voice, karaoke, the game bridge and the update check also have switches in the Linux menu and in **Configure** in the Windows app, which edit `.env` for you and offer the restart.
 
 Nothing in `.env` is read while she's running, so a change that "did nothing" is almost always a missed restart.
 
@@ -307,7 +312,7 @@ The whole of her - accounts, chats, memories, relationship state, wardrobe - is 
 ./JunOS/start.sh stop
 docker run --rm -v omega_omega_state:/state -v "$PWD":/out alpine \
   tar czf /out/junos-backup.tar.gz -C /state .
-./JunOS/start.sh
+./JunOS/start.sh start
 ```
 
 Restoring, into an install that's stopped:
@@ -334,7 +339,7 @@ And the boring reminder: chats and memories inside the backup are encrypted, but
 
 ## Updating
 
-On Windows press **Update** in the Jun OS app. Or run the installer again, the same line you installed with or the newest `JunSetup-<version>.exe` from the [latest release](https://github.com/efficiencyx/JunOS/releases/latest) (an exe only ever installs its own version, an old one won't move you forward): it finds the existing folder, moves it to that version, and restarts her. Your `.env`, your accounts and your chats are kept.
+On Windows press **Update** in the Jun OS app. Or run the installer again, the same line you installed with or the newest `JunSetup-<version>.exe` from the [latest release](https://github.com/efficiencyx/JunOS/releases/latest) (an exe only ever installs its own version, an old one won't move you forward): it finds the existing folder and asks whether to update her with the settings she has now (Enter means yes). Yes keeps every setting in `.env` and asks nothing else: provider, model, voice, karaoke and shortcuts stay as they are. No runs the setup again. Either way it moves her to that version and restarts her, and your accounts and chats are kept. The Linux menu's **Update** entry does the same.
 
 The channel is `JUN_CHANNEL` in `.env`: `stable` (newest full release, the default), `latest` (newest release, pre-releases included) or `experimental` (`main`). Change it there, or for one run put `JUN_CHANNEL=latest` in front of the Linux line (`set JUN_CHANNEL=latest` in Command Prompt first on Windows). Installs from before channels existed stay on `experimental` until you pick. She never steps back to an older release on her own. The [install page](2-Install#updating-her) has the details.
 
