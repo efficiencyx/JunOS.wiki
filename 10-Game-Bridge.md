@@ -4,7 +4,7 @@ If you play *My Dystopian Robot Girlfriend*, Jun OS can keep up with it:
 
 * what happened in the game ends up in her memory
 * the game's sympathy and her affection follow each other
-* the wardrobe picks up what she's wearing in the game, styles, logos and colours included
+* the wardrobe picks up what she's wearing in the game, styles, logos, makeup and colours included
 * with the in-game mod, a **Talk (AI)** button in the game talks to this Jun, voice included
 
 Everything stays on your computer. Jun OS reads your save folder, and the mod only talks to your own Jun OS.
@@ -28,7 +28,7 @@ From now on every start of Jun OS reads your newest save and prints a `bridge:` 
 
 ## Without the mod
 
-Only the save is read, once per start. Her affection follows the game, new things that happened go into her memory, and the wardrobe takes the game's outfit if you changed it there and not in Jun OS. Reload the page to see it.
+Only the save is read, once per start. Her affection follows the game, new things that happened go into her memory, and the wardrobe takes the game's outfit if you changed it there and not in Jun OS. Reload the page to see it. Makeup needs the game's art extracted again if you installed before it came in.
 
 Her affection goes back into the game only with `GAME_SAVE_WRITE=on` in `JunOS/.env`. It's off by default. When it's on, Jun OS keeps a copy of the save first, changes only that one number, and never touches the save while the game is open.
 
