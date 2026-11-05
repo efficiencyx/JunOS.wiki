@@ -135,6 +135,7 @@ These ship enabled, listed so you don't go looking for them:
 | `GPU_DEVICES=auto` | default. Orders cards biggest-VRAM-first so the largest becomes device 0 and she lands on it |
 | `GPU_DEVICES=0,1` | a specific card or cards, by index or UUID, when the guess is wrong |
 | `GPU_DEVICES=all` | leave the driver's order alone |
+| `LLAMACPP_PARALLEL=4` | replies at once on llama.cpp, default 1. For several accounts on one install, **costs about 310 MiB of VRAM per extra slot** on the 12B |
 | `TENSOR_PARALLEL=on` | split one model across every card. **Slower per token, but fits more** |
 
 Tensor parallel is for "the model I want doesn't fit on one card", not for "make it faster". Two cards running one model is not twice the speed.
