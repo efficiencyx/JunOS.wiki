@@ -143,6 +143,8 @@ Every start prints a `bridge:` line:
 
 Press **F8** in the game to sign in: email, **Next**, then password and **Sign in**. The email popup has **Insert @** if the game ignores your keyboard's `@` combination; keyboard paste works too. A 401 or 403 from chat, history, voice or pairing opens it automatically and retries once after sign-in. If the game cannot reach her, start Jun OS first, then the game. If you changed her port, or the MelonLoader console shows a certificate error, run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`) and restart the game. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
 
+Game goes black and closes right after the title card with MDRG-ModSettingsMenu installed? JunBridge 0.1.0 clashes with it, update to 0.1.1.
+
 For native Linux startup crashes, close the game and update `Plugins/JunBridge.LinuxFix.dll` to 0.2, or rerun the bridge installer after updating to a release carrying it. The DLL works with stock MelonLoader 0.7.3 and supplies its helper automatically. If it still crashes, copy the game's `MelonLoader/Latest.log` before starting it again; crashes before the plugin loads are outside this fix. See [Game bridge](10-Game-Bridge#with-the-mod).
 
 ## A setting in `.env` did nothing
