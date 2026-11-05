@@ -11,7 +11,7 @@ Everything stays on your computer. Jun OS reads your save folder, and the mod on
 
 ## Turning it on
 
-The installer asks *bridge her with your game save?* Say **y**. In `JunSetup.exe` it's the **Bridge her with my game save** box on the Live2D assets page. Already installed? Run the installer again with the bridge on (terminal: `JUN_BRIDGE=1`), it updates the existing `JunOS` folder.
+The installer asks *bridge her with your game save?* Say **y**. In `JunSetup.exe` it's the **Bridge her with my game save** box on the Your game page. Already installed? Run the installer again with the bridge on (terminal: `JUN_BRIDGE=1`), it updates the existing `JunOS` folder.
 
 You don't need a save yet, she picks it up the first time you play. The installer looks for the game in every Steam library and for the itch.io download in Downloads, Desktop, Documents and Games. If it can't find it, it asks (drag the game's `.exe` onto the window). Then it puts the in-game mod there and **opens the game once** for a minute or two so the mod loader can set itself up. It closes by itself, leave it alone.
 
