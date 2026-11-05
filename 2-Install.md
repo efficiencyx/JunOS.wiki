@@ -334,14 +334,9 @@ If that prints paths, you're detected. If `/dev/kfd` is missing, the `amdgpu` dr
 
 The start prints `GPU detected: amd` and `video gid=..., render gid=...`. Those are the groups the container joins so it may touch the card. You don't have to be in them yourself.
 
-**Only if you picked Ollama:** older consumer Radeon cards (RX 7000, RX 6000 and older) are not on AMD's official ROCm list and might need one line added to `JunOS/.env`. llama.cpp goes through Vulkan and needs none of this.
+**Only if you picked Ollama:** most Radeon cards aren't on AMD's official ROCm list. The start script spots the ones that need `HSA_OVERRIDE_GFX_VERSION` and sets it for you, and the `GPU detected` lines show the value. llama.cpp goes through Vulkan and doesn't use it.
 
-| Your card | Add this line |
-|---|---|
-| RX 7000 series (RDNA3) | `HSA_OVERRIDE_GFX_VERSION=11.0.0` |
-| RX 6000 series (RDNA2) | `HSA_OVERRIDE_GFX_VERSION=10.3.0` |
-
-Open `JunOS/.env` in any text editor (`nano JunOS/.env` in the terminal: edit, **Ctrl + O**, Enter, **Ctrl + X**), add the line at the bottom, then:
+To set your own value, add it to `JunOS/.env` (`nano JunOS/.env` in the terminal: edit, **Ctrl + O**, Enter, **Ctrl + X**). Your line always wins. Then:
 
 ```sh
 ./JunOS/start.sh restart

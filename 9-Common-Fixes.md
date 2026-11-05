@@ -23,7 +23,7 @@ The first reply after every start is always slow, the model is being loaded. Jud
 Every start prints where she landed. If it says `CPU. no GPU at all, llama.cpp found no card` (or `ollama gave up on the card`):
 
 * **NVIDIA:** the container toolkit is missing, or its device file is stale. Missing: the start says `NVIDIA card found but Docker can't use it`, run the installer again and it offers to add it. Stale: if `nvidia-smi` works on the host, regenerate it with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` and restart. Full steps: [NVIDIA](2-Install#nvidia).
-* **AMD:** llama.cpp uses Vulkan and needs no override. On Ollama, older Radeon cards need `HSA_OVERRIDE_GFX_VERSION` in `.env`. [AMD](2-Install#amd).
+* **AMD:** llama.cpp uses Vulkan and needs no override. On Ollama, the start script sets `HSA_OVERRIDE_GFX_VERSION` for the cards that need it, a line in `.env` overrides it. [AMD](2-Install#amd).
 
 ## The boot screen has a red KO
 
