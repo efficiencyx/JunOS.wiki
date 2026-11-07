@@ -25,8 +25,8 @@ These are per-account and saved on the server, so they follow you to your phone.
 | Master volume | Her voice and the karaoke playback, everywhere on the site |
 | Enable voice | Speak replies out loud |
 | Engine | **Kokoro** or **Pocket-TTS**. Both run on the CPU in real time |
-| Voice | Which voice the engine uses. **Play** next to it says one line in that voice, press again to stop |
-| Language | Pocket-TTS only. **Auto-detect** picks the language of each reply from its text |
+| Language | **Auto-detect** picks the language from what she writes. Kokoro speaks English, French, Hindi, Italian, Mandarin, Brazilian Portuguese and Spanish. Pocket-TTS speaks English, French, German, Italian, Portuguese and Spanish |
+| Voice | Which voice the engine uses. On Kokoro each language has its own voices: pick the language first to change its voice. **Play** next to it says one line in that voice and language, press again to stop |
 | Speed | Playback speed, 0.5x to 2.0x |
 | Microphone | Talk to her instead of typing. Use headphones, on speakers she can hear herself |
 | Interrupt her | Talking over her cuts her off. Turn it off if she keeps interrupting herself |
