@@ -199,21 +199,21 @@ Whichever you pick, it also asks whether to turn on the [update checker](#updati
 
 In order. Budget 5 to 40 minutes on the first run, most of it downloads:
 
-1. **Missing tools.** If git or Docker are missing it asks `install ... with apt-get?` (or dnf, pacman, zypper, whatever your distro uses). Answer **y**. It will ask for your password, that's `sudo`, type it and press Enter (nothing appears while you type a password, that's normal).
+1. **Missing tools.** If git or Docker are missing it asks `install ... with apt-get?` (or dnf, pacman, zypper, whatever your distro uses). Press Enter, or **n** to install them yourself. It will ask for your password, that's `sudo`, type it and press Enter (nothing appears while you type a password, that's normal).
    * On **Bazzite** and other immutable systems it layers the packages and then tells you to **reboot and run the one-liner again**. Do that.
    * **NVIDIA card?** If Docker can't see it yet, it installs the NVIDIA Container Toolkit from NVIDIA's own repository and restarts Docker. **Express** does this by itself, **Custom** asks `install it from NVIDIA's repo?` (Enter means yes). On rootless Docker it always asks, because it also changes one NVIDIA setting for every Docker on the machine. Say no and she runs on the CPU; running the installer again asks again.
    * When Docker was just installed it asks `add <you> to the docker group?`. **y** means you can run her without typing `sudo` every time. **N** is the safer choice, it keeps Docker behind a password; then every command in this page that touches her needs `sudo` in front (`sudo ./start.sh`). Pick what you're more comfortable with. we suggest NOT adding the group since it's less secure. **Express** asks this too, it's the one question it won't answer for you. An unattended install (`JUN_YES=1`) leaves you out of the group unless you also set `JUN_DOCKER_GROUP=1`.
 2. **The code** is downloaded into `JunOS` folder.
 3. **Her body** is rebuilt from your game. If the game isn't found in the usual locations for games it asks you to paste the game folder (or you can just drag the folder from your file manager onto the terminal). Press Enter on an empty line to skip; placeholders are used until you redo it.
 4. **The containers** are built and started. The first time builds a few images, and can take a while.
-5. **The model** is downloaded inside the llama.cpp container, 2 to 12 GB. The installer waits until she's loaded (`./JunOS/start.sh logs llamacpp` in another terminal shows the download).
+5. **The model** is downloaded inside the llama.cpp container, 2 to 12 GB. The installer shows how many MB it has so far and waits until she's loaded.
 6. **Her certificate.** It asks `trust her certificate on this machine?`. **Y** (the default) puts the certificate authority your install just made into the system and your browsers, so they stop warning about her. It asks for your `sudo` password for the system part. Browsers that are open need a restart to notice. To get Chrome and Firefox it needs `certutil` (`libnss3-tools` on Ubuntu/Debian, `nss-tools` on Fedora, `nss` on Arch); if that's missing it says so, install it and run `./JunOS/start.sh trust`.
 
 If the installer ends with **"Docker isn't reachable yet"**: log out and back in (the docker group only applies to new logins), then run `./JunOS/start.sh start` yourself.
 
 ### Step 7 - Open her
 
-Open your browser at **<https://localhost>**.
+Your browser opens on **<https://localhost>**. If it doesn't, type that address in.
 
 The terminal printed a `registration  ...` line just above the `ready` line. That's the **registration key**. The first account doesn't require it while she only listens on this machine, but every other account needs it. If you switched on access from your network (`BIND_ADDR=0.0.0.0`) before creating your account, the first one needs it too. It's also in `JunOS/.env`.
 

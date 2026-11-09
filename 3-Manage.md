@@ -62,6 +62,7 @@ Run these from the folder above `JunOS`:
 | What | Command |
 |---|---|
 | Start | `./JunOS/start.sh start` |
+| Start without opening the browser | `JUN_NO_BROWSER=1 ./JunOS/start.sh start` |
 | Open the menu | `./JunOS/start.sh` |
 | Stop | `./JunOS/start.sh stop` |
 | Restart (after editing `.env`) | `./JunOS/start.sh restart` |
