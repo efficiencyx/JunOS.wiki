@@ -29,7 +29,7 @@ Every start prints where she landed. If it says `CPU. no GPU at all, llama.cpp f
 
 Each line on the boot screen is a real check.
 
-* **neural-core** KO: the model isn't answering. She keeps trying and lets you in once it does. Still red after a minute? Look at the logs: `./JunOS/start.sh logs` on Linux, **Logs** in JunOS.exe on Windows, Step 3's output on Colab.
+* **neural-core** KO: the model isn't answering. She keeps trying and lets you in once it does. After a few tries a "continue without the model" link shows up, it opens the page but chat won't work until the model is up. Still red after a minute? Look at the logs: `./JunOS/start.sh logs` on Linux, **Logs** in JunOS.exe on Windows, Step 3's output on Colab.
 * **live2d-rig** KO: her body was never extracted, you get the placeholder. See below.
 * **voice-synth** KO: the voice service is off or down. Chat works without it, see [No voice](#no-voice).
 * **lore-corpus** KO: her lore file is missing, so she knows less about her own world. Reinstall or update her.
