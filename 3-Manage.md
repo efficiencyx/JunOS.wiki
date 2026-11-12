@@ -273,7 +273,7 @@ On Windows, stop her before writing to the database, so the web server and the m
 
 ### Factory reset (one account)
 
-In the app: **Settings > Account > Factory Reset**. It erases every conversation, memory, relationship score, wardrobe preset and preference belonging to the account you're signed in as, and signs out your other sessions. The account and the password survive. Other accounts are untouched.
+In the app: **Settings > Account > Factory Reset**. It erases every conversation, memory, relationship score, wardrobe preset, loaded mod and preference belonging to the account you're signed in as, and signs out your other sessions. The account and the password survive. Other accounts are untouched.
 
 There is no undo. Back up first if you might want it back.
 

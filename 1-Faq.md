@@ -138,7 +138,7 @@ Yes. Take her to Annalie's shop, where she tries things on, and she has opinions
 Yes: shopping, karaoke, lunch or dinner, a few hands of blackjack, or watching a video together (a file from your computer or a browser tab, YouTube included). It's her call though, so ask her and if she says yes she takes you there. [Dates](8-Dates).
 
 ### Can I load game mods?
-Yes. Mod zips load straight into the browser, not all mods are compatible but most of them works!
+Yes. Load the zip in the wardrobe's **Mods** section. Jun OS keeps it, encrypted with your account, so it's there in every browser you sign in from. Not all mods are compatible but most of them work!
 
 ### Does she know what I did in the game?
 If you turn on the [game bridge](10-Game-Bridge), yes: every start reads your newest save, and her memory, affection and outfit follow it. With the in-game mod you can also talk to her inside the game.
