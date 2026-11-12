@@ -28,7 +28,7 @@ From now on every start of Jun OS reads your newest save and prints a `bridge:` 
 
 ## Without the mod
 
-Only the save is read, once per start. Her affection follows the game, new things that happened go into her memory, and the wardrobe takes the game's outfit if you changed it there and not in Jun OS. Reload the page to see it. Makeup needs the game's art extracted again if you installed before it came in.
+Only the save is read, once per start. Her affection follows the game, new things that happened go into her memory, and the wardrobe takes the game's outfit if you changed it there and not in Jun OS. Reload the page to see it. Makeup needs the game's art extracted again if you installed before it came in. Mod clothes she wears in the game show up too once you load that mod's zip in the wardrobe's Mods section, until then a built-in piece stands in.
 
 Her affection goes back into the game only with `GAME_SAVE_WRITE=on` in `JunOS/.env`. It's off by default. When it's on, Jun OS keeps a copy of the save first, changes only that one number, and never touches the save while the game is open.
 
