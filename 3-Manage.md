@@ -305,7 +305,7 @@ If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. The reaso
 
 ## Backups
 
-The whole of her - accounts, chats, memories, relationship state, wardrobe - is one folder: the SQLite database plus her memory notes next to it. The commands below copy the whole folder. Model weights are not worth backing up; they re-download.
+The whole of her - accounts, chats, memories, relationship state, wardrobe, loaded mods - is one folder: the SQLite database plus her memory notes next to it. The commands below copy the whole folder. Model weights are not worth backing up; they re-download.
 
 **Linux**, with her stopped:
 
