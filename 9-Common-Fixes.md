@@ -82,6 +82,10 @@ Not a bug. She left, and the door stays shut 5 minutes the first time, doubling 
 
 The model got stuck saying the same thing over and over. When that happens she drops the reply and tries again, up to three times, each a little more loosely; you'll see "stuck, starting over" while it does. If all four tries loop, the reply is thrown away and a message says she broke. Just send your message again. If it keeps happening, the model itself may be bad: update her, or pick a different size in the installer.
 
+## "The model server stopped answering" (or "upstream_unavailable")
+
+The page got past the boot screen, so the model was up then, but it stopped answering when you sent a message. Usually it crashed while starting the reply, most often out of video memory. Look at the logs: `./JunOS/start.sh logs` on Linux, **Logs** in JunOS.exe on Windows, Step 3's output on Colab. An "out of memory" line there means the model is too big for your card: run the installer again and pick a smaller size. Anything else, open an issue with that log attached.
+
 ## Replies arrive all at once instead of streaming
 
 Something between you and her is buffering. Only happens if you put her behind your own reverse proxy or load balancer. It has to pass `/api/chat.php` through unbuffered.
