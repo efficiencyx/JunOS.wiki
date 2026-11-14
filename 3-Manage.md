@@ -273,9 +273,9 @@ On Windows, stop her before writing to the database, so the web server and the m
 
 ### Factory reset (one account)
 
-In the app: **Settings > Account > Factory Reset**. It erases every conversation, memory, relationship score, wardrobe preset, loaded mod and preference belonging to the account you're signed in as, and signs out your other sessions. The account and the password survive. Other accounts are untouched.
+In the app: **Settings > Account > Factory Reset**, and hold the button for 3 seconds. It erases every conversation, memory, relationship score, wardrobe preset, loaded mod and preference belonging to the account you're signed in as, and signs out your other sessions. The account and the password survive. Other accounts are untouched.
 
-There is no undo. Back up first if you might want it back.
+There is no undo. Back up first if you might want it back. You pick your [difficulty](#difficulty) again afterwards.
 
 ### Developer access
 
@@ -293,11 +293,34 @@ Well you ventured into the wiki and read all the yap before this so i think you 
 
 Without `OMEGA_DEV_KEY` in `.env` the unlock is refused no matter what you type. Five wrong tries an hour and it stops answering for a while.
 
+The phone app works the same way (tap **About** seven times), except the key isn't in a `.env`. It's built into the app. If you find it, it's yours.
+
+---
+
+## Difficulty
+
+On your first start she asks how hard she should be on you. You pick once.
+
+- **Normal**: she gets over things, and when she walks out she's back in minutes.
+- **Hard**: everything nice you do counts half, everything mean counts one and a half times, and walkouts last hours to days.
+- **Hardcore**: nice counts a fifth, mean counts double, she loses patience sooner, and the fourth walkout ends it for good.
+
+To pick again you need a [factory reset](#factory-reset-one-account). Admins can switch it in the Developer tab without wiping anything.
+
 ---
 
 ## She walked out on me
 
 Jun can end a conversation and refuse to talk for a bit. It's deliberate. It usually doesn't come out of nowhere: when her mood keeps going sour over several replies in a row, leaving starts to cross her mind, and she still decides whether you've earned it. The lockout starts at 5 minutes and doubles each time it happens, capped at 30. A day without one resets the counter. history, settings and the rest of the app keep working the whole time if you decide to rip the lockout screen.
+
+How long depends on the difficulty you picked:
+
+| | Normal | Hard | Hardcore |
+|---|---|---|---|
+| Walkouts | 5 min, 10, 20, then 30 | 1 hour, 4 hours, then a day each time | 4 hours, a day, two days, then she's gone |
+| Forgiven | all of it after a clean day | one walkout per two clean weeks | never |
+
+On Hardcore the fourth walkout is the end. Three separate checks have to agree she really had a reason to leave before it counts. After that the app only shows her goodbye: what she remembered about you, and how far you got her to fall. The only way back is holding **wipe everything**, which is a [factory reset](#factory-reset-one-account) and starts over with a new her.
 
 If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. The reason she gave for leaving is stored encrypted, like the chats. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
 

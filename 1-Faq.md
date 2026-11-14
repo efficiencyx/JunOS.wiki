@@ -120,7 +120,10 @@ Yes. She'll bring up things you said in other chats, and while you're away a bac
 Once she has more notes than fit in one turn, she reads the newest few plus the ones that share words with what you just said. So a note she skipped a minute ago comes back as soon as you mention its topic.
 
 ### She walked out and won't talk to me. Bug?
-No. If you push her far enough she leaves, and the door stays shut 5 minutes the first time, doubling up to 30. A day of good behaviour resets it. `FLEE_BANS=off` disables the lockout. [Manage](3-Manage#she-walked-out-on-me).
+No. If you push her far enough she leaves, and the door stays shut 5 minutes the first time, doubling up to 30. A day of good behaviour resets it. On Hard and Hardcore it's hours to days, and on Hardcore the fourth time is forever. `FLEE_BANS=off` disables the lockout. [Manage](3-Manage#she-walked-out-on-me).
+
+### Can I change the difficulty later?
+Not by itself. You pick Normal, Hard or Hardcore once, on your first start (accounts from before it existed get asked once too). The only way to pick again is **Settings > Account > Factory Reset**, which wipes everything on your account. [Manage](3-Manage#difficulty).
 
 ### Can I turn the voice off?
 `VOICE=off` in `.env`, restart. Text only. `KARAOKE=off` likewise.
