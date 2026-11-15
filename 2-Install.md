@@ -352,7 +352,7 @@ To set your own value, add it to `JunOS/.env` (`nano JunOS/.env` in the terminal
 
 ## CPU only (no graphics card)
 
-She works without any card. Express notices there is no GPU and picks the smallest model, `E2B Q4_K_M`, which runs on any 64-bit CPU with 16 GB of RAM. Expect a few words per second instead of a stream - fine for a chat, patient for a long story.
+She works without any card. Express notices there is no GPU and picks the smallest model, `E2B Q6_K`, which runs on any 64-bit CPU with 16 GB of RAM. Expect a few words per second instead of a stream - fine for a chat, patient for a long story.
 
 If for some reason you want to force it:
 
@@ -398,13 +398,14 @@ Keep the notebook tab open and Step 3 running (it prints her logs so the session
 
 ### Picking a different model
 
-Express picks a model from the memory on your card, conservatively. Custom asks for the size and then the quant, and pressing Enter on the quant takes the same pick Express would make. The full table:
+Express picks a model from the memory on your card. The E2B and E4B get Q6_K wherever it fits, Q4_K_M makes the small ones noticeably worse at picking tools. Custom asks for the size and then the quant, and pressing Enter on the quant takes the same pick Express would make. The full table:
 
 | Card memory | Express picks | Room for more? Try |
 |---|---|---|
-| none / 4 GB | E2B Q4_K_M | E2B Q6_K |
+| none | E2B Q6_K | |
+| 4 GB | E2B Q4_K_M | E2B Q6_K |
 | 6 GB | E2B Q6_K | E2B Q8_0 |
-| 8 GB | E4B Q4_K_M | E4B Q8_0 |
+| 8 GB | E4B Q6_K | E4B Q8_0 |
 | 10 GB | E4B Q8_0 | 12B Q4_K_M |
 | 12 GB | 12B Q4_K_M | 12B Q6_K |
 | 16 GB | 12B Q6_K | 12B Q8_0 |
@@ -519,7 +520,7 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-`.env` already has working defaults: llama.cpp as provider, the E2B Q4_K_M model, voice and karaoke on, listening on this machine only. Add `LLAMACPP_MODEL_HF=` if your card can hold more (table above). NVIDIA users install the container toolkit first ([NVIDIA](#nvidia)).
+`.env` already has working defaults: llama.cpp as provider, the E2B Q6_K model, voice and karaoke on, listening on this machine only. Add `LLAMACPP_MODEL_HF=` if your card can hold more (table above). NVIDIA users install the container toolkit first ([NVIDIA](#nvidia)).
 
 Her body, from your own copy of the game:
 

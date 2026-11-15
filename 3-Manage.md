@@ -393,6 +393,10 @@ If you said yes when the installer asked, every start asks GitHub whether a newe
 
 Updates never rewrite an `.env` value you set. New settings arrive commented out in `.env.example`, so it's worth a look after a big update to see what's new.
 
+### When her model gets an update
+
+New versions of her model go up on Hugging Face under the same names, so you don't have to change anything to get them. When the start notices yours is older it asks first: yes downloads it (a few GB, the first start takes longer) and, once she's loaded, offers to delete the old file. No keeps the one you have, and the next start asks again. The Windows app asks the same two questions in small windows before it starts her. `LLAMACPP_OFFLINE=on` in `.env` stops the checking for good, she then only uses what's already downloaded. On Ollama there's no question, the new one downloads on the next start and Ollama drops the old one by itself.
+
 ---
 
 ## Is she healthy?

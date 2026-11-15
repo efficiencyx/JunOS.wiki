@@ -160,7 +160,7 @@ These share the machine with her, so they're on this page even though they're no
 
 She works without a card. Expect a few words per second rather than a stream - fine for a chat, patient for a long story.
 
-* Express already picked `E2B Q4_K_M` for you. **Don't hand-pick something bigger.** A 12B on a CPU is several minutes per reply.
+* Express already picked `E2B Q6_K` for you. On a slow CPU, `E2B Q4_K_M` is a little faster. **Don't hand-pick something bigger.** A 12B on a CPU is several minutes per reply.
 * Keep the voice on the CPU (it's already there) - both engines run in real time.
 * Karaoke splitting takes minutes instead of seconds. `KARAOKE=off` if you'll never use it.
 * MTP is mainly a GPU optimisation. Benchmark it or skip it (`LLAMACPP_MTP=` or `OLLAMA_MTP=` empty in `.env` turns it off).
