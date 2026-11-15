@@ -320,7 +320,7 @@ How long depends on the difficulty you picked:
 | Walkouts | 5 min, 10, 20, then 30 | 1 hour, 4 hours, then a day each time | 4 hours, a day, two days, then she's gone |
 | Forgiven | all of it after a clean day | one walkout per two clean weeks | never |
 
-On Hardcore the fourth walkout is the end. Three separate checks have to agree she really had a reason to leave before it counts. After that the app only shows her goodbye: what she remembered about you, and how far you got her to fall. The only way back is holding **wipe everything**, which is a [factory reset](#factory-reset-one-account) and starts over with a new her.
+On Hardcore the fourth walkout is the end. Three separate checks have to agree she really had a reason to leave before it counts. After that the app only shows the note she left: how far you got her to fall, and everything she remembered about you, torn up. The only way back is holding **wipe everything**, which is a [factory reset](#factory-reset-one-account) and starts over with a new her.
 
 If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. The reason she gave for leaving is stored encrypted, like the chats. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
 
