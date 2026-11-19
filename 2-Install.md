@@ -445,9 +445,9 @@ The Android app (`JunOS-<version>.apk` on the [releases page](https://github.com
 * **Local**: on the phone itself, offline. The first time you pick it, it downloads the ~2.9 GB model.
 * **LAN**: on your PC, over your home wifi. The PC runs the bigger model, so she's sharper than on the phone.
 * **Cloud**: on the [Colab or Kaggle notebook](#already-installed-but-your-graphics-card-is-too-small) in inference only mode.
-* **Online API**: an OpenRouter key or an OpenAI API key typed into the app, or **Sign in with ChatGPT** to use your Plus or Pro plan. Needs no PC and no QR code. It isn't her fine-tune, and most of those models won't do 18+.
+* **Online API**: the address and key of an OpenAI-compatible server, or an OpenAI API key, typed into the app, or **Sign in with ChatGPT** to use your Plus or Pro plan. Needs no PC and no QR code. It isn't her fine-tune, and most of those models won't do 18+.
 
-Your chats and memories stay on the phone whichever you pick, the PC or the notebook only does the thinking. With Online API the conversation goes to that company (OpenRouter, OpenAI), so this is the one choice that isn't private. In Cloud mode what she reads passes through Google and Cloudflare, the app says so next to the option.
+Your chats and memories stay on the phone whichever you pick, the PC or the notebook only does the thinking. With Online API the conversation goes to that server or company, so this is the one choice that isn't private. In Cloud mode what she reads passes through Google and Cloudflare, the app says so next to the option.
 
 Pairing the phone with your PC, once:
 
@@ -548,4 +548,4 @@ COMPOSE_PROFILES=llamacpp docker compose -f docker-compose.yml up -d --build    
 
 Bare compose skips the things `start.sh` does for you: loading her right after the start (otherwise the first message waits for the download), the GPU ordering, the AMD group ids (`VIDEO_GID`/`RENDER_GID`), the registration key and the LAN host list. Use `start.sh` unless you know why you're not.
 
-Other providers (Ollama, a `llama-server` you already run, OpenRouter in the cloud) and every knob are in [`docs/configuration.md`](https://github.com/efficiencyx/JunOS/blob/main/docs/configuration.md).
+Other providers (Ollama, a `llama-server` you already run, an OpenAI-compatible server of your own) and every knob are in [`docs/configuration.md`](https://github.com/efficiencyx/JunOS/blob/main/docs/configuration.md).

@@ -169,7 +169,7 @@ A few that matter for day-to-day running:
 | `OMEGA_NUM_CTX=` | how much conversation she keeps in her head. Bigger costs VRAM |
 | `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her (still HTTPS, the phone gets a certificate warning to click through). Read the warning on the [install page](2-Install#letting-your-phone-in) first |
 
-`.env` holds your registration key and, if you use OpenRouter, an API key. Keep it to `chmod 600` on Linux (the installer does this) and don't paste it into an issue.
+`.env` holds your registration key and, if you use an OpenAI-compatible server, its API key. Keep it to `chmod 600` on Linux (the installer does this) and don't paste it into an issue.
 
 ---
 
@@ -428,6 +428,6 @@ She's four moving parts and you don't have to run them all. Each is one line in 
 |---|---|---|
 | `VOICE=off` | she stops speaking, text only | a few hundred MB of RAM, a faster start |
 | `KARAOKE=off` | singing with jun | on Linux, a large image is never built |
-| `AI_PROVIDER=openrouter` | she stops being local | your card does nothing, but read [SECURITY.md](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md) first |
+| `AI_PROVIDER=openai-compatible` | she stops being local | your card does nothing, but read [SECURITY.md](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md) first |
 
 Turning something back on is the same line and another restart. `KARAOKE=on` on Linux will rebuild the image it skipped, so give that start a few minutes.
