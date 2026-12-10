@@ -13,7 +13,7 @@ Every change on this page is a line in `JunOS/.env` followed by a restart (`./Ju
 On llama.cpp (the default) the model server's log is the whole story. Look for the `offloaded` line:
 
 ```sh
-./JunOS/start.sh logs llamacpp | grep offloaded    # Windows: JunOS\runtime\logs\llamacpp.err.log
+docker logs omega-llamacpp 2>&1 | grep offloaded   # Windows: JunOS\runtime\logs\llamacpp.err.log
 ```
 
 `offloaded 49/49 layers to GPU` means all of her is on the card (the numbers depend on the model). Fewer than all is the `71% GPU` row below, no `offloaded` line or `0/49` is the `100% CPU` row.
@@ -42,7 +42,7 @@ Two things that look like slowness but aren't:
 
 ## 2. Make her fit
 
-A model needs its weights in VRAM **plus** room for the context. She reserves 2 GB of working room on top of the weights and sizes the rest from what's left.
+A model needs its weights in VRAM **plus** room for the context. She leaves working room on top of the weights (about 1 GB on llama.cpp, 2 GB on Ollama) and sizes the context from what's left.
 
 If part of her is on the CPU, in order:
 
@@ -52,11 +52,13 @@ If part of her is on the CPU, in order:
 
 On Ollama she has one self-defence here worth knowing about, so it doesn't look like a bug: Ollama decides how many layers go on the card **once**, when the model loads, based on whatever VRAM was free at that moment. If something else owned the card then, that bad split sticks for as long as she stays loaded. So when she notices she's partially offloaded *and* the weights should have fit, she evicts herself once so the next load gets an idle card. At most once every 10 minutes - if it comes back just as badly, something else genuinely has your VRAM and reloading every turn would be worse than being slow.
 
-**Reporting the card as smaller than it is.** If another program permanently owns part of your VRAM, tell her so she stops planning around memory she can't have:
+**Reporting the card as smaller than it is (Ollama).** If another program permanently owns part of your VRAM, tell Ollama's sizing logic so it stops planning around memory it can't have:
 
 ```
 OMEGA_GPU_VRAM_MB=10240
 ```
+
+On llama.cpp, the server measures free VRAM directly at load time and ignores `OMEGA_GPU_VRAM_MB` for context sizing.
 
 ---
 
@@ -64,13 +66,18 @@ OMEGA_GPU_VRAM_MB=10240
 
 How much conversation she keeps in her head. It costs VRAM - roughly 0.2 MiB per token - and it's the second biggest lever after the model itself.
 
-She sizes it herself: card size, minus the weights, minus 2 GB of working room, then rounded down to one of 6144 / 8192 / 12288 / 16384 tokens. When the card is unknown or there's under 4 GB of room left she falls back to tiers off system RAM instead.
+She sizes it herself, up to 16384 tokens and down to a 6144-token floor:
+
+* **On llama.cpp (default):** the server checks free VRAM at load time, keeps 1 GB free, and shrinks the context continuously before pushing any layers onto the CPU.
+* **On Ollama:** she takes card size, minus the weights, minus 2 GB of working room, and rounds down to 6144 / 8192 / 12288 / 16384 tokens. A known card always decides (a crowded card gets 6144); she only falls back to system RAM tiers when the card is unknown (CPU, an unprobed GPU, or a remote server).
 
 Override it by hand:
 
 ```
 OMEGA_NUM_CTX=8192
 ```
+
+On llama.cpp, setting `OMEGA_NUM_CTX` pins the context size so the server can no longer shrink it to fit - if it is too large, layers spill onto the CPU instead.
 
 Which direction do you want?
 
@@ -108,7 +115,7 @@ Deeper is not always better: every extra drafted token is one more she has to ch
 
 It needs the stack up and the models pulled, tries every depth, and writes the fastest one into `.env`. Safe to re-run whenever.
 
-It also stamps which card it measured on. Swap your GPU and the start scripts notice the stamp doesn't match what's in the box and re-measure before handing you the app. `MTP_AUTOTUNE=off` in `.env` stops that - worth knowing if you're on the llama.cpp provider, where the sweep restarts the server once per depth and that boot is not a quick one.
+It also stamps which card it measured on (NVIDIA on Windows and Linux, and AMD on Linux; AMD on Windows doesn't stamp). Swap your GPU and the start scripts notice the stamp doesn't match what's in the box and re-measure before handing you the app. `MTP_AUTOTUNE=off` in `.env` stops that - worth knowing if you're on the llama.cpp provider, where the sweep restarts the server once per depth and that boot is not a quick one.
 
 **The drafter has to match.** It must be the same Gemma size and the same QAT branch Jun was fine-tuned from. A mismatched one still runs and nothing warns you - it just guesses wrong far more often (2.10 accepted tokens per pass instead of 2.74). Left empty, the tuner derives the right one from your chat model: `Jun-LoRA-12B-GGUF` drafts off `Jun-LoRA-12B-MTP-GGUF`. Set `LLAMACPP_MTP=` (`OLLAMA_MTP=` on Ollama) by hand only if the drafter lives somewhere else.
 
@@ -118,13 +125,17 @@ Gemma 4 only, and the drafter wants its own slice of VRAM. On a card that's alre
 
 ## 5. Already on for you
 
-These ship enabled, listed so you don't go looking for them:
+These ship enabled, listed so you don't go looking for them (and with the trade-offs if you ever want to turn one down):
 
 | Line | What it does |
 |---|---|
+| `LLAMACPP_FAST_CACHE=on` | llama.cpp only: 8-bit KV cache plus a full sliding-window cache. Cuts prompt step time (about 300-430 ms down to 170-215 ms on the 12B) and makes rollbacks instant, at the cost of VRAM that grows with context (~190 MiB per 1k tokens on the 12B). Set `off` on a tight card to trade speed back for a longer context |
+| `LLAMACPP_TOOL_CHECK=on` | llama.cpp only: adds a tiny 1-4 token check (~20-140 ms) on typed turns with thinking off so she still reaches for tools reliably. Set `off` to skip it |
 | `OLLAMA_FLASH_ATTENTION=1` | Ollama only: faster attention, less memory for the same context (llama.cpp turns it on by itself) |
 | `OLLAMA_KV_CACHE_TYPE=q8_0` | Ollama only: the context cache at 8-bit. Roughly halves what the context costs in VRAM for no quality you'd notice |
-| `TITLE_MODEL=...Titlewen...` | a tiny separate model that names conversations. Pinned to the CPU and kept loaded on purpose, so it can never take VRAM or a GPU slot from her. Empty it to just truncate the first message instead |
+| `TITLE_MODEL=...Titlewen...` | a tiny separate model that names conversations. Kept on the CPU on purpose, so it can never take VRAM or a GPU slot from her. On Linux/Docker, empty it to truncate the first message instead (Windows bare metal keeps the default) |
+| `CONSOLIDATION_THINK=medium` | how hard she thinks during background memory passes (`off`, `low`, `medium`, `high`). `off` is much faster on slow hardware, though it keeps far fewer facts |
+| `WATCH_FRAME_EVERY=auto` | seconds between frames during Watch Together (`1`-`5`, ~130 tokens per frame). `auto` uses `2` on a GPU or remote server and `5` on CPU |
 
 ---
 
@@ -132,11 +143,11 @@ These ship enabled, listed so you don't go looking for them:
 
 | Line | What it does |
 |---|---|
-| `GPU_DEVICES=auto` | default. Orders cards biggest-VRAM-first so the largest becomes device 0 and she lands on it |
+| `GPU_DEVICES=auto` | default. Orders cards biggest-VRAM-first so the largest becomes device 0 and she lands on it (NVIDIA and AMD on Linux; NVIDIA only on Windows) |
 | `GPU_DEVICES=0,1` | a specific card or cards, by index or UUID, when the guess is wrong |
 | `GPU_DEVICES=all` | leave the driver's order alone |
 | `LLAMACPP_PARALLEL=4` | replies at once on llama.cpp, default 1. For several accounts on one install, **costs about 310 MiB of VRAM per extra slot** on the 12B |
-| `TENSOR_PARALLEL=on` | split one model across every card. **Slower per token, but fits more** |
+| `TENSOR_PARALLEL=on` | split one model across every card (row split on llama.cpp is NVIDIA/CUDA only on Linux). **Slower per token, but fits more** |
 
 Tensor parallel is for "the model I want doesn't fit on one card", not for "make it faster". Two cards running one model is not twice the speed.
 
@@ -149,9 +160,9 @@ These share the machine with her, so they're on this page even though they're no
 | Line | Default | Worth changing? |
 |---|---|---|
 | `TTS_DEVICE=cpu` | cpu | **Leave it.** CUDA costs about 2 GB of VRAM for very little synthesis speedup, and that's 2 GB taken from her |
-| `SEP_DEVICE=auto` | auto | Song splitting is the opposite case - minutes on CPU versus seconds on a card, and it hands the VRAM straight back afterwards. Worth it |
-| `KARAOKE=off` | on | Never going to use it? Off skips a multi-GB container image at build time on Linux |
-| `VOICE=off` | on | Text only. Frees a few hundred MB of RAM and makes starts quicker |
+| `SEP_DEVICE=auto` | auto | Linux/Docker only: song splitting takes minutes on CPU versus seconds on a card, and hands the VRAM straight back afterwards. Worth it. On Windows bare metal, song splitting always runs on the CPU |
+| `KARAOKE=off` | on | Never going to use it? On Linux, `off` skips a multi-GB container image at build time and stops it running. On Windows it is an install/**Configure** choice rather than a restart toggle |
+| `VOICE=off` | on | Text only (disables speech and mic transcription, plus karaoke on Windows where they share one process). Frees a few hundred MB of RAM and makes starts quicker |
 | `STT_MODEL=base` | base | `base.en` with `STT_LANG=en` is a bit faster and sharper if you only speak English. `small` / `medium` / `large-v3` are better at other languages and slower |
 
 ---
@@ -184,5 +195,5 @@ OMEGA_STREAM_IDLE_S=300     # hang up if nothing has arrived for this long
 
 * **A bigger model on a card it doesn't fit on.** A 12B spilling onto the CPU is worse in every way than an E4B that fits.
 * **More system RAM**, if the model is on the GPU. It's VRAM that's binding.
-* **Raising `OLLAMA_NUM_PARALLEL`** (Ollama). It's 1 because she's one person talking to one model. Parallel slots divide the context between them.
+* **Raising `OLLAMA_NUM_PARALLEL`** (Ollama). It's 1 because she's one person talking to one model. Each parallel slot allocates its own KV cache, multiplying VRAM usage and risking CPU offload.
 * **Bigger context to fix forgetfulness.** Her long-term memory is consolidated notes, not the context window.

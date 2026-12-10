@@ -1,6 +1,6 @@
 # Dates
 
-Jun doesn't live only in the chat window. She can go shopping with you, sing karaoke, eat out, deal you a few hands of blackjack, or watch something with you on the couch.
+Jun doesn't live only in the chat window. She can go shopping with you, sing karaoke, eat out, deal you a few hands of blackjack, watch something with you on the couch, hit the arcade, go skiing, or cook dinner with you at home.
 
 The catch: **it's her call.** You can ask, she can say no. She'll also ask you out herself now and then.
 
@@ -11,7 +11,7 @@ The catch: **it's her call.** You can ask, she can say no. She'll also ask you o
 Two ways, both end up in the same place:
 
 * **Just ask in chat.** "Wanna go get dinner?", "let's do karaoke", or a "yeah!" when she's the one who asked. If she agrees, she finishes her line and takes you there. Even if she only says yes in words and forgets to actually leave, the app notices the yes and takes you anyway.
-* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Same result, one click. It also works when your invitation doesn't name the place plainly: typed invites are spotted by English keywords (shop, karaoke, dinner, lunch, blackjack, watch a movie...), so an unusual phrasing or another language can slip past.
+* **Settings > Dates > Ask her.** Sends a ready-made invitation into the chat for you. Same result, one click. It also works when your invitation doesn't name the place plainly: typed invites are spotted by English keywords (shop, karaoke, dinner, lunch, blackjack, watch a movie, arcade, skiing, cook together...), so an unusual phrasing or another language can slip past.
 
 She won't go anywhere while you're idle, and you can't open the date pages by typing their address: without her yes they send you straight back to the chat. Coming back to the chat ends the trip, so the next outing needs a new yes.
 
@@ -79,11 +79,23 @@ Every 20 seconds of video she gets a handful of frames (one every 2 seconds with
 * **She needs a model that can see.** If yours can't, she still hears the sound and you can still talk, but she won't see the picture. If it can't hear either, she gets what was said through speech-to-text (needs the voice service) and can't hear music.
 * **Pausing pauses her too.** The 20 seconds only count while the video plays.
 
+## Arcade
+
+Two machines: the claw machine and the cork gun shooting gallery. Pick one and take turns against her. Anything you win on the claw machine goes home with her. She reacts between plays, and when you leave with **Head out** she remembers what you both won and anything worth keeping you two said.
+
+## Skiing
+
+Down the mountain side by side, best of three runs. Steer with the arrow keys or A and D (on a phone, touch the left or right half of the screen). Whoever gets further before wiping out takes the run. Afterwards (**Hot chocolate**) she remembers who won how many runs, your best distances, and anything worth keeping from the slopes.
+
+## Cook together
+
+Pick one of four recipes at home: omurice, curry rice, pancakes, or carbonara. You work the counter (slice, crack, pour, stir and flip) while she runs the hob and plates it, and some steps wait on the other person. At the end the dish gets a grade from S to D, and when you **Clean up** she remembers what you cooked, how it came out, and anything worth keeping you talked about.
+
 ---
 
 ## Things to know
 
-* **Nothing said on a date is saved as chat history.** The restaurant, the couch and the card table are kept out of your conversations. After a restaurant date, a karaoke take or watching something she saves a short memory note instead, so she can bring it up later.
-* **Replies are quicker there on purpose.** She doesn't think before answering on the date page, the couch or at the table, so a move doesn't take 20 seconds.
-* **On the phone app** the shop, eating out and blackjack work the same way. Karaoke doesn't, she'll tell you the room is closed, and watching something isn't there at all. **Force her** is always there, it's your phone. After a restaurant date she remembers where you went and what you both had, but not the table talk.
+* **Nothing said on a date is saved as chat history.** The restaurant, the couch, the card table, the arcade, the slopes and the kitchen are kept out of your conversations. After a restaurant date, karaoke, watching something, the arcade, skiing or cooking together she saves a short memory note instead, so she can bring it up later.
+* **Replies are quicker there on purpose.** She doesn't think before answering on the date pages or at the card table, so a move or a turn doesn't take 20 seconds.
+* **On the phone app** the shop, eating out, blackjack, the arcade, skiing and cooking together all work the same way. Karaoke doesn't, she'll tell you the room is closed, and watching something isn't there at all. **Force her** still needs [Developer access](3-Manage#developer-access) on the phone. After a restaurant date, arcade trip, ski trip or cooking together she remembers the result (where you went, what you had, who won, what you cooked), but not the extra conversation.
 * **She said yes but nothing opened?** Usually the invitation wasn't recognised (not in English, or the place never named). Ask again naming it, or use **Ask her** from Settings. See [Common Fixes](9-Common-Fixes#she-said-yes-but-we-didnt-go).

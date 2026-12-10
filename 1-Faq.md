@@ -29,7 +29,7 @@ Apache-2.0 for the code, see [`LICENSE`](https://github.com/efficiencyx/JunOS/bl
 ## Privacy
 
 ### Does anything leave my machine?
-Only what you ask for. **During install** it downloads tools and code. **On first run** it downloads the model weights from Hugging Face, once. **While you use her:** a DuckDuckGo search (or the page itself, if what follows is a link) only when your message starts with `/search `. She can add up to two related searches of her own, and those are refused if they'd carry your name, places or numbers from her memories of you. Then a lyrics lookup on lrclib.net only when you load a song for karaoke, and the server you typed in only if you *chose* the OpenAI-compatible provider. **On every start**, only if you turned on the update checker: one request to GitHub's public release list. The full list is in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
+Only what you ask for. **During install** it downloads tools and code. **On first run** it downloads the model weights from Hugging Face, once. **While you use her:** a DuckDuckGo search (or the page itself, if what follows is a link) only when your message starts with `/search `. She can add up to two related searches of her own, and those are refused if they'd carry your name, places or numbers from her memories of you. Then a lyrics lookup on lrclib.net only when you load a song for karaoke, the server you typed in if you *chose* the OpenAI-compatible provider, and your Colab or Kaggle notebook (through Cloudflare) if you *chose* Cloud inference. **On every start**, only if you turned on the update checker: one request to GitHub's public release list. The full list is in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
 
 ### Is there telemetry?
 No. No analytics, no crash reports, no usage ping. Nothing reports back to this project. The update checker the installer offers is off unless you say yes, and it only reads GitHub's public release list. GitHub sees your IP address like any website does, nothing about you or your install is sent. An older build had a `TELEMETRY` knob, it's gone. If you ever find anything `TELEMETRY`-related in an install, something has gone TERRIBLY wrong, Follow the details in [`SECURITY.md`](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md).
@@ -102,7 +102,7 @@ Let Express pick. It reads your VRAM and takes a conservative quant. The [table]
 No. Lore lookup, picking which notes she reads and cross-chat recall are all plain text matching - keyword/IDF over the lore and over her notes, word matching over your (decrypted) history. No embedder. The only extra model is the tiny one that names your chats, and it sits on the CPU.
 
 ### Why is the first start so slow?
-It's downloading her brain, 2 to 12 GB. Watch it with `./JunOS/start.sh logs llamacpp`. After that a start is 30-90 seconds.
+It's downloading her brain, about 3.4 to 12.7 GB. Watch it with `./JunOS/start.sh logs llamacpp`. After that a start is 30-90 seconds.
 
 ### Can I use ChatGPT / Claude / a cloud model instead?
 Through an OpenAI-compatible server you name, yes - `AI_PROVIDER=openai-compatible` plus its address, key and model. Beware that your chats then leave the machine, and honestly they could do whatever they want with them.
@@ -138,7 +138,7 @@ She's trying not to answer when you're talking to someone else in the room, and 
 Yes. Take her to Annalie's shop, where she tries things on, and she has opinions about it. You can also just ask her to change in chat.
 
 ### Can I take her out?
-Yes: shopping, karaoke, lunch or dinner, a few hands of blackjack, or watching a video together (a file from your computer or a browser tab, YouTube included). It's her call though, so ask her and if she says yes she takes you there. [Dates](8-Dates).
+Yes: shopping, karaoke, lunch or dinner, a few hands of blackjack, the arcade, skiing, cooking together, or watching a video together (a file from your computer or a browser tab, YouTube included). It's her call though, so ask her and if she says yes she takes you there. [Dates](8-Dates).
 
 ### Can I load game mods?
 Yes. Load the zip in the wardrobe's **Mods** section. Jun OS keeps it, encrypted with your account, so it's there in every browser you sign in from. Not all mods are compatible but most of them work!
@@ -147,9 +147,9 @@ Yes. Load the zip in the wardrobe's **Mods** section. Jun OS keeps it, encrypted
 If you turn on the [game bridge](10-Game-Bridge), yes: every start reads your newest save, and her memory, affection and outfit follow it. With the in-game mod you can also talk to her inside the game.
 
 ### Can I use her on my phone?
-On your own wifi, yes: two lines in `.env` and she prints the address to type. [Install](2-Install#letting-your-phone-in).
+On your own wifi, yes: one line in `.env` and she prints the address to type. [Install](2-Install#letting-your-phone-in).
 
-There's also an android version still being worked on, the same app on the phone. Every [release](https://github.com/efficiencyx/JunOS/releases) carries it as `JunOS-<version>.apk` if you want to try it early: arm64 phones on Android 10 or newer. Each time it opens it asks where she thinks: on the phone (the first time downloads the ~2.9 GB v8 model), on your PC over the wifi, on the Colab notebook, or through an online API (an OpenAI-compatible server or an OpenAI key, or your ChatGPT plan), which sends the chat to that company and mostly won't do 18+. Pairing with the PC or the notebook is a QR code, see [The phone app](2-Install#the-phone-app-lan-cloud-and-online-api). Updating from an older model downloads it again; your chats, memory and settings stay on the phone. On the phone, the first reply after you open a chat takes a while (around 20 seconds) because she reads the whole chat once, after that she starts answering in a few seconds. The first time she thinks in a chat (Settings > Reasoning) she reads it once more. The phone app doesn't have everything yet: no memory tidying (her notes are only added, never merged or rewritten, and there's no **Changed** history), no karaoke, no watching videos together, no `/search` and no welcome-back scene. The shop, eating out and blackjack work (see [Dates](8-Dates#things-to-know)), and so do achievements and rating her replies.
+There's also an android version still being worked on, the same app on the phone. Every [release](https://github.com/efficiencyx/JunOS/releases) carries it as `JunOS-<version>.apk` if you want to try it early: arm64 phones on Android 10 or newer. Each time it opens it asks where she thinks: on the phone (the first time downloads the ~2.4 GB v9 model), on your PC over the wifi, on the Colab notebook, or through an online API (an OpenAI-compatible server or an OpenAI key, or your ChatGPT plan), which sends the chat to that company and mostly won't do 18+. Pairing with the PC or the notebook is a QR code, see [The phone app](2-Install#the-phone-app-lan-cloud-and-online-api). Updating from an older model downloads it again; your chats, memory and settings stay on the phone. On the phone, the first reply after you open a chat takes a while (around 20 seconds) because she reads the whole chat once, after that she starts answering in a few seconds. The first time she thinks in a chat (Settings > Reasoning) she reads it once more. The phone app doesn't have everything yet: no memory tidying (her notes are only added, never merged or rewritten, and there's no **Changed** history), no karaoke, no watching videos together, no `/search` and no welcome-back scene. The shop, eating out, blackjack, the arcade, skiing and cooking together work (see [Dates](8-Dates#things-to-know)), and so do achievements and rating her replies.
 
 ### Can I put her on the internet?
 Not recommended, and **never** with the game assets reachable. If you know what you're doing there's a `prod` profile with Let's Encrypt: it gets the certificate and renews it on its own (expect a certificate warning for the first minute, see [Common Fixes](9-Common-Fixes#certificate-warning-right-after-turning-on-https)). Hosting her for others makes you responsible for their chats - and in the EU a deployer under the AI Act. The README has the warning in full.
@@ -166,7 +166,7 @@ It's in `JunOS/.env` as `OMEGA_REGISTRATION_KEY`, in plain text. Change it to wh
 ## Keeping her running
 
 ### How do I start and stop her?
-[Manage](3-Manage#everyday-commands). `./JunOS/start.sh start` / `stop` / `status` / `logs` on Linux (a bare `./JunOS/start.sh` opens a menu with all of them), `powershell .\JunOS\start.ps1` with the same words on Windows.
+[Manage](3-Manage#everyday-commands). `./JunOS/start.sh start` / `stop` / `status` / `logs` on Linux (a bare `./JunOS/start.sh` opens a menu with all of them), and `powershell .\JunOS\start.ps1 start` / `stop` / `status` on Windows (logs are files under `JunOS\runtime\logs\`).
 
 ### How do I update?
 On Windows, **Update** in the Jun OS app. On Linux, run the install line again. Either way it finds the existing folder, moves it along its release channel (Stable unless you picked otherwise), restarts. It asks whether to keep the settings she has now (Enter means yes), and accounts and chats are kept. On Windows it also swaps the bundled PHP for the newest one when yours is older, which is how PHP security fixes reach you. [Manage](3-Manage#updating).

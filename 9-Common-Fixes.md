@@ -23,7 +23,7 @@ The first reply after every start is always slow, the model is being loaded. Jud
 Every start prints where she landed. If it says `CPU. no GPU at all, llama.cpp found no card` (or `ollama gave up on the card`):
 
 * **NVIDIA:** the container toolkit is missing, or its device file is stale. Missing: the start says `NVIDIA card found but Docker can't use it`, run the installer again and it offers to add it. Stale: if `nvidia-smi` works on the host, regenerate it with `sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml` and restart. Full steps: [NVIDIA](2-Install#nvidia).
-* **AMD:** llama.cpp uses Vulkan and needs no override. On Ollama, the start script sets `HSA_OVERRIDE_GFX_VERSION` for the cards that need it, a line in `.env` overrides it. [AMD](2-Install#amd).
+* **AMD:** on Linux, llama.cpp uses Vulkan and needs no override. On Windows, it uses ROCm on supported cards and falls back to Vulkan (add `LLAMACPP_BACKEND=vulkan` to `.env` to force Vulkan). On Ollama, the Linux start script sets `HSA_OVERRIDE_GFX_VERSION` for the cards that need it, and a line in `.env` overrides it. [AMD](2-Install#amd).
 
 ## The boot screen has a red KO
 
@@ -64,11 +64,11 @@ The password was accepted but it can't unlock the account's encryption key. That
 
 ## She said yes but we didn't go
 
-A yes in words is normally enough now: when your message is an invitation, the app takes you there even if she forgets to. What it can miss is the invitation itself. It looks for English words naming the place (shop, karaoke, dinner, lunch, blackjack...), so try again naming it plainly, or use **Settings > Dates > Ask her**, which always counts. A "no", "later" or "tomorrow" anywhere in her answer counts as a no. If you're an admin, or have `FREE_ROAM=on`, **Force her** skips the question. More in [Dates](8-Dates).
+A yes in words is normally enough now: when your message is an invitation, the app takes you there even if she forgets to. What it can miss is the invitation itself. It looks for English words naming the place (shop, karaoke, dinner, lunch, blackjack, movie, arcade, skiing, cooking...), so try again naming it plainly, or use **Settings > Dates > Ask her**, which always counts. A "no", "later" or "tomorrow" anywhere in her answer counts as a no. If you're an admin, or have `FREE_ROAM=on`, **Force her** skips the question. More in [Dates](8-Dates).
 
 ## The shop / karaoke page sends me back to the chat
 
-Working as intended. Those pages only open after she agreed to go. Ask her first, see [Dates](8-Dates).
+Working as intended. All of the date and outing pages (shop, karaoke, restaurant, watching, arcade, skiing, cooking) only open after she agreed to go. Ask her first, see [Dates](8-Dates).
 
 ## Karaoke is closed / the button is greyed out
 
@@ -76,7 +76,7 @@ The karaoke service isn't running. Check `KARAOKE=on` in `JunOS/.env`, restart, 
 
 ## She walked out and won't talk to me
 
-Not a bug. She left, and the door stays shut 5 minutes the first time, doubling up to 30. [Manage](3-Manage#she-walked-out-on-me).
+Not a bug. She left. On Normal difficulty the door stays shut 5 minutes the first time, doubling up to 30; on Hard it runs 1, 4, then 24 hours; on Hardcore it's 4, 24, then 48 hours, and the next walkout after that is permanent. [Manage](3-Manage#she-walked-out-on-me).
 
 ## Her reply vanished and started over, or "Jun broke"
 
@@ -147,11 +147,11 @@ Every start prints a `bridge:` line:
 * **events held back until the next sign-in**: that's normal. Her memory is locked under your login, so what happened in the game gets written the next time you sign in or chat.
 * **save NOT written: save_not_writable** (Linux): Jun OS can't write the save folder. `chmod -R g+w` on it fixes that. With the game open the write is skipped on purpose.
 
-Press **F8** in the game to sign in: email, **Next**, then password and **Sign in**. The email popup has **Insert @** if the game ignores your keyboard's `@` combination; keyboard paste works too. A 401 or 403 from chat, history, voice or pairing opens it automatically and retries once after sign-in. If the game cannot reach her, start Jun OS first, then the game. If you changed her port, or the MelonLoader console shows a certificate error, run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`) and restart the game. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
+Press **F8** in the game to open Jun OS settings (or **Options > Mod settings > Jun OS** if ModSettingsMenu is installed) and choose **Sign in**: email, **Next**, then password and **Sign in**. The email popup has **Insert @** if the game ignores your keyboard's `@` combination; keyboard paste works too. A 401 or 403 from chat, history, voice or pairing opens the sign-in box automatically and retries once after sign-in. If the game cannot reach her, start Jun OS first, then the game. If you changed her port, or the MelonLoader console shows a certificate error, run `./JunOS/start.sh bridge` (Windows: `powershell .\JunOS\start.ps1 bridge`) and restart the game. On the native Linux game, start it through `junos-game.sh` (see [Game bridge](10-Game-Bridge#with-the-mod)), otherwise the mod never loads.
 
-Game goes black and closes right after the title card with MDRG-ModSettingsMenu installed? JunBridge 0.1.0 clashes with it, update to 0.1.1.
+Game goes black and closes right after the title card with MDRG-ModSettingsMenu installed? JunBridge 0.1.0 clashes with it, update to 0.1.1 or newer.
 
-For native Linux startup crashes, close the game and update `Plugins/JunBridge.LinuxFix.dll` to 0.2, or rerun the bridge installer after updating to a release carrying it. The DLL works with stock MelonLoader 0.7.3 and supplies its helper automatically. If it still crashes, copy the game's `MelonLoader/Latest.log` before starting it again; crashes before the plugin loads are outside this fix. See [Game bridge](10-Game-Bridge#with-the-mod).
+For native Linux startup crashes (or a stray game process left running after you quit), close the game and update `Plugins/JunBridge.LinuxFix.dll` to 0.2.1 or newer, or rerun the bridge installer after updating to a release carrying it. The DLL works with stock MelonLoader 0.7.3 and supplies its helper automatically. If it still crashes, copy the game's `MelonLoader/Latest.log` before starting it again; crashes before the plugin loads are outside this fix. See [Game bridge](10-Game-Bridge#with-the-mod).
 
 ## A setting in `.env` did nothing
 

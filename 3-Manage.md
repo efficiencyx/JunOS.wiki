@@ -72,8 +72,9 @@ Run these from the folder above `JunOS`:
 | Make the browser trust her certificate | `./JunOS/start.sh trust` |
 | Paste new lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small) | `./JunOS/start.sh link` |
 | Show the QR code that pairs the [phone app](2-Install#the-phone-app-lan-cloud-and-online-api) | `./JunOS/start.sh phone` |
+| Point the game bridge mod at her again | `./JunOS/start.sh bridge` |
 
-A bare `./JunOS/start.sh` in a terminal opens her menu, a numbered list in three sections: her (start, stop, restart, status, logs), setup (configure, update, tune MTP, uninstall) and connections (phone, notebook link, game bridge, certificate). Enter starts her. **Configure** turns voice, karaoke, the game bridge and the update check on and off without touching anything else, or runs the whole setup again. Every entry is also a word you can type, as in the table. `start` (or `up`) skips the menu and starts her straight away, and so does `JUN_NO_MENU=1`.
+A bare `./JunOS/start.sh` in a terminal opens her menu, a numbered list (`1`-`13`) in three sections: her (start, stop, restart, status, logs), setup (configure, update, tune MTP, uninstall) and connections (phone, notebook link, game bridge, certificate). Enter starts her. **Configure** turns voice, karaoke, song splitting (when karaoke is on), the game bridge and the update check on and off without touching anything else, or runs the whole setup again. Everything in the her and connections sections also works as a word after `./JunOS/start.sh`, as in the table; the setup items run their own scripts (`install.sh`, `mtp-autotune.sh`, `uninstall.sh`). `start` (or `up`) skips the menu and starts her straight away, and so does `JUN_NO_MENU=1`.
 
 `restart` rebuilds the containers before bringing them back up, so it's also what you run after pulling new code by hand.
 
@@ -98,7 +99,7 @@ GPU=cpu ./JunOS/start.sh      # also: GPU=nvidia, GPU=amd
 
 ### Windows
 
-The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has its buttons in three sections. **Her**: **Start**, **Stop**, **Restart**, **Open Jun OS**, **Logs**. **Setup**: **Configure** (voice, karaoke and the game bridge on and off, or the full setup again), **Update**, **Tune MTP**, **Open folder**, **Uninstall**. **Connections**: **Phone** (the QR code that pairs the [phone app](2-Install#the-phone-app-lan-cloud-and-online-api)), **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Game bridge** (points the game mod at her again) and **Certificate** (makes the browser trust her). No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
+The easy way: double-click **Jun OS** on your desktop or in the Start menu. The window shows whether she's running and has its buttons in three sections. **Her**: **Start**, **Stop**, **Restart**, **Open Jun OS**, **Logs**. **Setup**: **Configure** (voice, karaoke, the game bridge and the update check on and off, or the full setup again), **Update**, **Tune MTP**, **Open folder**, **Uninstall**. **Connections**: **Phone** (the QR code that pairs the [phone app](2-Install#the-phone-app-lan-cloud-and-online-api)), **Notebook link** (paste the lines from the [Colab notebook](2-Install#already-installed-but-your-graphics-card-is-too-small)), **Game bridge** (points the game mod at her again) and **Certificate** (makes the browser trust her). No shortcut? Double-click `JunOS.exe` inside the `JunOS` folder. Installs from before the app existed get it (and the shortcut) the next time you run the installer.
 
 The terminal way, from the folder above `JunOS`:
 
@@ -111,6 +112,7 @@ The terminal way, from the folder above `JunOS`:
 | Make the browser trust her certificate | `powershell .\JunOS\start.ps1 trust` |
 | Paste new lines from the Colab notebook | `powershell .\JunOS\start.ps1 link` |
 | Show the QR code that pairs the phone app | `powershell .\JunOS\start.ps1 phone` |
+| Point the game bridge mod at her again | `powershell .\JunOS\start.ps1 bridge` |
 
 There is no `restart` on Windows. Run `stop`, then start her again. (Starting her twice in a row mostly works: the web server and the memory worker get replaced, and a llama-server or Ollama that's already up is reused. `stop` first is the version that always does what you meant.)
 
@@ -134,7 +136,7 @@ There is no `restart` on Windows. Run `stop`, then start her again. (Starting he
 
 **Linux:** `./JunOS/start.sh logs <service>`, Ctrl + C to stop watching. The services are `nginx`, `php`, `llamacpp`, `tts`, `karaoke`, and `ollama` / `certbot` if you use them.
 
-**Windows:** plain text files in `JunOS\runtime\logs\`, two per service, `<name>.log` for normal output and `<name>.err.log` for errors. The names are `php`, `memory`, `tts`, `llamacpp`, `ollama`. Open them in Notepad, or tail one live:
+**Windows:** plain text files in `JunOS\runtime\logs\`, two per service, `<name>.log` for normal output and `<name>.err.log` for errors. The names are `caddy`, `php`, `memory`, `tts`, `llamacpp`, `ollama` (and `prewarm` on Ollama). Open them in Notepad, or tail one live:
 
 ```powershell
 Get-Content .\JunOS\runtime\logs\php.err.log -Wait -Tail 50
@@ -154,7 +156,7 @@ Every knob lives in `JunOS/.env`. The full list of what each one does is on the 
 2. Edit or add the line. One `KEY=value` per line, no spaces around the `=`, no quotes needed.
 3. Restart her: `./JunOS/start.sh restart` on Linux, `stop` then start on Windows.
 
-Voice, karaoke, the game bridge and the update check also have switches in the Linux menu and in **Configure** in the Windows app, which edit `.env` for you and offer the restart.
+Voice, karaoke, the game bridge and the update check also have switches in the Linux menu (plus song splitting when karaoke is on) and in **Configure** in the Windows app. Both edit `.env` for you; the Linux menu offers to restart when needed, while the Windows app runs the installer when you turn voice, karaoke or the bridge on and reminds you to restart for the rest.
 
 Nothing in `.env` is read while she's running, so a change that "did nothing" is almost always a missed restart.
 
@@ -162,14 +164,14 @@ A few that matter for day-to-day running:
 
 | Line | What it does |
 |---|---|
-| `VOICE=off` | no speech. Stops the TTS service from starting at all |
-| `KARAOKE=off` | no song splitting. On Linux this also skips building a large container image |
+| `VOICE=off` | no speech or mic transcription (and no karaoke on Windows, where they share one process). Stops the voice sidecar from starting at all |
+| `KARAOKE=off` | no song splitting. On Linux this turns the karaoke container off on restart and skips building its large image. On Windows it only applies during install or **Configure** |
 | `FLEE_BANS=off` | she can no longer time you out for being awful to her, see [She walked out on me](#she-walked-out-on-me) |
 | `FREE_ROAM=on` | she no longer decides when you go out, every account gets the **Force her** buttons, see [Dates](8-Dates) |
 | `OMEGA_NUM_CTX=` | how much conversation she keeps in her head. Bigger costs VRAM |
 | `BIND_ADDR=0.0.0.0` | let other devices on your wifi reach her (still HTTPS, the phone gets a certificate warning to click through). Read the warning on the [install page](2-Install#letting-your-phone-in) first |
 
-`.env` holds your registration key and, if you use an OpenAI-compatible server, its API key. Keep it to `chmod 600` on Linux (the installer does this) and don't paste it into an issue.
+`.env` holds your registration key, pairing tokens and any API keys you set. Keep it to `chmod 600` on Linux (the installer does this) and don't paste it into an issue.
 
 ---
 
@@ -203,11 +205,10 @@ docker exec omega-ollama ollama rm hf.co/efficiencyx/Jun-LoRA-12B-GGUF:Q8_0   # 
 ```
 
 ```powershell
-$env:OLLAMA_MODELS = "$PWD\JunOS\runtime\ollama-models"                       # Windows
-ollama rm hf.co/efficiencyx/Jun-LoRA-12B-GGUF:Q8_0
+ollama rm hf.co/efficiencyx/Jun-LoRA-12B-GGUF:Q8_0                            # Windows, while she is running
 ```
 
-That first line matters on Windows: `start.ps1` keeps her weights inside the install folder rather than in Ollama's usual store, so a bare `ollama rm` would go looking in the wrong place and tell you the model isn't there.
+Run that on Windows while Jun is up: `ollama rm` talks to the running Ollama server that `start.ps1` started, which already points at `JunOS\runtime\ollama-models` (or your existing Ollama Desktop store if you had one open).
 
 If she answers slowly after a swap, she probably didn't fit on the card: see [Is she healthy?](#is-she-healthy).
 
@@ -231,7 +232,7 @@ Hand that to the people you want to let in. Changing it is a normal `.env` edit 
 OMEGA_REGISTRATION_KEY=
 ```
 
-Keep the empty line there. An empty value is read as "you meant this", and updates leave it alone; **delete** the line and the next install run generates a fresh key and quietly closes signup again.
+Keep the empty line there. An empty value is read as "you meant this", and updates leave it alone; **delete** the line and the next start (on Linux) or install run generates a fresh key and quietly closes signup again.
 
 Only do this if she's bound to `127.0.0.1`, or you trust everyone on your network. It's not a password.
 
@@ -288,7 +289,7 @@ Well you ventured into the wiki and read all the yap before this so i think you 
    OMEGA_DEV_KEY=whatever-you-like
    ```
 
-2. In the app, open **Settings** and tap the word **About** seven times. A "Developer access" row appears.
+2. In the app, open **Settings > Account** and tap the word **About** seven times. A "Developer access" row appears.
 3. Paste the key, press **Unlock**. The page reloads with the developer tab visible.
 
 Without `OMEGA_DEV_KEY` in `.env` the unlock is refused no matter what you type. Five wrong tries an hour and it stops answering for a while.
@@ -320,9 +321,9 @@ How long depends on the difficulty you picked:
 | Walkouts | 5 min, 10, 20, then 30 | 1 hour, 4 hours, then a day each time | 4 hours, a day, two days, then she's gone |
 | Forgiven | all of it after a clean day | one walkout per two clean weeks | never |
 
-On Hardcore the fourth walkout is the end. Three separate checks have to agree she really had a reason to leave before it counts. After that the app only shows the note she left: how far you got her to fall, and everything she remembered about you, torn up. The only way back is holding **wipe everything**, which is a [factory reset](#factory-reset-one-account) and starts over with a new her.
+On Hardcore the fourth walkout is the end. Two of three separate checks (leaning different ways) have to agree she really had a reason to leave before it counts. After that the app only shows the note she left: how far you got her to fall, and everything she remembered about you, torn up. The only way back is holding **wipe everything**, which is a [factory reset](#factory-reset-one-account) and starts over with a new her.
 
-If you'd rather she couldn't: `FLEE_BANS=off` in `.env`, then restart. The reason she gave for leaving is stored encrypted, like the chats. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
+If you'd rather she couldn't lock you out: `FLEE_BANS=off` in `.env`, then restart (she can still walk out mid-scene, without the timeout or permanent block). The reason she gave for leaving is stored encrypted, like the chats. Clearing one by hand means deleting your row from the `user_bans` table, which is more work than waiting 5 minutes.
 
 ---
 
@@ -389,7 +390,7 @@ git -C JunOS status
 
 ### The update checker
 
-If you said yes when the installer asked, every start asks GitHub whether a newer release is out on your channel, and tells you once she's up. That's all it does, updating is still you. The exception is a release whose name ends in `-security`: it fixes something serious in the version you run, so she refuses to start until you update. The Windows app offers the update right away. Can't update yet? `./JunOS/start.sh --ignore-security` or `powershell .\JunOS\start.ps1 -IgnoreSecurity` starts her anyway, `JUN_IGNORE_SECURITY=1` in `.env` makes that stick (the Windows app goes through `.env`). Turn the checker on or off with `UPDATE_CHECK=on` or `off` in `.env`. On the `experimental` channel there's no release to compare with, so it stays quiet.
+If you said yes when the installer asked, every start asks GitHub whether a newer release is out on your channel, and tells you once she's up. That's all it does, updating is still you. The exception is a release whose name ends in `-security`: it fixes something serious in the version you run, so she refuses to start until you update. The Windows app offers the update right away. Can't update yet? `./JunOS/start.sh --ignore-security` or `powershell .\JunOS\start.ps1 -IgnoreSecurity` starts her anyway, `JUN_IGNORE_SECURITY=1` in `.env` makes that stick (the Windows app goes through `.env`). Turn the checker on or off with `UPDATE_CHECK=on` or `off` in `.env`. On the `experimental` channel (`main`), you're normally not on a release tag so it stays quiet.
 
 Updates never rewrite an `.env` value you set. New settings arrive commented out in `.env.example`, so it's worth a look after a big update to see what's new.
 
@@ -422,12 +423,12 @@ For the specific "she's slow and I want her faster" conversation, see [Performan
 
 ## Turning pieces off
 
-She's four moving parts and you don't have to run them all. Each is one line in `.env` plus a restart.
+She's four moving parts and you don't have to run them all. Each is a change in `.env` plus a restart.
 
 | Line | What you lose | What you get back |
 |---|---|---|
-| `VOICE=off` | she stops speaking, text only | a few hundred MB of RAM, a faster start |
-| `KARAOKE=off` | singing with jun | on Linux, a large image is never built |
-| `AI_PROVIDER=openai-compatible` | she stops being local | your card does nothing, but read [SECURITY.md](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md) first |
+| `VOICE=off` | speech and mic transcription (and karaoke on Windows, where they share one process) | a few hundred MB of RAM, a faster start |
+| `KARAOKE=off` | singing with jun (Linux runtime toggle; on Windows use **Configure** or the installer) | on Linux, a large image is never built or started |
+| `AI_PROVIDER=openai-compatible` (plus `OPENAI_COMPAT_BASE_URL`, `OPENAI_COMPAT_MODEL` and `OPENAI_COMPAT_API_KEY`) | she stops being local | your card does nothing, but read [SECURITY.md](https://github.com/efficiencyx/JunOS/blob/main/SECURITY.md) first |
 
-Turning something back on is the same line and another restart. `KARAOKE=on` on Linux will rebuild the image it skipped, so give that start a few minutes.
+Turning voice or karaoke back on is the same change and another restart on Linux (`KARAOKE=on` rebuilds the image it skipped, so give that start a few minutes). On Windows, use **Configure** in the Jun OS app or re-run the installer so it sets up the voice/karaoke environment.

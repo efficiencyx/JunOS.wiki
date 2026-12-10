@@ -8,27 +8,28 @@ Stop her first either way.
 
 ## Windows
 
-From the folder above `JunOS`:
+Press **Uninstall** in the Jun OS app, or from a terminal in the folder above `JunOS` run:
 
 ```powershell
-powershell .\JunOS\uninstall.ps1
+powershell -ExecutionPolicy Bypass -File .\JunOS\uninstall.ps1
 ```
 
-It asks before every step and touches nothing until you say yes:
+It touches nothing until you confirm step 1 (which commits to stopping her, removing her shortcuts and deleting the `JunOS` folder at the end), and asks separately before each optional machine-wide step:
 
 1. **Continue?** - everything after this is destructive.
 2. It stops her services (`start.ps1 stop`), plus anything else still running from the `JunOS` folder.
-3. **Uninstall llama.cpp too?** Only asked if it's installed. It's a normal machine-wide app (from winget). `n` keeps it for whatever else you use it for. The models Jun downloaded for it live in the `JunOS` folder and go with it.
+3. **Uninstall llama.cpp too?** Only asked if it's installed. It's a normal machine-wide app (from winget). `n` keeps it for whatever else you use it for. The models and CUDA/ROCm build Jun downloaded for it live in the `JunOS` folder and go with it.
 4. **Uninstall Ollama too?** Same, only if it's there.
-5. **Also delete `C:\Users\You\.ollama`?** Only asked if that folder exists, i.e. you had an Ollama of your own before Jun. It prints the size first, because it's usually several GB of models that have nothing to do with her.
+5. **Also delete `C:\Users\You\.ollama`?** Only asked if you said yes to uninstalling Ollama and that folder exists (for example, an Ollama install you had before Jun). It prints the size first, because it's usually several GB of models that have nothing to do with her.
 6. **Remove Jun's local certificate authority from your trust store?** Only asked if you trusted her certificate. Windows asks you to confirm once more.
-7. It deletes the `JunOS` folder. If something still holds a file in it, the window stays open with the error instead of closing, see [Common Fixes](9-Common-Fixes#windows-stop-doesnt-stop-her-or-the-uninstaller-cant-delete-the-folder).
+7. It removes the **Jun OS** shortcuts on your desktop and in the Start menu that point to this folder.
+8. It deletes the `JunOS` folder. If something still holds a file in it, the window stays open with the error instead of closing, see [Common Fixes](9-Common-Fixes#windows-stop-doesnt-stop-her-or-the-uninstaller-cant-delete-the-folder).
 
 That last step takes your chats, memories, settings, her weights and her extracted body with it. There is no undo - [back up](3-Manage#backups) `JunOS\runtime\state` first if you might want her back.
 
-Add `-Yes` to skip every prompt: stops her, removes llama.cpp and Ollama, deletes the folder. Don't type it unless you mean all of it.
+Add `-Yes` to skip every prompt: stops her, removes llama.cpp and Ollama (including `C:\Users\You\.ollama` and any non-Jun models in it), removes her local certificate (Windows still shows its own confirmation dialog for that), removes shortcuts, and deletes the `JunOS` folder. Don't type it unless you mean all of it.
 
-**Left behind on purpose:** git, and any Python installed for the voice or the asset extraction. They're general-purpose tools you probably use elsewhere. Remove them from **Settings > Apps** if you don't.
+**Left behind on purpose:** git, any Python installed for voice or asset extraction, and the Microsoft Visual C++ runtime (if installed for PHP). They're general-purpose tools you may use elsewhere; remove them from **Settings > Apps** if you don't. If you turned on LAN/phone access, the Windows Firewall rule (`Jun OS (8080)`) also stays until you remove it in an admin PowerShell with `Remove-NetFirewallRule -DisplayName "Jun OS (8080)"`. If you installed the game bridge mod, its files in your game folder stay too (see [Game bridge](10-Game-Bridge)).
 
 ---
 
@@ -40,7 +41,7 @@ From the folder above `JunOS` (or anywhere, it finds itself):
 ./JunOS/uninstall.sh
 ```
 
-Same shape as the Windows one - it asks before each destructive step:
+Same shape as the Windows one - confirming step 1 commits to removing the containers and deleting the `JunOS` folder at the end, and each optional data or system cleanup step asks separately:
 
 1. **Continue?**
 2. It stops and removes the containers, including ones from profiles you have switched off right now (voice, karaoke, ollama, llamacpp).
@@ -58,7 +59,7 @@ Same shape as the Windows one - it asks before each destructive step:
 
 Add `sudo` in front if you said no to the docker group during the install.
 
-**Left behind on purpose:** Docker, git, any Python installed for the asset extraction, and the NVIDIA Container Toolkit (the uninstaller prints which of NVIDIA's repository files the installer added). Package manager's job, not ours.
+**Left behind on purpose:** Docker, git, any Python installed for the asset extraction, and the NVIDIA Container Toolkit (the uninstaller prints which of NVIDIA's repository files the installer added). Package manager's job, not ours. If you installed the game bridge mod, its files in your game folder (`MelonLoader`, `Mods/JunBridge.dll`, `Plugins/JunBridge.LinuxFix.dll`, `junos-game.sh`, `UserData/JunBridge.*`) stay too (see [Game bridge](10-Game-Bridge)).
 
 Installed before the uninstaller learned to undo the system changes? Then it has no record of them, and you undo them by hand:
 
@@ -78,3 +79,9 @@ docker run --rm -v omega_omega_state:/state -v "$HOME":/in alpine \
 The volume is `omega_omega_state` whatever the install folder was called (the Compose project is named `omega`); `docker volume ls` confirms it.
 
 The chats and memories in that backup are encrypted. They only open again with each account's password or recovery code, so keep those if you plan to come back.
+
+---
+
+## Android
+
+Uninstall **Jun OS** normally from Android's app settings. All of its data (chats, memories, recovered assets, offline voice and the ~2.4 GB local model) lives in the app's private storage and goes away with it.
